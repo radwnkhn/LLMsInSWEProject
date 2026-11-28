@@ -24,6 +24,11 @@ _DEGREES = re.compile(r"(\d+(?:\.\d+)?)\s*°")
 _REP_REF = re.compile(r"\brep\s*#?\s*(\d+)\b", re.IGNORECASE)
 _REP_TOTAL = re.compile(r"\b(all\s+)?(\d+)\s+reps\b", re.IGNORECASE)
 _PROFESSIONAL = re.compile(r"\b(doctor|physician|physical therapist|physiotherapist|physio)\b", re.IGNORECASE)
+_KNEE_CAVE = r"knees? cav(?:e[ds]?|ing)(?: inward)?"
+_UNAVAILABLE_EVIDENCE = re.compile(
+    r"\b(?:can't|couldn't|cannot|could not|unable to)\s+(?:reliably\s+)?"
+    r"(?:assess|evaluate|measure|confirm|determine|see)\s+(?:the\s+)?$", re.IGNORECASE,
+)
 
 
 @dataclass
@@ -122,6 +127,7 @@ def validate(raw: str | dict, ctx: ValidationContext) -> ValidationResult:
         _check_supporting(fault, reps, supporting, ctx, add)
 
     _check_text_numbers(out, ctx, add)
+    _check_text_faults(out, ctx, add)
     _check_safety_first(out, cited_ok, ctx, add)
 
     if out.top_fault_id is not None:
@@ -189,6 +195,22 @@ def _check_text_numbers(out, ctx, add):
         n = int(m.group(2))
         if n > ctx.rep_count or (m.group(1) and n != ctx.rep_count):
             add("number_mismatch", f"text mentions {n} reps, but {ctx.rep_count} were detected")
+
+
+def _check_text_faults(out, ctx, add):
+    """Catch catalog claims in prose that bypass the structured fault citations."""
+    citations = {item.fault_id for item in out.other_faults} | {out.top_fault_id}
+    text = "\n".join(filter(None, (out.explanation, out.cue, out.professional_recommendation))).replace("’", "'")
+    for fault in ctx.catalog.all_for(ctx.lift):
+        if fault.id in citations:
+            continue  # The structured citation has its own evidence checks above.
+        phrases = [re.escape(fault.name), re.escape(fault.short_name), re.escape(fault.id)]
+        if fault.id == "knee_cave":
+            phrases.append(_KNEE_CAVE)
+        mentions = re.finditer(r"\b(?:" + "|".join(phrases) + r")\b", text, flags=re.IGNORECASE)
+        if any(not _UNAVAILABLE_EVIDENCE.search(text[:mention.start()]) for mention in mentions):
+            add("unsupported_text_fault", f"text mentions {fault.short_name} without a supported fault citation; "
+                                          "describe only the cited findings")
 
 
 def _check_safety_first(out, cited, ctx, add):

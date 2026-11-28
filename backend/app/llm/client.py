@@ -27,6 +27,8 @@ class LLMRequest:
     messages: list[LLMMessage]
     images: list[KeyFrame]           # attached to the first user message
     payload: dict = field(default_factory=dict)  # the structured data behind the first message
+    max_output_tokens: int | None = None  # optional Claude response budget for manual evaluations
+    response_schema: dict | None = None  # optional Claude native JSON output schema
 
 
 @dataclass(frozen=True)

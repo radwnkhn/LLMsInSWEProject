@@ -6,10 +6,11 @@ from typing import Callable, Sequence
 
 import numpy as np
 
-from app.analyzability import check_analyzable
+from app.analyzability import BODY_NOT_VISIBLE, LIFT_MISMATCH, NO_REPS, check_analyzable
 from app.annotate import AnnotationMeta, draw_annotation, encode_png, measurement_label, select_annotation_frame
 from app.correction import CorrectionResult, run_correction_loop
 from app.faults import DEFAULT_CATALOG, FaultCatalog
+from app.lifts import LIFT_LABELS
 from app.llm.client import KeyFrame, LLMClient
 from app.llm.prompt import build_llm_request, encode_jpeg, select_key_frames
 from app.llm.schema import CoachOutput
@@ -50,10 +51,16 @@ def analyze_set(frames: Sequence[PoseFrame], lift: str, note: str | None, llm: L
     load = frame_loader or _blank
     m = measure_set(frames, lift, fps)
     reason = check_analyzable(frames, m.rep_count)
+    if reason == BODY_NOT_VISIBLE and m.rep_count_only:
+        reason = None
+    if reason in (None, NO_REPS) and m.analysis_lift != lift:
+        reason = f"{LIFT_MISMATCH} Select {LIFT_LABELS[m.analysis_lift]} and try again."
     if not reason and (problems := measurement_issues(m)):
         reason = "We couldn't reliably separate the repetitions. " + " ".join(problems)
     if reason:
         return AnalysisOutcome(final_status="unanalyzable", measurements=m, unanalyzable_reason=reason, catalog=catalog)
+    if m.rep_count_only:
+        return AnalysisOutcome(final_status="fallback", measurements=m, catalog=catalog)
 
     not_measured = not_measured_checks(m, catalog)
     confirmed = confirm_faults(m, not_measured, catalog)

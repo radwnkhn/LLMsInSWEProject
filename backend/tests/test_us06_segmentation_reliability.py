@@ -5,10 +5,12 @@ from dataclasses import replace
 import numpy as np
 import pytest
 
+from app.analyzability import BODY_NOT_VISIBLE, NO_REPS
 from app.measure import count_reps, height_signal, measure_set
 from app.pipeline import analyze_set
+from app.results import build_result_view
 from app.testing.fakes import RuleFollowingLLM, SpyLLM
-from app.testing.synthetic import RepSpec, SetSpec, make_frames, squat, standing_still
+from app.testing.synthetic import HOLD, MOVE, REST, RepSpec, SetSpec, make_frames, squat, standing_still
 from app.validator import build_validation_context, validate
 from tests.helpers import coach_output
 from tests.segmentation_sequences import forward_bend, join, red_team_hypothesis, walking
@@ -167,3 +169,108 @@ def test_us06_validator_independently_checks_interval_and_evidence_consistency(b
 def test_us06_other_supported_lifts_keep_their_own_segmentation(lift):
     frames = make_frames(SetSpec(lift=lift, reps=[RepSpec() for _ in range(3)]))
     assert measure_set(frames, lift, 30).rep_count == 3
+
+
+def test_bench_wrist_reversal_with_a_straight_elbow_is_not_a_rep():
+    frames = make_frames(SetSpec(lift="bench_press", reps=[RepSpec() for _ in range(3)]))
+    cycle = REST + 2 * MOVE + HOLD
+    for frame in frames[cycle - REST:2 * cycle + REST]:
+        for side in ("left", "right"):
+            shoulder = frame.landmarks[f"{side}_shoulder"]
+            wrist = frame.landmarks[f"{side}_wrist"]
+            elbow = frame.landmarks[f"{side}_elbow"]
+            frame.landmarks[f"{side}_elbow"] = replace(elbow, x=(shoulder.x + wrist.x) / 2, y=(shoulder.y + wrist.y) / 2)
+
+    result = analyze_set(frames, "bench_press", None, RuleFollowingLLM(), 30)
+
+    assert result.final_status == "passed_first_try"
+    assert result.measurements.rep_count == 2
+    assert all(not cycle <= rep.turn_frame < 2 * cycle for rep in result.measurements.reps)
+
+
+def test_side_deadlift_return_does_not_require_the_same_hip_height():
+    frames = make_frames(SetSpec(lift="deadlift", reps=[RepSpec() for _ in range(3)]))
+    last_lowering = 2 * (REST + 2 * MOVE + HOLD) + REST + MOVE + HOLD
+    for i, frame in enumerate(frames[last_lowering:], 1):
+        shift = 0.07 * min(i / MOVE, 1)
+        for side in ("left", "right"):
+            for joint in ("hip", "shoulder"):
+                key = f"{side}_{joint}"
+                point = frame.landmarks[key]
+                frame.landmarks[key] = replace(point, y=point.y - shift)
+
+    result = analyze_set(frames, "deadlift", None, RuleFollowingLLM(), 30)
+
+    assert result.final_status == "passed_first_try"
+    assert result.measurements.rep_count == 3
+    assert result.measurements.reps[-1].end_frame >= last_lowering
+
+
+def test_side_deadlift_without_trunk_rotation_can_use_hip_height():
+    frames = make_frames(SetSpec(lift="deadlift", reps=[RepSpec() for _ in range(3)]))
+    for frame in frames:
+        for side in ("left", "right"):
+            hip = frame.landmarks[f"{side}_hip"]
+            shoulder = frame.landmarks[f"{side}_shoulder"]
+            frame.landmarks[f"{side}_shoulder"] = replace(shoulder, x=hip.x, y=hip.y - 0.3)
+
+    assert measure_set(frames, "deadlift", 30).rep_count == 3
+
+
+def test_squat_with_cropped_ankles_can_display_a_count_without_form_feedback():
+    frames = make_frames(SetSpec(reps=[RepSpec(), RepSpec()], low_confidence={"ankles": 1.0}))
+    llm = SpyLLM()
+
+    outcome = analyze_set(frames, "squat", None, llm, 30)
+    view = build_result_view(outcome, None)
+
+    assert outcome.final_status == "fallback"
+    assert view["rep_count"] == 2
+    assert view["measurement_quality"]["segmentation_reliable"]
+    assert view["fallback_note"]
+    assert view["top_fix"] is None
+    assert view["rep_breakdown"] is None
+    assert not view["measurements"]
+    assert llm.calls == 0
+
+
+def test_angled_squat_can_count_when_projected_shins_prevent_a_standing_baseline():
+    frames = make_frames(SetSpec(reps=[RepSpec(), RepSpec()], view="angled"))
+    for frame in frames:
+        for side in ("left", "right"):
+            key = f"{side}_ankle"
+            knee = frame.landmarks[f"{side}_knee"]
+            frame.landmarks[key] = replace(frame.landmarks[key], x=knee.x + 0.15, y=knee.y + 0.02)
+    llm = SpyLLM()
+
+    outcome = analyze_set(frames, "squat", None, llm, 30)
+
+    assert outcome.measurements.camera_angle == "angled"
+    assert outcome.final_status == "fallback"
+    assert outcome.measurements.rep_count == 2
+    assert llm.calls == 0
+
+
+def test_cropped_squat_with_tracking_lost_mid_rep_does_not_display_a_partial_set_count():
+    frames = make_frames(SetSpec(reps=[RepSpec(), RepSpec()], low_confidence={"ankles": 1.0}))
+    cycle = REST + 2 * MOVE + HOLD
+    for i in range(cycle + REST + MOVE, len(frames)):
+        frames[i] = replace(frames[i], landmarks=None)
+
+    outcome = analyze_set(frames, "squat", None, SpyLLM(), 30)
+
+    assert outcome.final_status == "unanalyzable"
+    assert outcome.unanalyzable_reason == BODY_NOT_VISIBLE
+
+
+def test_cropped_squat_fallback_does_not_count_hip_hinges_or_steps():
+    frames = join(walking(), forward_bend(), forward_bend(), walking())
+    for frame in frames:
+        for side in ("left", "right"):
+            key = f"{side}_ankle"
+            frame.landmarks[key] = replace(frame.landmarks[key], confidence=0.1)
+
+    outcome = analyze_set(frames, "squat", None, SpyLLM(), 30)
+
+    assert outcome.final_status == "unanalyzable"
+    assert outcome.unanalyzable_reason in (BODY_NOT_VISIBLE, NO_REPS)

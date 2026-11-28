@@ -128,6 +128,16 @@ Automated application tests mock the LLM; CI does not call a real provider. Data
 and access-policy tests require `TEST_DATABASE_URL` pointing to a disposable Postgres database.
 The container check runs real pose inference without application credentials.
 
+Before a release, run the local real-video regression from `backend/` with the backend virtual
+environment active. It writes a pass/fail report using the private originals and human-reviewed labels.
+
+```bash
+python -m tests.real_video_regression
+```
+
+See the [fixture instructions](backend/tests/fixtures/labeled_videos/README.md) for label review,
+report locations, and the optional live coaching check.
+
 Development follows test-driven development: acceptance criteria map to tests, failing tests
 are recorded before implementation, and coverage is reported in CI. See the
 [user stories and acceptance criteria](docs/User_Stories_and_Acceptance_Criteria.md) and

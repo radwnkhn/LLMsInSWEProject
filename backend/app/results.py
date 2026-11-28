@@ -7,6 +7,7 @@ from app.pipeline import AnalysisOutcome
 from app.safety import mentions_pain
 
 FALLBACK_NOTE = "Coaching feedback isn't available for this video. Here are your measurements."
+COUNT_ONLY_NOTE = "This camera view supported a rep count. Form feedback is unavailable."
 PROFESSIONAL_MESSAGE = ("You mentioned pain or an injury. Please see a doctor or physical therapist "
                         "before you keep training this lift.")
 PASSED = ("passed_first_try", "passed_after_retry")
@@ -21,6 +22,7 @@ def build_result_view(outcome: AnalysisOutcome, note: str | None) -> dict:
     m = outcome.measurements
     lift = m.analysis_lift
     status = outcome.final_status
+    show_form = status != "unanalyzable" and not m.rep_count_only
     view = {
         "final_status": status,
         "lift": m.lift,
@@ -40,12 +42,14 @@ def build_result_view(outcome: AnalysisOutcome, note: str | None) -> dict:
         "other_faults": [],
         "not_measured": [c.to_dict() for c in outcome.not_measured],
         "rep_breakdown": None,
-        "measurements": [r.to_view() for r in m.reps] if status != "unanalyzable" else [],
+        "measurements": [r.to_view() for r in m.reps] if show_form else [],
         "annotated_frame": None,
         "professional_message": PROFESSIONAL_MESSAGE if mentions_pain(note) else None,
         "fallback_note": FALLBACK_NOTE if status == "fallback" else None,
     }
-    if status == "unanalyzable":
+    if status == "fallback" and m.rep_count_only:
+        view["fallback_note"] = COUNT_ONLY_NOTE
+    if not show_form:
         return view
 
     unmeasured = {c.check for c in outcome.not_measured}

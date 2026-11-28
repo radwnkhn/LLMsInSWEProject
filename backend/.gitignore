@@ -6,3 +6,9 @@ coverage.xml
 htmlcov/
 .env
 models/
+tests/fixtures/labeled_videos/private/
+tests/fixtures/labeled_videos/*.mov
+tests/fixtures/labeled_videos/*.MOV
+tests/fixtures/labeled_videos/*.mp4
+tests/fixtures/labeled_videos/*.zip
+tests/fixtures/labeled_videos/reports/

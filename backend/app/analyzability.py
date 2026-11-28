@@ -9,6 +9,7 @@ from app.pose import PoseFrame
 NO_PERSON = "Couldn't analyze: no person found"
 BODY_NOT_VISIBLE = "Couldn't analyze: body not clearly visible"
 NO_REPS = "Couldn't analyze: no reps found"
+LIFT_MISMATCH = "The video doesn't match the selected exercise."
 
 
 def check_analyzable(frames: Sequence[PoseFrame], rep_count: int) -> str | None:
