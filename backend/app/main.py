@@ -49,7 +49,7 @@ EMPTY_RESULT = {
     "final_status": None, "camera_angle": None, "rep_count": None, "unanalyzable_reason": None, "top_fix": None,
     "cue": None, "explanation": None, "no_major_issues": False, "other_faults": [], "not_measured": [],
     "rep_breakdown": None, "measurements": [], "annotated_frame": None, "professional_message": None,
-    "fallback_note": None,
+    "fallback_note": None, "pose_overlay": None, "measurement_columns": [],
 }
 CHUNK = 1024 * 1024
 _GRADING_RNG = random.SystemRandom()  # US-22: which analyses a trainer is sent

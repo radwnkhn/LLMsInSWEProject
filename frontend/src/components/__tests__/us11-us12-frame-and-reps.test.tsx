@@ -51,9 +51,9 @@ describe("US-12 rep-by-rep breakdown", () => {
 
   it("us12_fatigue_note_shown_when_present", () => {
     const { rerender } = render(<RepBreakdown breakdown={breakdown} onSeek={vi.fn()} />);
-    expect(screen.getByText("Form broke down late in the set, likely from fatigue.")).toBeInTheDocument();
+    expect(screen.getByText("The checks flagged movement findings only in the final third of the set.")).toBeInTheDocument();
     rerender(<RepBreakdown breakdown={{ ...breakdown, fatigue_note: null }} onSeek={vi.fn()} />);
-    expect(screen.queryByText(/likely from fatigue/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/movement findings only in the final third/)).not.toBeInTheDocument();
   });
 
   it("us12_tapping_a_row_seeks_to_that_rep", async () => {

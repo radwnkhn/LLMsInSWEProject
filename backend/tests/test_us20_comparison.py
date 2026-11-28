@@ -1,9 +1,11 @@
 """US-20: compare owned uploads using saved, measurable evidence only."""
 import uuid
+from types import SimpleNamespace
 
 import pytest
 
 from app.measure import RepMeasurement
+from app.comparison import compare_earlier_fault, measurement_comparison
 from tests.helpers import signup, upload_ok
 
 
@@ -165,3 +167,38 @@ def test_us20_rep_order_missing_values_and_zero_are_preserved(client, services):
     metrics = {row["metric"]: row for row in data["metrics"]}
     assert metrics["bar_drift_ratio"]["newer"] == 0
     assert metrics["hip_angle_min_deg"]["newer"] is None
+
+
+def test_us20_saved_projected_measurements_keep_the_observable_labels():
+    older = SimpleNamespace(lift="deadlift", camera_angle="side", rep_count=1, final_status="passed_first_try",
+                            result={"top_fix": {"fault_id": "bar_path_drift", "reps": [1]}})
+    newer = SimpleNamespace(lift="deadlift", camera_angle="side", rep_count=1, result={})
+    reps = [SimpleNamespace(rep=1, metrics={"bar_drift_ratio": 0.21})]
+    comparison = compare_earlier_fault(older, newer, reps)
+    assert comparison["title"] == "Hand position shifts during the pull"
+    rows = {row["metric"]: row for row in measurement_comparison(older, newer, reps, reps)}
+    assert rows["bar_drift_ratio"]["label"] == "Horizontal pose shift"
+    assert rows["hip_angle_min_deg"]["label"] == "Projected hip angle"
+
+
+def test_us20_legacy_measurements_cannot_reintroduce_a_withheld_spine_diagnosis():
+    older = SimpleNamespace(lift="deadlift", camera_angle="side", rep_count=1, final_status="passed_first_try",
+                            result={"top_fix": {"fault_id": "rounded_back", "reps": [1]}})
+    newer = SimpleNamespace(lift="deadlift", camera_angle="side", rep_count=1, result={})
+    reps = [SimpleNamespace(rep=1, metrics={"back_rounding_deg": 35})]
+    assert compare_earlier_fault(older, newer, reps)["status"] == "not_measured"
+    row = next(row for row in measurement_comparison(older, newer, reps, reps)
+               if row["metric"] == "back_rounding_deg")
+    assert row["older"] is None and row["newer"] is None
+
+
+def test_us20_projected_findings_require_saved_evidence_on_the_cited_rep():
+    title = "Hand position shifts during the pull"
+    older = SimpleNamespace(lift="deadlift", camera_angle="side", final_status="passed_first_try",
+                            result={"top_fix": {"fault_id": "bar_path_drift", "reps": [1]}})
+    newer = SimpleNamespace(lift="deadlift", camera_angle="side", result={})
+    reps = [SimpleNamespace(rep=rep, metrics={"bar_drift_ratio": 0.21}) for rep in [1, 2]]
+    assert compare_earlier_fault(older, newer, reps)["status"] == "not_measured"
+    newer.result = {"rep_breakdown": {"rows": [{"rep": 1, "faults": [title]}, {"rep": 2, "faults": []}]}}
+    confirmed = compare_earlier_fault(older, newer, reps)
+    assert confirmed["status"] == "still_present" and confirmed["newer_reps"] == [1]

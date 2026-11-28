@@ -29,7 +29,7 @@ export function passedResult(overrides: Partial<AnalysisResult> = {}): AnalysisR
         faults: rep >= 4 ? ["Hips rise before your shoulders"] : [],
         clean: rep < 4,
       })),
-      fatigue_note: "Form broke down late in the set, likely from fatigue.",
+      fatigue_note: "The checks flagged movement findings only in the final third of the set.",
     },
     measurements: [],
     annotated_frame: {

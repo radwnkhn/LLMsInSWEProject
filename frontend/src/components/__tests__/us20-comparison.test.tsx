@@ -32,6 +32,7 @@ export function comparison(status: AnalysisComparison["fault_comparison"]["statu
 describe("US-20 compare uploads", () => {
   it("us20_history_selects_two_same_lift_uploads_and_opens_the_comparison", async () => {
     render(<HistoryList items={items} />);
+    await userEvent.click(screen.getByRole("button", { name: "Compare uploads" }));
     const choices = screen.getAllByRole("checkbox");
     expect(screen.getByRole("button", { name: "Compare selected uploads" })).toBeDisabled();
     await userEvent.click(choices[0]);
@@ -41,6 +42,7 @@ describe("US-20 compare uploads", () => {
 
   it("us20_a_different_lift_is_disabled_after_the_first_selection", async () => {
     render(<HistoryList items={items} />);
+    await userEvent.click(screen.getByRole("button", { name: "Compare uploads" }));
     const choices = screen.getAllByRole("checkbox");
     await userEvent.click(choices[0]);
     expect(choices[2]).toBeDisabled();
@@ -53,6 +55,7 @@ describe("US-20 compare uploads", () => {
     render(<HistoryList items={[...items, { ...items[0], analysis_id: "failed", status: "failed" },
       { ...items[0], analysis_id: "unmeasurable", final_status: "unanalyzable" },
       { ...items[0], analysis_id: "pending", status: "processing" }]} />);
+    await userEvent.click(screen.getByRole("button", { name: "Compare uploads" }));
     const choices = screen.getAllByRole("checkbox");
     for (const index of [3, 4, 5]) expect(choices[index]).toBeDisabled();
     await userEvent.click(choices[0]);
@@ -62,10 +65,11 @@ describe("US-20 compare uploads", () => {
 
   it("us20_changing_the_history_filter_clears_hidden_selections", async () => {
     render(<HistoryList items={items} />);
+    await userEvent.click(screen.getByRole("button", { name: "Compare uploads" }));
     await userEvent.click(screen.getAllByRole("checkbox")[0]);
     await userEvent.selectOptions(screen.getByLabelText("Lift"), "deadlift");
-    expect(screen.getByRole("checkbox")).not.toBeChecked();
-    expect(screen.getByRole("checkbox")).toBeEnabled();
+    expect(screen.queryByRole("checkbox")).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "Compare selected uploads" })).not.toBeInTheDocument();
   });
 
   it("us20_two_videos_and_their_measurements_are_shown_side_by_side", () => {

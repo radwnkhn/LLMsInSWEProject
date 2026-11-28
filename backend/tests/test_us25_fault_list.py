@@ -24,7 +24,7 @@ from app.measure import measure_set
 from app.rules import confirm_faults, not_measured_checks
 from app.services import build_test_services
 from app.testing import synthetic
-from app.testing.fakes import RuleFollowingLLM, ScriptedLLM
+from app.testing.fakes import RuleFollowingLLM
 from app.validator import build_validation_context, validate
 from tests.helpers import coach_output, make_admin, signup, upload_ok
 
@@ -175,8 +175,11 @@ def test_us25_disabled_fault_in_a_reply_starts_the_correction_loop():
     cites_disabled = {"lift": "squat", "camera_angle": "side", "rep_count": 5, "top_fault_id": "hips_rise_early",
                       "fault_reps": [4], "supporting_measurement": None, "other_faults": [],
                       "cue": "Drive your chest up", "explanation": "Hips rose early."}
-    clean = {**cites_disabled, "top_fault_id": None, "fault_reps": [], "cue": "", "explanation": "Solid set."}
-    llm = ScriptedLLM([json.dumps(cites_disabled), json.dumps(clean)])
+    class DisabledFaultFirst(RuleFollowingLLM):
+        def reply_for(self, request):
+            return json.dumps(cites_disabled) if len(self.requests) == 1 else super().reply_for(request)
+
+    llm = DisabledFaultFirst()
     services = build_test_services(llm=llm)
     client = TestClient(create_app(services))
     admin, _ = make_admin(client, services)

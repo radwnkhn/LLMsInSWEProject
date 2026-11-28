@@ -73,7 +73,7 @@ class RuleFollowingLLM:
 
         out = {"lift": lift, "camera_angle": p["camera_angle"], "rep_count": p["rep_count"],
                "top_fault_id": None, "fault_reps": [], "supporting_measurement": None, "other_faults": [],
-               "cue": "", "explanation": "Solid set. Every rep stayed within the measured limits.",
+               "cue": "", "explanation": p.get("no_fault_observation", "Solid set. Every rep stayed within the measured limits."),
                "professional_recommendation": REFERRAL if mentions_pain(p.get("note")) else None}
         if confirmed:
             top, *others = confirmed
@@ -81,7 +81,9 @@ class RuleFollowingLLM:
             out["fault_reps"], out["supporting_measurement"] = cite(top)
             out["cue"] = CUES.get(top, DEFAULT_CUE)
             out["explanation"] = f"{by_id[top]['name']} on the reps marked below."
-            for fid in others:
+            out.update({"cue": p["coaching_guidance"][top]["cue"],
+                        "explanation": p["coaching_guidance"][top]["observation"]} if top in p.get("coaching_guidance", {}) else {})
+            for fid in others[:2]:
                 reps, sm = cite(fid)
                 out["other_faults"].append({"fault_id": fid, "reps": reps, "supporting_measurement": sm})
         return json.dumps(out)
@@ -179,7 +181,14 @@ class FakeVideoBackend:
         return [f for f in frames if f.timestamp >= start_time and (end_time is None or f.timestamp < end_time)]
 
     def frame(self, path: str, index: int) -> np.ndarray:
-        return np.zeros((360, 640, 3), np.uint8)
+        return synthetic_image(index)
+
+
+def synthetic_image(index: int) -> np.ndarray:
+    """A nonblank image for tests whose upload bytes are not a playable video."""
+    image = np.full((360, 640, 3), (45, 70, 100), np.uint8)
+    image[180:, :, 0] = 120 + index % 40
+    return image
 
 
 class ScenarioVideoBackend(FakeVideoBackend):
@@ -194,3 +203,11 @@ class ScenarioVideoBackend(FakeVideoBackend):
             self.failed_filenames.add(filename)
             raise RuntimeError("Simulated transient pose failure")
         return super().poses(path, info, filename, start_time=start_time, end_time=end_time)
+
+    def frame(self, path: str, index: int) -> np.ndarray:
+        from app.video import OpenCVMediaPipeBackend
+
+        backend = OpenCVMediaPipeBackend()
+        info = backend.probe(path)
+        # Scenarios are sampled at 30 fps, independent of the uploaded clip's frame rate.
+        return backend.frame(path, min(info.frame_count - 1, round(index / self.fps * info.fps)))

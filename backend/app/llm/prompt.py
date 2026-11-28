@@ -2,10 +2,12 @@
 from __future__ import annotations
 
 import json
+from dataclasses import replace
 
 import cv2
 import numpy as np
 
+from app.coaching import NO_FAULT_OBSERVATION, fault_title, rule_for
 from app.faults import FaultCatalog, faults_for
 from app.lifts import LIFT_NOUNS
 from app.llm.client import KeyFrame, LLMMessage, LLMRequest
@@ -29,13 +31,15 @@ Rules:
   listed as not measured.
 - Pick the single most important fault as the top fault. Safety faults always come first.
 - supporting_measurement must be the fault's metric on one of the cited reps, copied from the measurements.
-- Any angle or rep number you write must come from the measurements.
-- The cue is one short, physical instruction for the next set: 12 words or fewer.
+- Choose up to two distinct other faults. The app presents rep numbers and measurement values separately.
+- In explanation, describe the observed movement by copying the top fault's reviewed observation verbatim.
+- Copy the cue for the top fault verbatim from coaching_guidance. Do not write free-form recommendations.
+- Do not invent additional faults or make claims about checks listed as not measured.
 - Never diagnose, name injuries or predict injuries ("you have", "you will injure", "torn", "herniated").
 - If the lifter's note mentions pain or injury, set professional_recommendation to advice to see a doctor
   or physical therapist. Otherwise set it to null.
 - If no fault is confirmed, set top_fault_id to null, fault_reps to [], supporting_measurement to null,
-  other_faults to [] and cue to "".
+  other_faults to [], cue to "", and explanation to no_fault_observation verbatim.
 """
 
 
@@ -43,9 +47,10 @@ def select_key_frames(m: SetMeasurements, confirmed: dict[str, list[int]], frame
                       catalog: FaultCatalog | None = None) -> list[tuple[int, int | None]]:
     """3-5 (frame index, rep) pairs: worst moments of confirmed faults first, then the bottom of each rep."""
     picks: list[tuple[int, int | None]] = []
+    available = set(frame_indices)
 
     def add(index, rep):
-        if index not in [p[0] for p in picks] and len(picks) < MAX_KEY_FRAMES:
+        if index in available and index not in [p[0] for p in picks] and len(picks) < MAX_KEY_FRAMES:
             picks.append((index, rep))
 
     metric_of = {f.id: f.metric for f in faults_for(m.lift, catalog)}
@@ -79,17 +84,27 @@ def encode_jpeg(image: np.ndarray, max_width: int = 768) -> bytes:
 
 def build_payload(m: SetMeasurements, not_measured: list[NotMeasured], confirmed: dict[str, list[int]],
                   note: str | None, key_frames: list[KeyFrame], catalog: FaultCatalog | None = None) -> dict:
+    faults = faults_for(m.lift, catalog)
+    skipped = {c.check for c in not_measured}
+    blocked_metrics = {f.metric for f in faults if f.id in skipped} - {f.metric for f in faults if f.id in confirmed}
+    guidance = {}
+    for fault_id in confirmed:
+        rule = rule_for(m.lift, fault_id)
+        guidance[fault_id] = {"observation": rule.observation, "cue": rule.cue}
     return {
         "lift": m.lift,
         "analysis_lift": m.analysis_lift,
         "camera_angle": m.camera_angle,
         "rep_count": m.rep_count,
-        "reps": [r.to_view() for r in m.reps],
+        "reps": [r.to_view() | {"metrics": {k: v for k, v in r.metrics.items() if k not in blocked_metrics}}
+                 for r in m.reps],
         "confirmed_faults": confirmed,
         "not_measured": [c.to_dict() for c in not_measured],
         "note": note or None,
-        "fault_list": [{"id": f.id, "name": f.name, "category": f.category, "metric": f.metric,
-                        "threshold": f.threshold, "direction": f.direction} for f in faults_for(m.lift, catalog)],
+        "fault_list": [{"id": f.id, "name": fault_title(f), "category": f.category, "metric": f.metric,
+                        "threshold": f.threshold, "direction": f.direction} for f in faults],
+        "coaching_guidance": guidance,
+        "no_fault_observation": NO_FAULT_OBSERVATION,
         "key_frames": [{"frame_index": k.frame_index, "timestamp": round(k.timestamp, 2), "rep": k.rep} for k in key_frames],
     }
 
@@ -109,5 +124,4 @@ def build_retry_request(request: LLMRequest, previous_reply: str, errors: list[s
     """Same request plus the failed reply and the exact validation errors."""
     feedback = ("Your reply failed validation. Fix every problem below and reply with the corrected JSON only.\n"
                 + "\n".join(f"- {e}" for e in errors))
-    return LLMRequest(system=request.system, images=request.images, payload=request.payload,
-                      messages=[*request.messages, LLMMessage("assistant", previous_reply), LLMMessage("user", feedback)])
+    return replace(request, messages=[*request.messages, LLMMessage("assistant", previous_reply), LLMMessage("user", feedback)])

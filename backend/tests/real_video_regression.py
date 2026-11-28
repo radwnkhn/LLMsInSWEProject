@@ -127,7 +127,7 @@ def load_cases(path, *, counts_only=False):
     return cases
 
 
-def load_count_rows(raw):
+def load_count_rows(raw, *, required_files=INITIAL_FILES):
     cases = {}
     for index, row in enumerate(raw, 1):
         if not isinstance(row, dict):
@@ -143,7 +143,7 @@ def load_count_rows(raw):
         if case.file in cases or case.actual_exercise not in (None, case.selected_exercise):
             raise ValueError(f"case {index}: expected one reviewed count on the primary row per recording")
         cases[case.file] = case
-    missing = INITIAL_FILES - cases.keys()
+    missing = required_files - cases.keys()
     if missing:
         raise ValueError("missing reviewed rep counts for " + ", ".join(sorted(missing)))
     return list(cases.values())

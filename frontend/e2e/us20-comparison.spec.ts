@@ -8,6 +8,7 @@ test("us20_history_opens_two_uploads_with_measurements_and_a_resolved_previous_f
   await uploadSet(page);
   await uploadSet(page, { filename: "clean.mp4" });
   await page.getByRole("link", { name: "History", exact: true }).click();
+  await page.getByRole("button", { name: "Compare uploads", exact: true }).click();
   await page.getByRole("checkbox").nth(0).check();
   await page.getByRole("checkbox").nth(1).check();
   await page.getByRole("link", { name: "Compare selected uploads" }).click();
@@ -37,6 +38,7 @@ test("us20_different_lifts_are_blocked_in_history_and_in_direct_comparison_urls"
   await uploadSet(page, { lift: "Deadlift", filename: "deadlift.mp4" });
   const deadlift = page.url().split("/").pop();
   await page.goto("/history");
+  await page.getByRole("button", { name: "Compare uploads", exact: true }).click();
   await page.getByRole("checkbox").nth(0).check();
   await expect(page.getByRole("checkbox").nth(1)).toBeDisabled();
   await page.goto(`/compare?first=${squat}&second=${deadlift}`);

@@ -6,7 +6,7 @@ from dataclasses import replace
 import pytest
 
 from app.pipeline import analyze_set
-from app.testing.fakes import RuleFollowingLLM
+from app.testing.fakes import RuleFollowingLLM, synthetic_image
 from app.testing.synthetic import squat
 from tests.real_video_regression import INITIAL_FILES, Case, CountCase, load_cases, report, score, score_count, verify_original
 
@@ -47,7 +47,7 @@ def test_evaluation_checks_original_bytes(tmp_path):
 
 def test_primary_repetition_count_must_match_exactly():
     case = Case.model_validate(_rows()[0] | {"reps": 4})
-    outcome = analyze_set(squat(3), "squat", None, RuleFollowingLLM(), fps=30)
+    outcome = analyze_set(squat(3), "squat", None, RuleFollowingLLM(), fps=30, frame_loader=synthetic_image)
     result = score(case, outcome, valid_source=True)
     assert not result["rep_ok"]
     assert "expected 4 reps, got 3" in result["failures"]
@@ -95,7 +95,7 @@ def test_count_evaluation_requires_a_signed_count_for_each_recording(tmp_path):
 
 def test_count_evaluation_marks_a_withheld_matching_count_separately():
     case = CountCase.model_validate(_rows()[0] | {"reviewed_rep_count": 3})
-    outcome = analyze_set(squat(3), "squat", None, RuleFollowingLLM(), fps=30)
+    outcome = analyze_set(squat(3), "squat", None, RuleFollowingLLM(), fps=30, frame_loader=synthetic_image)
     withheld = replace(outcome, final_status="unanalyzable", output=None)
 
     result = score_count(case, withheld)

@@ -123,7 +123,8 @@ def test_us27_upload_list_shows_date_lift_owner_status_and_its_analysis(client, 
     top = items[0]
     assert top["upload_id"] == _upload_id(services, bench)
     assert (top["lift"], top["lift_label"], top["user_email"]) == ("bench_press", "Bench Press", "a@virginia.edu")
-    assert top["status_label"] == "Analyzed" and top["created_at"]
+    assert top["status_label"] == "Measurements only" and top["created_at"]
+    assert items[1]["status_label"] == "Analyzed"
     assert top["filename"] == "bench.mp4"
 
 

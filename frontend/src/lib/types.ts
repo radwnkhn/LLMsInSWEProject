@@ -13,6 +13,20 @@ export type FaultView = {
   category: "safety" | "technique";
   safety: boolean;
   reps: number[];
+  observation?: string;
+  corrections?: string[];
+  evidence?: {
+    metric: string; label: string; rep: number; value: number; threshold: number;
+    direction: "above" | "below"; unit: string;
+  };
+};
+
+export type PosePoint = [number, number, number] | null;
+export type PoseOverlay = {
+  joint_names: string[];
+  connections: [number, number][];
+  frame_size?: [number, number];
+  frames: { time: number; points: PosePoint[] }[];
 };
 
 export type NotMeasuredCheck = { check: string; name: string; reason: string };
@@ -63,6 +77,8 @@ export type AnalysisResult = {
   not_measured: NotMeasuredCheck[];
   rep_breakdown: RepBreakdownData | null;
   measurements: RepMeasurementView[];
+  measurement_columns?: { metric: string; label: string; unit: string }[];
+  pose_overlay?: PoseOverlay | null;
   annotated_frame: AnnotatedFrameData | null;
   professional_message: string | null;
   fallback_note: string | null;

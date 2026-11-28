@@ -50,11 +50,10 @@ describe("US-14 safety issues come first", () => {
     expect(screen.queryByText("Safety issue")).not.toBeInTheDocument();
   });
 
-  it("us14_safety_faults_under_see_more_are_labeled_too", async () => {
+  it("us14_other_visible_safety_faults_are_labeled_too", () => {
     render(<ResultsView result={passedResult({
       other_faults: [{ fault_id: "elbow_flare", title: "Elbows flare out too wide", category: "safety", safety: true, reps: [2] }],
     })} onFeedback={noop} />);
-    await userEvent.click(screen.getByRole("button", { name: "See more" }));
     expect(screen.getByText("Safety issue")).toBeInTheDocument();
   });
 });

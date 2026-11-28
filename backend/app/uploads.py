@@ -4,10 +4,14 @@ from __future__ import annotations
 import logging
 import os
 import tempfile
+from dataclasses import replace
 from datetime import datetime, timezone
+
+import httpx
 
 from app.faults import FaultCatalog
 from app.measure import RepMeasurement
+from app.overlay import build_pose_overlay
 from app.pipeline import analyze_set
 from app.results import build_result_view
 
@@ -49,18 +53,30 @@ def process_analysis(services, analysis_id: str) -> None:
                               on_stage=lambda stage: repo.update_analysis(analysis_id, processing_stage=stage),
                               catalog=catalog)
 
-        repo.save_rep_measurements(analysis_id, outcome.measurements.reps if outcome.final_status != "unanalyzable" else [])
+        frame_path = None
+        if outcome.annotated_png:
+            candidate_path = f"frames/{analysis.user_id}/{analysis_id}.png"
+            try:
+                storage.upload(candidate_path, outcome.annotated_png, "image/png")
+                frame_path = candidate_path
+            except (httpx.HTTPError, OSError):
+                log.warning("Could not store evidence for analysis %s", analysis_id, exc_info=True)
+                outcome = replace(outcome, final_status="fallback", evidence_unreliable=True, output=None,
+                                  confirmed={}, annotation=None, annotated_png=None)
+        reps = outcome.measurements.reps if outcome.final_status != "unanalyzable" else []
+        if outcome.evidence_unreliable:
+            reps = [replace(rep, metrics={}, worst_frames={}) for rep in reps]
+        repo.save_rep_measurements(analysis_id, reps)
         if outcome.correction:
             for a in outcome.correction.attempts:
                 repo.save_llm_attempt(analysis_id, a.attempt_number, a.output_text, a.input_tokens, a.output_tokens,
                                       a.issues, provider=a.provider, model=a.model)
-        frame_path = None
-        if outcome.annotated_png:
-            frame_path = f"frames/{analysis.user_id}/{analysis_id}.png"
-            storage.upload(frame_path, outcome.annotated_png, "image/png")
         result = build_result_view(outcome, upload.note)
+        if services.test_mode:
+            result["measurement_quality"]["notes"].append("Test mode uses simulated pose landmarks and form feedback.")
         result["analysis_range"] = (None if upload.trim_start is None else
                                     {"start_time": upload.trim_start, "end_time": upload.trim_end})
+        result["pose_overlay"] = None if outcome.evidence_unreliable else build_pose_overlay(frames)
         repo.update_analysis(
             analysis_id, status="done", processing_stage=None, final_status=outcome.final_status,
             rep_count=outcome.measurements.rep_count if outcome.final_status != "unanalyzable" else 0,

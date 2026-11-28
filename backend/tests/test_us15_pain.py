@@ -1,11 +1,10 @@
 """US-15: Recommend a professional if I mention pain. (Note field UI: frontend/src/components/__tests__/us15-*.test.tsx.)"""
-import numpy as np
 import pytest
 
 from app.pipeline import analyze_set
 from app.results import PROFESSIONAL_MESSAGE, build_result_view
 from app.safety import MAX_NOTE_LENGTH, find_medical_language, mentions_pain
-from app.testing.fakes import RuleFollowingLLM
+from app.testing.fakes import RuleFollowingLLM, synthetic_image
 from app.testing.synthetic import squat
 from app.validator import validate
 from tests.helpers import coach_output, context_for, signup, upload, upload_ok
@@ -58,7 +57,7 @@ def test_us15_mentioning_no_pain_still_errs_on_the_safe_side():
 
 def _view(note):
     outcome = analyze_set(squat(5, torso_bump={4: 25, 5: 25}), "squat", note=note, llm=RuleFollowingLLM(), fps=30,
-                          frame_loader=lambda i: np.zeros((360, 640, 3), np.uint8))
+                          frame_loader=synthetic_image)
     return build_result_view(outcome, note=note)
 
 
@@ -75,7 +74,7 @@ def test_us15_no_recommendation_without_pain():
 def test_us15_recommendation_also_shown_when_video_unanalyzable():
     from app.testing.synthetic import empty_frames
 
-    outcome = analyze_set(empty_frames(), "squat", note="back pain", llm=RuleFollowingLLM(), fps=30)
+    outcome = analyze_set(empty_frames(), "squat", note="back pain", llm=RuleFollowingLLM(), fps=30, frame_loader=synthetic_image)
     assert build_result_view(outcome, note="back pain")["professional_message"] == PROFESSIONAL_MESSAGE
 
 

@@ -2,7 +2,6 @@
 import json
 
 import httpx
-import numpy as np
 import pytest
 
 from app.config import load_settings
@@ -12,22 +11,19 @@ from app.llm.client import LLMMessage, LLMRequest, make_llm_client
 from app.llm.providers import ClaudeClient, GeminiClient, OpenAIClient
 from app.llm.schema import COACH_OUTPUT_FIELDS, coach_output_json_schema, parse_coach_output
 from app.pipeline import analyze_set
-from app.testing.fakes import RuleFollowingLLM, ScriptedLLM
+from app.testing.fakes import RuleFollowingLLM, ScriptedLLM, synthetic_image
 from app.testing.synthetic import RepSpec, SetSpec, make_frames, squat
 from app.validator import validate
 from tests.helpers import coach_output, context_for
 from tests.test_setup01_project import FULL_ENV
 
 
-def blank(_index):
-    return np.zeros((360, 640, 3), dtype=np.uint8)
-
 
 # ---- [integration] the request carries lift, measurements, confirmed faults, unmeasured checks, 3-5 frames, note ----
 
 def test_us07_llm_request_includes_everything():
     llm = RuleFollowingLLM()
-    analyze_set(squat(5, torso_bump={3: 25, 4: 25}), "squat", note="last two felt slow", llm=llm, fps=30, frame_loader=blank)
+    analyze_set(squat(5, torso_bump={3: 25, 4: 25}), "squat", note="last two felt slow", llm=llm, fps=30, frame_loader=synthetic_image)
     req = llm.requests[0]
     p = req.payload
     assert p["lift"] == "squat"
@@ -45,20 +41,20 @@ def test_us07_llm_request_includes_everything():
 
 def test_us07_request_without_note_says_so():
     llm = RuleFollowingLLM()
-    analyze_set(squat(2), "squat", note=None, llm=llm, fps=30, frame_loader=blank)
+    analyze_set(squat(2), "squat", note=None, llm=llm, fps=30, frame_loader=synthetic_image)
     assert llm.requests[0].payload["note"] is None
 
 
 @pytest.mark.parametrize("n_reps", [1, 2, 10])
 def test_us07_three_to_five_key_frames_for_any_set_length(n_reps):
     llm = RuleFollowingLLM()
-    analyze_set(squat(n_reps, torso_bump={1: 25}), "squat", note=None, llm=llm, fps=30, frame_loader=blank)
+    analyze_set(squat(n_reps, torso_bump={1: 25}), "squat", note=None, llm=llm, fps=30, frame_loader=synthetic_image)
     assert 3 <= len(llm.requests[0].images) <= 5
 
 
 def test_us07_key_frames_include_the_worst_moment_of_confirmed_faults():
     llm = RuleFollowingLLM()
-    outcome = analyze_set(squat(5, torso_bump={4: 25}), "squat", note=None, llm=llm, fps=30, frame_loader=blank)
+    outcome = analyze_set(squat(5, torso_bump={4: 25}), "squat", note=None, llm=llm, fps=30, frame_loader=synthetic_image)
     worst = outcome.measurements.reps[3].worst_frames["torso_lean_increase_deg"]
     assert worst in [img.frame_index for img in llm.requests[0].images]
 
@@ -203,7 +199,7 @@ def test_us07_provider_http_error_raises():
 
 def test_us07_squat_with_hips_rising_early_gets_that_top_fault():
     frames = squat(5, torso_bump={3: 25, 4: 25, 5: 25})
-    outcome = analyze_set(frames, "squat", note=None, llm=RuleFollowingLLM(), fps=30, frame_loader=blank)
+    outcome = analyze_set(frames, "squat", note=None, llm=RuleFollowingLLM(), fps=30, frame_loader=synthetic_image)
     assert outcome.final_status == "passed_first_try"
     assert outcome.output.top_fault_id == "hips_rise_early"
     assert outcome.output.fault_reps == [3, 4, 5]

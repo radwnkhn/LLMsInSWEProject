@@ -4,7 +4,7 @@ import pytest
 from app.analyzability import BODY_NOT_VISIBLE, NO_PERSON, NO_REPS, check_analyzable
 from app.measure import measure_set
 from app.pipeline import analyze_set
-from app.testing.fakes import SpyLLM
+from app.testing.fakes import SpyLLM, synthetic_image
 from app.testing.synthetic import RepSpec, SetSpec, empty_frames, make_frames, squat, standing_still
 from tests.helpers import signup, upload_ok
 
@@ -82,7 +82,7 @@ def test_us05_good_video_is_analyzable():
 ])
 def test_us05_llm_never_called_for_unanalyzable_video(frames, reason):
     llm = SpyLLM()
-    outcome = analyze_set(frames, "squat", note=None, llm=llm, fps=30)
+    outcome = analyze_set(frames, "squat", note=None, llm=llm, fps=30, frame_loader=synthetic_image)
     assert llm.calls == 0
     assert outcome.final_status == "unanalyzable"
     assert outcome.unanalyzable_reason == reason

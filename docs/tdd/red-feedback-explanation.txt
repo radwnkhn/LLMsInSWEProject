@@ -1,0 +1,13 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+_ test_us10_prompt_requests_an_explanation_of_the_set_fix_and_next_set_focus __
+
+    def test_us10_prompt_requests_an_explanation_of_the_set_fix_and_next_set_focus():
+        from app.llm.prompt import SYSTEM_PROMPT
+>       assert "In explanation, describe the observed movement" in SYSTEM_PROMPT
+E       assert 'In explanation, describe the observed movement' in 'You are an experienced strength coach reviewing one set of a squat, deadlift, bench press, overhead press or\nRomania...ed, set top_fault_id to null, fault_reps to [], supporting_measurement to null,\n  other_faults to [] and cue to "".\n'
+
+tests\test_us10_feedback_details.py:7: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_us10_feedback_details.py::test_us10_prompt_requests_an_explanation_of_the_set_fix_and_next_set_focus
+1 failed, 2 deselected in 0.82s

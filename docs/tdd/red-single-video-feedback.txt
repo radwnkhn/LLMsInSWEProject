@@ -1,0 +1,1989 @@
+
+> frontend@0.1.0 test
+> vitest run src/components/__tests__/us17-single-video-feedback.test.tsx --maxWorkers=2
+
+
+ RUN  v3.2.7 C:/Users/imran/LLMsInSWEProject/frontend
+
+ ❯ src/components/__tests__/us17-single-video-feedback.test.tsx (4 tests | 4 failed) 585ms
+   × US-17 individual feedback in history > us17_one_upload_has_a_direct_view_feedback_action_without_comparison_controls 411ms
+     → Unable to find an accessible element with the role "link" and name `/View feedback/`
+
+Here are the accessible roles:
+
+  combobox:
+
+  Name "Lift":
+  [36m<select[39m
+    [33mclass[39m=[32m"rounded-lg border border-zinc-300 px-2 py-1"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  option:
+
+  Name "All":
+  [36m<option[39m
+    [33mvalue[39m=[32m"all"[39m
+  [36m/>[39m
+
+  Name "Squat":
+  [36m<option[39m
+    [33mvalue[39m=[32m"squat"[39m
+  [36m/>[39m
+
+  Name "Deadlift":
+  [36m<option[39m
+    [33mvalue[39m=[32m"deadlift"[39m
+  [36m/>[39m
+
+  Name "Bench Press":
+  [36m<option[39m
+    [33mvalue[39m=[32m"bench_press"[39m
+  [36m/>[39m
+
+  Name "Overhead Press":
+  [36m<option[39m
+    [33mvalue[39m=[32m"overhead_press"[39m
+  [36m/>[39m
+
+  Name "Romanian Deadlift":
+  [36m<option[39m
+    [33mvalue[39m=[32m"romanian_deadlift"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-sm text-zinc-600"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  list:
+
+  Name "":
+  [36m<ul[39m
+    [33mclass[39m=[32m"divide-y divide-zinc-200 rounded-xl border border-zinc-200"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  listitem:
+
+  Name "":
+  [36m<li />[39m
+
+  --------------------------------------------------
+  link:
+
+  Name "Nov 12, 2026AnalyzedSquat · 5 repsHips rise before your shoulders":
+  [36m<a[39m
+    [33mclass[39m=[32m"block px-3 py-3"[39m
+    [33mhref[39m=[32m"/results/first-analysis"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  checkbox:
+
+  Name "Select Squat upload from Nov 12, 2026 for comparison":
+  [36m<input[39m
+    [33maria-label[39m=[32m"Select Squat upload from Nov 12, 2026 for comparison"[39m
+    [33mclass[39m=[32m"accent-zinc-900 disabled:opacity-40"[39m
+    [33mtype[39m=[32m"checkbox"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  button:
+
+  Name "Compare selected uploads":
+  [36m<button[39m
+    [33mclass[39m=[32m"rounded-lg bg-zinc-900 px-4 py-2 text-sm font-semibold text-white opacity-40"[39m
+    [33mdisabled[39m=[32m""[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"space-y-3"[39m
+    [36m>[39m
+      [36m<label[39m
+        [33mclass[39m=[32m"flex items-center gap-2 text-sm"[39m
+      [36m>[39m
+        [0mLift[0m
+        [36m<select[39m
+          [33mclass[39m=[32m"rounded-lg border border-zinc-300 px-2 py-1"[39m
+        [36m>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"all"[39m
+          [36m>[39m
+            [0mAll[0m
+          [36m</option>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"squat"[39m
+          [36m>[39m
+            [0mSquat[0m
+          [36m</option>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"deadlift"[39m
+          [36m>[39m
+            [0mDeadlift[0m
+          [36m</option>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"bench_press"[39m
+          [36m>[39m
+            [0mBench Press[0m
+          [36m</option>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"overhead_press"[39m
+          [36m>[39m
+            [0mOverhead Press[0m
+          [36m</option>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"romanian_deadlift"[39m
+          [36m>[39m
+            [0mRomanian Deadlift[0m
+          [36m</option>[39m
+        [36m</select>[39m
+      [36m</label>[39m
+      [36m<p[39m
+        [33mclass[39m=[32m"text-sm text-zinc-600"[39m
+      [36m>[39m
+        [0mSelect two completed uploads of the same lift to compare.[0m
+      [36m</p>[39m
+      [36m<ul[39m
+        [33mclass[39m=[32m"divide-y divide-zinc-200 rounded-xl border border-zinc-200"[39m
+      [36m>[39m
+        [36m<li>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m"block px-3 py-3"[39m
+            [33mhref[39m=[32m"/results/first-analysis"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"flex justify-between text-sm text-zinc-500"[39m
+            [36m>[39m
+              [36m<span>[39m
+                [0mNov 12, 2026[0m
+              [36m</span>[39m
+              [36m<span>[39m
+                [0mAnalyzed[0m
+              [36m</span>[39m
+            [36m</span>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"block font-medium"[39m
+            [36m>[39m
+              [0mSquat · 5 reps[0m
+            [36m</span>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"block text-sm"[39m
+            [36m>[39m
+              [0mHips rise before your shoulders[0m
+            [36m</span>[39m
+          [36m</a>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"mb-3 ml-3 flex w-fit items-center gap-2 text-sm text-zinc-700"[39m
+          [36m>[39m
+            [36m<input[39m
+              [33maria-label[39m=[32m"Select Squat upload from Nov 12, 2026 for comparison"[39m
+              [33mclass[39m=[32m"accent-zinc-900 disabled:opacity-40"[39m
+              [33mtype[39m=[32m"checkbox"[39m
+            [36m/>[39m
+            [0mCompare this upload[0m
+          [36m</label>[39m
+        [36m</li>[39m
+      [36m</ul>[39m
+      [36m<button[39m
+        [33mclass[39m=[32m"rounded-lg bg-zinc-900 px-4 py-2 text-sm font-semibold text-white opacity-40"[39m
+        [33mdisabled[39m=[32m""[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m>[39m
+        [0mCompare selected uploads[0m
+      [36m</button>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+   × US-17 individual feedback in history > us17_multiple_uploads_still_open_individually_before_comparison_is_requested 63ms
+     → Unable to find an accessible element with the role "link" and name `/View feedback/`
+
+Here are the accessible roles:
+
+  combobox:
+
+  Name "Lift":
+  [36m<select[39m
+    [33mclass[39m=[32m"rounded-lg border border-zinc-300 px-2 py-1"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  option:
+
+  Name "All":
+  [36m<option[39m
+    [33mvalue[39m=[32m"all"[39m
+  [36m/>[39m
+
+  Name "Squat":
+  [36m<option[39m
+    [33mvalue[39m=[32m"squat"[39m
+  [36m/>[39m
+
+  Name "Deadlift":
+  [36m<option[39m
+    [33mvalue[39m=[32m"deadlift"[39m
+  [36m/>[39m
+
+  Name "Bench Press":
+  [36m<option[39m
+    [33mvalue[39m=[32m"bench_press"[39m
+  [36m/>[39m
+
+  Name "Overhead Press":
+  [36m<option[39m
+    [33mvalue[39m=[32m"overhead_press"[39m
+  [36m/>[39m
+
+  Name "Romanian Deadlift":
+  [36m<option[39m
+    [33mvalue[39m=[32m"romanian_deadlift"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-sm text-zinc-600"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  list:
+
+  Name "":
+  [36m<ul[39m
+    [33mclass[39m=[32m"divide-y divide-zinc-200 rounded-xl border border-zinc-200"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  listitem:
+
+  Name "":
+  [36m<li />[39m
+
+  Name "":
+  [36m<li />[39m
+
+  --------------------------------------------------
+  link:
+
+  Name "Nov 12, 2026AnalyzedSquat · 5 repsHips rise before your shoulders":
+  [36m<a[39m
+    [33mclass[39m=[32m"block px-3 py-3"[39m
+    [33mhref[39m=[32m"/results/first-analysis"[39m
+  [36m/>[39m
+
+  Name "Nov 12, 2026AnalyzedSquat · 5 repsHips rise before your shoulders":
+  [36m<a[39m
+    [33mclass[39m=[32m"block px-3 py-3"[39m
+    [33mhref[39m=[32m"/results/second-analysis"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  checkbox:
+
+  Name "Select Squat upload from Nov 12, 2026 for comparison":
+  [36m<input[39m
+    [33maria-label[39m=[32m"Select Squat upload from Nov 12, 2026 for comparison"[39m
+    [33mclass[39m=[32m"accent-zinc-900 disabled:opacity-40"[39m
+    [33mtype[39m=[32m"checkbox"[39m
+  [36m/>[39m
+
+  Name "Select Squat upload from Nov 12, 2026 for comparison":
+  [36m<input[39m
+    [33maria-label[39m=[32m"Select Squat upload from Nov 12, 2026 for comparison"[39m
+    [33mclass[39m=[32m"accent-zinc-900 disabled:opacity-40"[39m
+    [33mtype[39m=[32m"checkbox"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  button:
+
+  Name "Compare selected uploads":
+  [36m<button[39m
+    [33mclass[39m=[32m"rounded-lg bg-zinc-900 px-4 py-2 text-sm font-semibold text-white opacity-40"[39m
+    [33mdisabled[39m=[32m""[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"space-y-3"[39m
+    [36m>[39m
+      [36m<label[39m
+        [33mclass[39m=[32m"flex items-center gap-2 text-sm"[39m
+      [36m>[39m
+        [0mLift[0m
+        [36m<select[39m
+          [33mclass[39m=[32m"rounded-lg border border-zinc-300 px-2 py-1"[39m
+        [36m>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"all"[39m
+          [36m>[39m
+            [0mAll[0m
+          [36m</option>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"squat"[39m
+          [36m>[39m
+            [0mSquat[0m
+          [36m</option>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"deadlift"[39m
+          [36m>[39m
+            [0mDeadlift[0m
+          [36m</option>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"bench_press"[39m
+          [36m>[39m
+            [0mBench Press[0m
+          [36m</option>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"overhead_press"[39m
+          [36m>[39m
+            [0mOverhead Press[0m
+          [36m</option>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"romanian_deadlift"[39m
+          [36m>[39m
+            [0mRomanian Deadlift[0m
+          [36m</option>[39m
+        [36m</select>[39m
+      [36m</label>[39m
+      [36m<p[39m
+        [33mclass[39m=[32m"text-sm text-zinc-600"[39m
+      [36m>[39m
+        [0mSelect two completed uploads of the same lift to compare.[0m
+      [36m</p>[39m
+      [36m<ul[39m
+        [33mclass[39m=[32m"divide-y divide-zinc-200 rounded-xl border border-zinc-200"[39m
+      [36m>[39m
+        [36m<li>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m"block px-3 py-3"[39m
+            [33mhref[39m=[32m"/results/first-analysis"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"flex justify-between text-sm text-zinc-500"[39m
+            [36m>[39m
+              [36m<span>[39m
+                [0mNov 12, 2026[0m
+              [36m</span>[39m
+              [36m<span>[39m
+                [0mAnalyzed[0m
+              [36m</span>[39m
+            [36m</span>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"block font-medium"[39m
+            [36m>[39m
+              [0mSquat · 5 reps[0m
+            [36m</span>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"block text-sm"[39m
+            [36m>[39m
+              [0mHips rise before your shoulders[0m
+            [36m</span>[39m
+          [36m</a>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"mb-3 ml-3 flex w-fit items-center gap-2 text-sm text-zinc-700"[39m
+          [36m>[39m
+            [36m<input[39m
+              [33maria-label[39m=[32m"Select Squat upload from Nov 12, 2026 for comparison"[39m
+              [33mclass[39m=[32m"accent-zinc-900 disabled:opacity-40"[39m
+              [33mtype[39m=[32m"checkbox"[39m
+            [36m/>[39m
+            [0mCompare this upload[0m
+          [36m</label>[39m
+        [36m</li>[39m
+        [36m<li>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m"block px-3 py-3"[39m
+            [33mhref[39m=[32m"/results/second-analysis"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"flex justify-between text-sm text-zinc-500"[39m
+            [36m>[39m
+              [36m<span>[39m
+                [0mNov 12, 2026[0m
+              [36m</span>[39m
+              [36m<span>[39m
+                [0mAnalyzed[0m
+              [36m</span>[39m
+            [36m</span>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"block font-medium"[39m
+            [36m>[39m
+              [0mSquat · 5 reps[0m
+            [36m</span>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"block text-sm"[39m
+            [36m>[39m
+              [0mHips rise before your shoulders[0m
+            [36m</span>[39m
+          [36m</a>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"mb-3 ml-3 flex w-fit items-center gap-2 text-sm text-zinc-700"[39m
+          [36m>[39m
+            [36m<input[39m
+              [33maria-label[39m=[32m"Select Squat upload from Nov 12, 2026 for comparison"[39m
+              [33mclass[39m=[32m"accent-zinc-900 disabled:opacity-40"[39m
+              [33mtype[39m=[32m"checkbox"[39m
+            [36m/>[39m
+            [0mCompare this upload[0m
+          [36m</label>[39m
+        [36m</li>[39m
+      [36m</ul>[39m
+      [36m<button[39m
+        [33mclass[39m=[32m"rounded-lg bg-zinc-900 px-4 py-2 text-sm font-semibold text-white opacity-40"[39m
+        [33mdisabled[39m=[32m""[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m>[39m
+        [0mCompare selected uploads[0m
+      [36m</button>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+   × US-17 individual feedback in history > us17_comparison_is_opt_in_and_cancel_clears_the_selection 53ms
+     → Unable to find an accessible element with the role "button" and name "Compare uploads"
+
+Here are the accessible roles:
+
+  combobox:
+
+  Name "Lift":
+  [36m<select[39m
+    [33mclass[39m=[32m"rounded-lg border border-zinc-300 px-2 py-1"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  option:
+
+  Name "All":
+  [36m<option[39m
+    [33mvalue[39m=[32m"all"[39m
+  [36m/>[39m
+
+  Name "Squat":
+  [36m<option[39m
+    [33mvalue[39m=[32m"squat"[39m
+  [36m/>[39m
+
+  Name "Deadlift":
+  [36m<option[39m
+    [33mvalue[39m=[32m"deadlift"[39m
+  [36m/>[39m
+
+  Name "Bench Press":
+  [36m<option[39m
+    [33mvalue[39m=[32m"bench_press"[39m
+  [36m/>[39m
+
+  Name "Overhead Press":
+  [36m<option[39m
+    [33mvalue[39m=[32m"overhead_press"[39m
+  [36m/>[39m
+
+  Name "Romanian Deadlift":
+  [36m<option[39m
+    [33mvalue[39m=[32m"romanian_deadlift"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-sm text-zinc-600"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  list:
+
+  Name "":
+  [36m<ul[39m
+    [33mclass[39m=[32m"divide-y divide-zinc-200 rounded-xl border border-zinc-200"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  listitem:
+
+  Name "":
+  [36m<li />[39m
+
+  Name "":
+  [36m<li />[39m
+
+  --------------------------------------------------
+  link:
+
+  Name "Nov 12, 2026AnalyzedSquat · 5 repsHips rise before your shoulders":
+  [36m<a[39m
+    [33mclass[39m=[32m"block px-3 py-3"[39m
+    [33mhref[39m=[32m"/results/first-analysis"[39m
+  [36m/>[39m
+
+  Name "Nov 12, 2026AnalyzedSquat · 5 repsHips rise before your shoulders":
+  [36m<a[39m
+    [33mclass[39m=[32m"block px-3 py-3"[39m
+    [33mhref[39m=[32m"/results/second-analysis"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  checkbox:
+
+  Name "Select Squat upload from Nov 12, 2026 for comparison":
+  [36m<input[39m
+    [33maria-label[39m=[32m"Select Squat upload from Nov 12, 2026 for comparison"[39m
+    [33mclass[39m=[32m"accent-zinc-900 disabled:opacity-40"[39m
+    [33mtype[39m=[32m"checkbox"[39m
+  [36m/>[39m
+
+  Name "Select Squat upload from Nov 12, 2026 for comparison":
+  [36m<input[39m
+    [33maria-label[39m=[32m"Select Squat upload from Nov 12, 2026 for comparison"[39m
+    [33mclass[39m=[32m"accent-zinc-900 disabled:opacity-40"[39m
+    [33mtype[39m=[32m"checkbox"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  button:
+
+  Name "Compare selected uploads":
+  [36m<button[39m
+    [33mclass[39m=[32m"rounded-lg bg-zinc-900 px-4 py-2 text-sm font-semibold text-white opacity-40"[39m
+    [33mdisabled[39m=[32m""[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"space-y-3"[39m
+    [36m>[39m
+      [36m<label[39m
+        [33mclass[39m=[32m"flex items-center gap-2 text-sm"[39m
+      [36m>[39m
+        [0mLift[0m
+        [36m<select[39m
+          [33mclass[39m=[32m"rounded-lg border border-zinc-300 px-2 py-1"[39m
+        [36m>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"all"[39m
+          [36m>[39m
+            [0mAll[0m
+          [36m</option>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"squat"[39m
+          [36m>[39m
+            [0mSquat[0m
+          [36m</option>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"deadlift"[39m
+          [36m>[39m
+            [0mDeadlift[0m
+          [36m</option>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"bench_press"[39m
+          [36m>[39m
+            [0mBench Press[0m
+          [36m</option>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"overhead_press"[39m
+          [36m>[39m
+            [0mOverhead Press[0m
+          [36m</option>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"romanian_deadlift"[39m
+          [36m>[39m
+            [0mRomanian Deadlift[0m
+          [36m</option>[39m
+        [36m</select>[39m
+      [36m</label>[39m
+      [36m<p[39m
+        [33mclass[39m=[32m"text-sm text-zinc-600"[39m
+      [36m>[39m
+        [0mSelect two completed uploads of the same lift to compare.[0m
+      [36m</p>[39m
+      [36m<ul[39m
+        [33mclass[39m=[32m"divide-y divide-zinc-200 rounded-xl border border-zinc-200"[39m
+      [36m>[39m
+        [36m<li>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m"block px-3 py-3"[39m
+            [33mhref[39m=[32m"/results/first-analysis"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"flex justify-between text-sm text-zinc-500"[39m
+            [36m>[39m
+              [36m<span>[39m
+                [0mNov 12, 2026[0m
+              [36m</span>[39m
+              [36m<span>[39m
+                [0mAnalyzed[0m
+              [36m</span>[39m
+            [36m</span>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"block font-medium"[39m
+            [36m>[39m
+              [0mSquat · 5 reps[0m
+            [36m</span>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"block text-sm"[39m
+            [36m>[39m
+              [0mHips rise before your shoulders[0m
+            [36m</span>[39m
+          [36m</a>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"mb-3 ml-3 flex w-fit items-center gap-2 text-sm text-zinc-700"[39m
+          [36m>[39m
+            [36m<input[39m
+              [33maria-label[39m=[32m"Select Squat upload from Nov 12, 2026 for comparison"[39m
+              [33mclass[39m=[32m"accent-zinc-900 disabled:opacity-40"[39m
+              [33mtype[39m=[32m"checkbox"[39m
+            [36m/>[39m
+            [0mCompare this upload[0m
+          [36m</label>[39m
+        [36m</li>[39m
+        [36m<li>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m"block px-3 py-3"[39m
+            [33mhref[39m=[32m"/results/second-analysis"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"flex justify-between text-sm text-zinc-500"[39m
+            [36m>[39m
+              [36m<span>[39m
+                [0mNov 12, 2026[0m
+              [36m</span>[39m
+              [36m<span>[39m
+                [0mAnalyzed[0m
+              [36m</span>[39m
+            [36m</span>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"block font-medium"[39m
+            [36m>[39m
+              [0mSquat · 5 reps[0m
+            [36m</span>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"block text-sm"[39m
+            [36m>[39m
+              [0mHips rise before your shoulders[0m
+            [36m</span>[39m
+          [36m</a>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"mb-3 ml-3 flex w-fit items-center gap-2 text-sm text-zinc-700"[39m
+          [36m>[39m
+            [36m<input[39m
+              [33maria-label[39m=[32m"Select Squat upload from Nov 12, 2026 for comparison"[39m
+              [33mclass[39m=[32m"accent-zinc-900 disabled:opacity-40"[39m
+              [33mtype[39m=[32m"checkbox"[39m
+            [36m/>[39m
+            [0mCompare this upload[0m
+          [36m</label>[39m
+        [36m</li>[39m
+      [36m</ul>[39m
+      [36m<button[39m
+        [33mclass[39m=[32m"rounded-lg bg-zinc-900 px-4 py-2 text-sm font-semibold text-white opacity-40"[39m
+        [33mdisabled[39m=[32m""[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m>[39m
+        [0mCompare selected uploads[0m
+      [36m</button>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+   × US-17 individual feedback in history > us17_pending_and_failed_uploads_have_individual_progress_or_analysis_actions 57ms
+     → Unable to find an accessible element with the role "link" and name `/View progress/`
+
+Here are the accessible roles:
+
+  combobox:
+
+  Name "Lift":
+  [36m<select[39m
+    [33mclass[39m=[32m"rounded-lg border border-zinc-300 px-2 py-1"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  option:
+
+  Name "All":
+  [36m<option[39m
+    [33mvalue[39m=[32m"all"[39m
+  [36m/>[39m
+
+  Name "Squat":
+  [36m<option[39m
+    [33mvalue[39m=[32m"squat"[39m
+  [36m/>[39m
+
+  Name "Deadlift":
+  [36m<option[39m
+    [33mvalue[39m=[32m"deadlift"[39m
+  [36m/>[39m
+
+  Name "Bench Press":
+  [36m<option[39m
+    [33mvalue[39m=[32m"bench_press"[39m
+  [36m/>[39m
+
+  Name "Overhead Press":
+  [36m<option[39m
+    [33mvalue[39m=[32m"overhead_press"[39m
+  [36m/>[39m
+
+  Name "Romanian Deadlift":
+  [36m<option[39m
+    [33mvalue[39m=[32m"romanian_deadlift"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-sm text-zinc-600"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  list:
+
+  Name "":
+  [36m<ul[39m
+    [33mclass[39m=[32m"divide-y divide-zinc-200 rounded-xl border border-zinc-200"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  listitem:
+
+  Name "":
+  [36m<li />[39m
+
+  Name "":
+  [36m<li />[39m
+
+  --------------------------------------------------
+  link:
+
+  Name "Nov 12, 2026MeasuringSquat · 5 repsHips rise before your shoulders":
+  [36m<a[39m
+    [33mclass[39m=[32m"block px-3 py-3"[39m
+    [33mhref[39m=[32m"/results/first-analysis"[39m
+  [36m/>[39m
+
+  Name "Nov 12, 2026FailedSquat · 5 repsHips rise before your shoulders":
+  [36m<a[39m
+    [33mclass[39m=[32m"block px-3 py-3"[39m
+    [33mhref[39m=[32m"/results/second-analysis"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  checkbox:
+
+  Name "Select Squat upload from Nov 12, 2026 for comparison":
+  [36m<input[39m
+    [33maria-label[39m=[32m"Select Squat upload from Nov 12, 2026 for comparison"[39m
+    [33mclass[39m=[32m"accent-zinc-900 disabled:opacity-40"[39m
+    [33mdisabled[39m=[32m""[39m
+    [33mtype[39m=[32m"checkbox"[39m
+  [36m/>[39m
+
+  Name "Select Squat upload from Nov 12, 2026 for comparison":
+  [36m<input[39m
+    [33maria-label[39m=[32m"Select Squat upload from Nov 12, 2026 for comparison"[39m
+    [33mclass[39m=[32m"accent-zinc-900 disabled:opacity-40"[39m
+    [33mdisabled[39m=[32m""[39m
+    [33mtype[39m=[32m"checkbox"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  button:
+
+  Name "Compare selected uploads":
+  [36m<button[39m
+    [33mclass[39m=[32m"rounded-lg bg-zinc-900 px-4 py-2 text-sm font-semibold text-white opacity-40"[39m
+    [33mdisabled[39m=[32m""[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"space-y-3"[39m
+    [36m>[39m
+      [36m<label[39m
+        [33mclass[39m=[32m"flex items-center gap-2 text-sm"[39m
+      [36m>[39m
+        [0mLift[0m
+        [36m<select[39m
+          [33mclass[39m=[32m"rounded-lg border border-zinc-300 px-2 py-1"[39m
+        [36m>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"all"[39m
+          [36m>[39m
+            [0mAll[0m
+          [36m</option>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"squat"[39m
+          [36m>[39m
+            [0mSquat[0m
+          [36m</option>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"deadlift"[39m
+          [36m>[39m
+            [0mDeadlift[0m
+          [36m</option>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"bench_press"[39m
+          [36m>[39m
+            [0mBench Press[0m
+          [36m</option>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"overhead_press"[39m
+          [36m>[39m
+            [0mOverhead Press[0m
+          [36m</option>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"romanian_deadlift"[39m
+          [36m>[39m
+            [0mRomanian Deadlift[0m
+          [36m</option>[39m
+        [36m</select>[39m
+      [36m</label>[39m
+      [36m<p[39m
+        [33mclass[39m=[32m"text-sm text-zinc-600"[39m
+      [36m>[39m
+        [0mSelect two completed uploads of the same lift to compare.[0m
+      [36m</p>[39m
+      [36m<ul[39m
+        [33mclass[39m=[32m"divide-y divide-zinc-200 rounded-xl border border-zinc-200"[39m
+      [36m>[39m
+        [36m<li>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m"block px-3 py-3"[39m
+            [33mhref[39m=[32m"/results/first-analysis"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"flex justify-between text-sm text-zinc-500"[39m
+            [36m>[39m
+              [36m<span>[39m
+                [0mNov 12, 2026[0m
+              [36m</span>[39m
+              [36m<span>[39m
+                [0mMeasuring[0m
+              [36m</span>[39m
+            [36m</span>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"block font-medium"[39m
+            [36m>[39m
+              [0mSquat · 5 reps[0m
+            [36m</span>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"block text-sm"[39m
+            [36m>[39m
+              [0mHips rise before your shoulders[0m
+            [36m</span>[39m
+          [36m</a>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"mb-3 ml-3 flex w-fit items-center gap-2 text-sm text-zinc-700"[39m
+          [36m>[39m
+            [36m<input[39m
+              [33maria-label[39m=[32m"Select Squat upload from Nov 12, 2026 for comparison"[39m
+              [33mclass[39m=[32m"accent-zinc-900 disabled:opacity-40"[39m
+              [33mdisabled[39m=[32m""[39m
+              [33mtype[39m=[32m"checkbox"[39m
+            [36m/>[39m
+            [0mCompare this upload[0m
+          [36m</label>[39m
+        [36m</li>[39m
+        [36m<li>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m"block px-3 py-3"[39m
+            [33mhref[39m=[32m"/results/second-analysis"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"flex justify-between text-sm text-zinc-500"[39m
+            [36m>[39m
+              [36m<span>[39m
+                [0mNov 12, 2026[0m
+              [36m</span>[39m
+              [36m<span>[39m
+                [0mFailed[0m
+              [36m</span>[39m
+            [36m</span>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"block font-medium"[39m
+            [36m>[39m
+              [0mSquat · 5 reps[0m
+            [36m</span>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"block text-sm"[39m
+            [36m>[39m
+              [0mHips rise before your shoulders[0m
+            [36m</span>[39m
+          [36m</a>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"mb-3 ml-3 flex w-fit items-center gap-2 text-sm text-zinc-700"[39m
+          [36m>[39m
+            [36m<input[39m
+              [33maria-label[39m=[32m"Select Squat upload from Nov 12, 2026 for comparison"[39m
+              [33mclass[39m=[32m"accent-zinc-900 disabled:opacity-40"[39m
+              [33mdisabled[39m=[32m""[39m
+              [33mtype[39m=[32m"checkbox"[39m
+            [36m/>[39m
+            [0mCompare this upload[0m
+          [36m</label>[39m
+        [36m</li>[39m
+      [36m</ul>[39m
+      [36m<button[39m
+        [33mclass[39m=[32m"rounded-lg bg-zinc-900 px-4 py-2 text-sm font-semibold text-white opacity-40"[39m
+        [33mdisabled[39m=[32m""[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m>[39m
+        [0mCompare selected uploads[0m
+      [36m</button>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/__tests__/us17-single-video-feedback.test.tsx > US-17 individual feedback in history > us17_one_upload_has_a_direct_view_feedback_action_without_comparison_controls
+TestingLibraryElementError: Unable to find an accessible element with the role "link" and name `/View feedback/`
+
+Here are the accessible roles:
+
+  combobox:
+
+  Name "Lift":
+  <select
+    class="rounded-lg border border-zinc-300 px-2 py-1"
+  />
+
+  --------------------------------------------------
+  option:
+
+  Name "All":
+  <option
+    value="all"
+  />
+
+  Name "Squat":
+  <option
+    value="squat"
+  />
+
+  Name "Deadlift":
+  <option
+    value="deadlift"
+  />
+
+  Name "Bench Press":
+  <option
+    value="bench_press"
+  />
+
+  Name "Overhead Press":
+  <option
+    value="overhead_press"
+  />
+
+  Name "Romanian Deadlift":
+  <option
+    value="romanian_deadlift"
+  />
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  <p
+    class="text-sm text-zinc-600"
+  />
+
+  --------------------------------------------------
+  list:
+
+  Name "":
+  <ul
+    class="divide-y divide-zinc-200 rounded-xl border border-zinc-200"
+  />
+
+  --------------------------------------------------
+  listitem:
+
+  Name "":
+  <li />
+
+  --------------------------------------------------
+  link:
+
+  Name "Nov 12, 2026AnalyzedSquat · 5 repsHips rise before your shoulders":
+  <a
+    class="block px-3 py-3"
+    href="/results/first-analysis"
+  />
+
+  --------------------------------------------------
+  checkbox:
+
+  Name "Select Squat upload from Nov 12, 2026 for comparison":
+  <input
+    aria-label="Select Squat upload from Nov 12, 2026 for comparison"
+    class="accent-zinc-900 disabled:opacity-40"
+    type="checkbox"
+  />
+
+  --------------------------------------------------
+  button:
+
+  Name "Compare selected uploads":
+  <button
+    class="rounded-lg bg-zinc-900 px-4 py-2 text-sm font-semibold text-white opacity-40"
+    disabled=""
+    type="button"
+  />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      class="space-y-3"
+    >
+      <label
+        class="flex items-center gap-2 text-sm"
+      >
+        Lift
+        <select
+          class="rounded-lg border border-zinc-300 px-2 py-1"
+        >
+          <option
+            value="all"
+          >
+            All
+          </option>
+          <option
+            value="squat"
+          >
+            Squat
+          </option>
+          <option
+            value="deadlift"
+          >
+            Deadlift
+          </option>
+          <option
+            value="bench_press"
+          >
+            Bench Press
+          </option>
+          <option
+            value="overhead_press"
+          >
+            Overhead Press
+          </option>
+          <option
+            value="romanian_deadlift"
+          >
+            Romanian Deadlift
+          </option>
+        </select>
+      </label>
+      <p
+        class="text-sm text-zinc-600"
+      >
+        Select two completed uploads of the same lift to compare.
+      </p>
+      <ul
+        class="divide-y divide-zinc-200 rounded-xl border border-zinc-200"
+      >
+        <li>
+          <a
+            class="block px-3 py-3"
+            href="/results/first-analysis"
+          >
+            <span
+              class="flex justify-between text-sm text-zinc-500"
+            >
+              <span>
+                Nov 12, 2026
+              </span>
+              <span>
+                Analyzed
+              </span>
+            </span>
+            <span
+              class="block font-medium"
+            >
+              Squat · 5 reps
+            </span>
+            <span
+              class="block text-sm"
+            >
+              Hips rise before your shoulders
+            </span>
+          </a>
+          <label
+            class="mb-3 ml-3 flex w-fit items-center gap-2 text-sm text-zinc-700"
+          >
+            <input
+              aria-label="Select Squat upload from Nov 12, 2026 for comparison"
+              class="accent-zinc-900 disabled:opacity-40"
+              type="checkbox"
+            />
+            Compare this upload
+          </label>
+        </li>
+      </ul>
+      <button
+        class="rounded-lg bg-zinc-900 px-4 py-2 text-sm font-semibold text-white opacity-40"
+        disabled=""
+        type="button"
+      >
+        Compare selected uploads
+      </button>
+    </div>
+  </div>
+</body>
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/components/__tests__/us17-single-video-feedback.test.tsx:20:19
+     18|   it("us17_one_upload_has_a_direct_view_feedback_action_without_compar…
+     19|     render(<HistoryList items={[first]} />);
+     20|     expect(screen.getByRole("link", { name: /View feedback/ })).toHave…
+       |                   ^
+     21|     expect(screen.getByText("Hips rise before your shoulders")).toBeIn…
+     22|     expect(screen.queryByRole("checkbox")).not.toBeInTheDocument();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  src/components/__tests__/us17-single-video-feedback.test.tsx > US-17 individual feedback in history > us17_multiple_uploads_still_open_individually_before_comparison_is_requested
+TestingLibraryElementError: Unable to find an accessible element with the role "link" and name `/View feedback/`
+
+Here are the accessible roles:
+
+  combobox:
+
+  Name "Lift":
+  <select
+    class="rounded-lg border border-zinc-300 px-2 py-1"
+  />
+
+  --------------------------------------------------
+  option:
+
+  Name "All":
+  <option
+    value="all"
+  />
+
+  Name "Squat":
+  <option
+    value="squat"
+  />
+
+  Name "Deadlift":
+  <option
+    value="deadlift"
+  />
+
+  Name "Bench Press":
+  <option
+    value="bench_press"
+  />
+
+  Name "Overhead Press":
+  <option
+    value="overhead_press"
+  />
+
+  Name "Romanian Deadlift":
+  <option
+    value="romanian_deadlift"
+  />
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  <p
+    class="text-sm text-zinc-600"
+  />
+
+  --------------------------------------------------
+  list:
+
+  Name "":
+  <ul
+    class="divide-y divide-zinc-200 rounded-xl border border-zinc-200"
+  />
+
+  --------------------------------------------------
+  listitem:
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  --------------------------------------------------
+  link:
+
+  Name "Nov 12, 2026AnalyzedSquat · 5 repsHips rise before your shoulders":
+  <a
+    class="block px-3 py-3"
+    href="/results/first-analysis"
+  />
+
+  Name "Nov 12, 2026AnalyzedSquat · 5 repsHips rise before your shoulders":
+  <a
+    class="block px-3 py-3"
+    href="/results/second-analysis"
+  />
+
+  --------------------------------------------------
+  checkbox:
+
+  Name "Select Squat upload from Nov 12, 2026 for comparison":
+  <input
+    aria-label="Select Squat upload from Nov 12, 2026 for comparison"
+    class="accent-zinc-900 disabled:opacity-40"
+    type="checkbox"
+  />
+
+  Name "Select Squat upload from Nov 12, 2026 for comparison":
+  <input
+    aria-label="Select Squat upload from Nov 12, 2026 for comparison"
+    class="accent-zinc-900 disabled:opacity-40"
+    type="checkbox"
+  />
+
+  --------------------------------------------------
+  button:
+
+  Name "Compare selected uploads":
+  <button
+    class="rounded-lg bg-zinc-900 px-4 py-2 text-sm font-semibold text-white opacity-40"
+    disabled=""
+    type="button"
+  />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      class="space-y-3"
+    >
+      <label
+        class="flex items-center gap-2 text-sm"
+      >
+        Lift
+        <select
+          class="rounded-lg border border-zinc-300 px-2 py-1"
+        >
+          <option
+            value="all"
+          >
+            All
+          </option>
+          <option
+            value="squat"
+          >
+            Squat
+          </option>
+          <option
+            value="deadlift"
+          >
+            Deadlift
+          </option>
+          <option
+            value="bench_press"
+          >
+            Bench Press
+          </option>
+          <option
+            value="overhead_press"
+          >
+            Overhead Press
+          </option>
+          <option
+            value="romanian_deadlift"
+          >
+            Romanian Deadlift
+          </option>
+        </select>
+      </label>
+      <p
+        class="text-sm text-zinc-600"
+      >
+        Select two completed uploads of the same lift to compare.
+      </p>
+      <ul
+        class="divide-y divide-zinc-200 rounded-xl border border-zinc-200"
+      >
+        <li>
+          <a
+            class="block px-3 py-3"
+            href="/results/first-analysis"
+          >
+            <span
+              class="flex justify-between text-sm text-zinc-500"
+            >
+              <span>
+                Nov 12, 2026
+              </span>
+              <span>
+                Analyzed
+              </span>
+            </span>
+            <span
+              class="block font-medium"
+            >
+              Squat · 5 reps
+            </span>
+            <span
+              class="block text-sm"
+            >
+              Hips rise before your shoulders
+            </span>
+          </a>
+          <label
+            class="mb-3 ml-3 flex w-fit items-center gap-2 text-sm text-zinc-700"
+          >
+            <input
+              aria-label="Select Squat upload from Nov 12, 2026 for comparison"
+              class="accent-zinc-900 disabled:opacity-40"
+              type="checkbox"
+            />
+            Compare this upload
+          </label>
+        </li>
+        <li>
+          <a
+            class="block px-3 py-3"
+            href="/results/second-analysis"
+          >
+            <span
+              class="flex justify-between text-sm text-zinc-500"
+            >
+              <span>
+                Nov 12, 2026
+              </span>
+              <span>
+                Analyzed
+              </span>
+            </span>
+            <span
+              class="block font-medium"
+            >
+              Squat · 5 reps
+            </span>
+            <span
+              class="block text-sm"
+            >
+              Hips rise before your shoulders
+            </span>
+          </a>
+          <label
+            class="mb-3 ml-3 flex w-fit items-center gap-2 text-sm text-zinc-700"
+          >
+            <input
+              aria-label="Select Squat upload from Nov 12, 2026 for comparison"
+              class="accent-zinc-900 disabled:opacity-40"
+              type="checkbox"
+            />
+            Compare this upload
+          </label>
+        </li>
+      </ul>
+      <button
+        class="rounded-lg bg-zinc-900 px-4 py-2 text-sm font-semibold text-white opacity-40"
+        disabled=""
+        type="button"
+      >
+        Compare selected uploads
+      </button>
+    </div>
+  </div>
+</body>
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:109:15
+ ❯ src/components/__tests__/us17-single-video-feedback.test.tsx:29:19
+     27|   it("us17_multiple_uploads_still_open_individually_before_comparison_…
+     28|     render(<HistoryList items={[first, second]} />);
+     29|     expect(screen.getAllByRole("link", { name: /View feedback/ }).map(…
+       |                   ^
+     30|       .toEqual(["/results/first-analysis", "/results/second-analysis"]…
+     31|     expect(screen.getByRole("button", { name: "Compare uploads", exact…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  src/components/__tests__/us17-single-video-feedback.test.tsx > US-17 individual feedback in history > us17_comparison_is_opt_in_and_cancel_clears_the_selection
+TestingLibraryElementError: Unable to find an accessible element with the role "button" and name "Compare uploads"
+
+Here are the accessible roles:
+
+  combobox:
+
+  Name "Lift":
+  <select
+    class="rounded-lg border border-zinc-300 px-2 py-1"
+  />
+
+  --------------------------------------------------
+  option:
+
+  Name "All":
+  <option
+    value="all"
+  />
+
+  Name "Squat":
+  <option
+    value="squat"
+  />
+
+  Name "Deadlift":
+  <option
+    value="deadlift"
+  />
+
+  Name "Bench Press":
+  <option
+    value="bench_press"
+  />
+
+  Name "Overhead Press":
+  <option
+    value="overhead_press"
+  />
+
+  Name "Romanian Deadlift":
+  <option
+    value="romanian_deadlift"
+  />
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  <p
+    class="text-sm text-zinc-600"
+  />
+
+  --------------------------------------------------
+  list:
+
+  Name "":
+  <ul
+    class="divide-y divide-zinc-200 rounded-xl border border-zinc-200"
+  />
+
+  --------------------------------------------------
+  listitem:
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  --------------------------------------------------
+  link:
+
+  Name "Nov 12, 2026AnalyzedSquat · 5 repsHips rise before your shoulders":
+  <a
+    class="block px-3 py-3"
+    href="/results/first-analysis"
+  />
+
+  Name "Nov 12, 2026AnalyzedSquat · 5 repsHips rise before your shoulders":
+  <a
+    class="block px-3 py-3"
+    href="/results/second-analysis"
+  />
+
+  --------------------------------------------------
+  checkbox:
+
+  Name "Select Squat upload from Nov 12, 2026 for comparison":
+  <input
+    aria-label="Select Squat upload from Nov 12, 2026 for comparison"
+    class="accent-zinc-900 disabled:opacity-40"
+    type="checkbox"
+  />
+
+  Name "Select Squat upload from Nov 12, 2026 for comparison":
+  <input
+    aria-label="Select Squat upload from Nov 12, 2026 for comparison"
+    class="accent-zinc-900 disabled:opacity-40"
+    type="checkbox"
+  />
+
+  --------------------------------------------------
+  button:
+
+  Name "Compare selected uploads":
+  <button
+    class="rounded-lg bg-zinc-900 px-4 py-2 text-sm font-semibold text-white opacity-40"
+    disabled=""
+    type="button"
+  />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      class="space-y-3"
+    >
+      <label
+        class="flex items-center gap-2 text-sm"
+      >
+        Lift
+        <select
+          class="rounded-lg border border-zinc-300 px-2 py-1"
+        >
+          <option
+            value="all"
+          >
+            All
+          </option>
+          <option
+            value="squat"
+          >
+            Squat
+          </option>
+          <option
+            value="deadlift"
+          >
+            Deadlift
+          </option>
+          <option
+            value="bench_press"
+          >
+            Bench Press
+          </option>
+          <option
+            value="overhead_press"
+          >
+            Overhead Press
+          </option>
+          <option
+            value="romanian_deadlift"
+          >
+            Romanian Deadlift
+          </option>
+        </select>
+      </label>
+      <p
+        class="text-sm text-zinc-600"
+      >
+        Select two completed uploads of the same lift to compare.
+      </p>
+      <ul
+        class="divide-y divide-zinc-200 rounded-xl border border-zinc-200"
+      >
+        <li>
+          <a
+            class="block px-3 py-3"
+            href="/results/first-analysis"
+          >
+            <span
+              class="flex justify-between text-sm text-zinc-500"
+            >
+              <span>
+                Nov 12, 2026
+              </span>
+              <span>
+                Analyzed
+              </span>
+            </span>
+            <span
+              class="block font-medium"
+            >
+              Squat · 5 reps
+            </span>
+            <span
+              class="block text-sm"
+            >
+              Hips rise before your shoulders
+            </span>
+          </a>
+          <label
+            class="mb-3 ml-3 flex w-fit items-center gap-2 text-sm text-zinc-700"
+          >
+            <input
+              aria-label="Select Squat upload from Nov 12, 2026 for comparison"
+              class="accent-zinc-900 disabled:opacity-40"
+              type="checkbox"
+            />
+            Compare this upload
+          </label>
+        </li>
+        <li>
+          <a
+            class="block px-3 py-3"
+            href="/results/second-analysis"
+          >
+            <span
+              class="flex justify-between text-sm text-zinc-500"
+            >
+              <span>
+                Nov 12, 2026
+              </span>
+              <span>
+                Analyzed
+              </span>
+            </span>
+            <span
+              class="block font-medium"
+            >
+              Squat · 5 reps
+            </span>
+            <span
+              class="block text-sm"
+            >
+              Hips rise before your shoulders
+            </span>
+          </a>
+          <label
+            class="mb-3 ml-3 flex w-fit items-center gap-2 text-sm text-zinc-700"
+          >
+            <input
+              aria-label="Select Squat upload from Nov 12, 2026 for comparison"
+              class="accent-zinc-900 disabled:opacity-40"
+              type="checkbox"
+            />
+            Compare this upload
+          </label>
+        </li>
+      </ul>
+      <button
+        class="rounded-lg bg-zinc-900 px-4 py-2 text-sm font-semibold text-white opacity-40"
+        disabled=""
+        type="button"
+      >
+        Compare selected uploads
+      </button>
+    </div>
+  </div>
+</body>
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/components/__tests__/us17-single-video-feedback.test.tsx:38:34
+     36|   it("us17_comparison_is_opt_in_and_cancel_clears_the_selection", asyn…
+     37|     render(<HistoryList items={[first, second]} />);
+     38|     await userEvent.click(screen.getByRole("button", { name: "Compare …
+       |                                  ^
+     39|     const choices = screen.getAllByRole("checkbox");
+     40|     await userEvent.click(choices[0]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  src/components/__tests__/us17-single-video-feedback.test.tsx > US-17 individual feedback in history > us17_pending_and_failed_uploads_have_individual_progress_or_analysis_actions
+TestingLibraryElementError: Unable to find an accessible element with the role "link" and name `/View progress/`
+
+Here are the accessible roles:
+
+  combobox:
+
+  Name "Lift":
+  <select
+    class="rounded-lg border border-zinc-300 px-2 py-1"
+  />
+
+  --------------------------------------------------
+  option:
+
+  Name "All":
+  <option
+    value="all"
+  />
+
+  Name "Squat":
+  <option
+    value="squat"
+  />
+
+  Name "Deadlift":
+  <option
+    value="deadlift"
+  />
+
+  Name "Bench Press":
+  <option
+    value="bench_press"
+  />
+
+  Name "Overhead Press":
+  <option
+    value="overhead_press"
+  />
+
+  Name "Romanian Deadlift":
+  <option
+    value="romanian_deadlift"
+  />
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  <p
+    class="text-sm text-zinc-600"
+  />
+
+  --------------------------------------------------
+  list:
+
+  Name "":
+  <ul
+    class="divide-y divide-zinc-200 rounded-xl border border-zinc-200"
+  />
+
+  --------------------------------------------------
+  listitem:
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  --------------------------------------------------
+  link:
+
+  Name "Nov 12, 2026MeasuringSquat · 5 repsHips rise before your shoulders":
+  <a
+    class="block px-3 py-3"
+    href="/results/first-analysis"
+  />
+
+  Name "Nov 12, 2026FailedSquat · 5 repsHips rise before your shoulders":
+  <a
+    class="block px-3 py-3"
+    href="/results/second-analysis"
+  />
+
+  --------------------------------------------------
+  checkbox:
+
+  Name "Select Squat upload from Nov 12, 2026 for comparison":
+  <input
+    aria-label="Select Squat upload from Nov 12, 2026 for comparison"
+    class="accent-zinc-900 disabled:opacity-40"
+    disabled=""
+    type="checkbox"
+  />
+
+  Name "Select Squat upload from Nov 12, 2026 for comparison":
+  <input
+    aria-label="Select Squat upload from Nov 12, 2026 for comparison"
+    class="accent-zinc-900 disabled:opacity-40"
+    disabled=""
+    type="checkbox"
+  />
+
+  --------------------------------------------------
+  button:
+
+  Name "Compare selected uploads":
+  <button
+    class="rounded-lg bg-zinc-900 px-4 py-2 text-sm font-semibold text-white opacity-40"
+    disabled=""
+    type="button"
+  />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      class="space-y-3"
+    >
+      <label
+        class="flex items-center gap-2 text-sm"
+      >
+        Lift
+        <select
+          class="rounded-lg border border-zinc-300 px-2 py-1"
+        >
+          <option
+            value="all"
+          >
+            All
+          </option>
+          <option
+            value="squat"
+          >
+            Squat
+          </option>
+          <option
+            value="deadlift"
+          >
+            Deadlift
+          </option>
+          <option
+            value="bench_press"
+          >
+            Bench Press
+          </option>
+          <option
+            value="overhead_press"
+          >
+            Overhead Press
+          </option>
+          <option
+            value="romanian_deadlift"
+          >
+            Romanian Deadlift
+          </option>
+        </select>
+      </label>
+      <p
+        class="text-sm text-zinc-600"
+      >
+        Select two completed uploads of the same lift to compare.
+      </p>
+      <ul
+        class="divide-y divide-zinc-200 rounded-xl border border-zinc-200"
+      >
+        <li>
+          <a
+            class="block px-3 py-3"
+            href="/results/first-analysis"
+          >
+            <span
+              class="flex justify-between text-sm text-zinc-500"
+            >
+              <span>
+                Nov 12, 2026
+              </span>
+              <span>
+                Measuring
+              </span>
+            </span>
+            <span
+              class="block font-medium"
+            >
+              Squat · 5 reps
+            </span>
+            <span
+              class="block text-sm"
+            >
+              Hips rise before your shoulders
+            </span>
+          </a>
+          <label
+            class="mb-3 ml-3 flex w-fit items-center gap-2 text-sm text-zinc-700"
+          >
+            <input
+              aria-label="Select Squat upload from Nov 12, 2026 for comparison"
+              class="accent-zinc-900 disabled:opacity-40"
+              disabled=""
+              type="checkbox"
+            />
+            Compare this upload
+          </label>
+        </li>
+        <li>
+          <a
+            class="block px-3 py-3"
+            href="/results/second-analysis"
+          >
+            <span
+              class="flex justify-between text-sm text-zinc-500"
+            >
+              <span>
+                Nov 12, 2026
+              </span>
+              <span>
+                Failed
+              </span>
+            </span>
+            <span
+              class="block font-medium"
+            >
+              Squat · 5 reps
+            </span>
+            <span
+              class="block text-sm"
+            >
+              Hips rise before your shoulders
+            </span>
+          </a>
+          <label
+            class="mb-3 ml-3 flex w-fit items-center gap-2 text-sm text-zinc-700"
+          >
+            <input
+              aria-label="Select Squat upload from Nov 12, 2026 for comparison"
+              class="accent-zinc-900 disabled:opacity-40"
+              disabled=""
+              type="checkbox"
+            />
+            Compare this upload
+          </label>
+        </li>
+      </ul>
+      <button
+        class="rounded-lg bg-zinc-900 px-4 py-2 text-sm font-semibold text-white opacity-40"
+        disabled=""
+        type="button"
+      >
+        Compare selected uploads
+      </button>
+    </div>
+  </div>
+</body>
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/components/__tests__/us17-single-video-feedback.test.tsx:58:19
+     56|       { ...second, status: "failed", final_status: null, status_label:…
+     57|     ]} />);
+     58|     expect(screen.getByRole("link", { name: /View progress/ })).toHave…
+       |                   ^
+     59|     expect(screen.getByRole("link", { name: /View analysis/ })).toHave…
+     60|     expect(screen.queryByRole("button", { name: /Compare/ })).not.toBe…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed (4)
+   Start at  11:32:59
+   Duration  11.12s (transform 185ms, setup 1.90s, collect 1.00s, tests 585ms, environment 6.76s, prepare 257ms)

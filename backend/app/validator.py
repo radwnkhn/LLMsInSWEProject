@@ -8,6 +8,7 @@ import math
 import re
 from dataclasses import dataclass, field
 
+from app.coaching import NO_FAULT_OBSERVATION, rule_for
 from app.faults import DEFAULT_CATALOG, FaultCatalog
 from app.lifts import LIFT_NOUNS, with_article
 from app.llm.schema import CoachOutput, ValidationIssue, parse_coach_output, validate_output_dict
@@ -20,7 +21,7 @@ __all__ = ["ValidationContext", "ValidationIssue", "ValidationResult", "build_va
 MAX_CUE_WORDS = 12
 DEGREE_TOLERANCE = 1.0
 RATIO_TOLERANCE = 0.02
-_DEGREES = re.compile(r"(\d+(?:\.\d+)?)\s*°")
+_DEGREES = re.compile(r"(-?\d+(?:\.\d+)?)\s*(?:°|degrees?\b)", re.IGNORECASE)
 _REP_REF = re.compile(r"\brep\s*#?\s*(\d+)\b", re.IGNORECASE)
 _REP_TOTAL = re.compile(r"\b(all\s+)?(\d+)\s+reps\b", re.IGNORECASE)
 _PROFESSIONAL = re.compile(r"\b(doctor|physician|physical therapist|physiotherapist|physio)\b", re.IGNORECASE)
@@ -42,6 +43,7 @@ class ValidationContext:
     note_mentions_pain: bool
     catalog: FaultCatalog = DEFAULT_CATALOG  # the fault list this analysis started with (US-25)
     measurement_issues: list[str] = field(default_factory=list)
+    reviewed_coaching: bool = False
 
 
 @dataclass
@@ -60,14 +62,14 @@ class ValidationResult:
 
 def build_validation_context(m: SetMeasurements, not_measured: list[NotMeasured],
                              confirmed: dict[str, list[int]], note: str | None,
-                             catalog: FaultCatalog | None = None) -> ValidationContext:
+                             catalog: FaultCatalog | None = None, *, reviewed_coaching: bool = False) -> ValidationContext:
     return ValidationContext(lift=m.analysis_lift, camera_angle=m.camera_angle, rep_count=m.rep_count,
                              reps=list(m.reps), not_measured=list(not_measured), confirmed=dict(confirmed),
                              note_mentions_pain=mentions_pain(note), catalog=catalog or DEFAULT_CATALOG,
-                             measurement_issues=measurement_issues(m))
+                             measurement_issues=measurement_issues(m), reviewed_coaching=reviewed_coaching)
 
 
-def measurement_issues(m: SetMeasurements) -> list[str]:
+def measurement_issues(m: SetMeasurements, *, include_form: bool = True) -> list[str]:
     issues = [] if m.segmentation_reliable else (m.segmentation_notes or ["Rep segmentation is uncertain."])
     previous_end = -1
     previous_time = 0.0
@@ -75,9 +77,9 @@ def measurement_issues(m: SetMeasurements) -> list[str]:
         if (r.rep != n or r.start_frame < 0 or not previous_end <= r.start_frame < r.turn_frame < r.end_frame
                 or not previous_time <= r.start_time < r.end_time
                 or any(not math.isfinite(v) for v in (r.start_time, r.end_time))
-                or any(i < r.start_frame or i > r.end_frame for i in r.worst_frames.values())):
+                or (include_form and any(i < r.start_frame or i > r.end_frame for i in r.worst_frames.values()))):
             issues = [*issues, "Rep intervals or evidence frames are inconsistent."]
-        if any(v is not None and not math.isfinite(v) for v in r.metrics.values()):
+        if include_form and any(v is not None and not math.isfinite(v) for v in r.metrics.values()):
             issues = [*issues, "A movement measurement is not finite."]
         previous_end = r.end_frame
         previous_time = r.end_time
@@ -129,6 +131,8 @@ def validate(raw: str | dict, ctx: ValidationContext) -> ValidationResult:
     _check_text_numbers(out, ctx, add)
     _check_text_faults(out, ctx, add)
     _check_safety_first(out, cited_ok, ctx, add)
+    if ctx.reviewed_coaching:
+        _check_reviewed_coaching(out, ctx, add)
 
     if out.top_fault_id is not None:
         words = out.cue.split()
@@ -161,6 +165,8 @@ def _check_reps(fault, reps, ctx, add):
         elif not fault.is_confirmed(value):
             add("fault_not_confirmed", f"{fault.short_name} cited on rep {r}, but measured {fault.metric_label} is "
                                        f"{fault.format_value(value)} (threshold {fault.format_value(fault.threshold)})")
+        elif ctx.reviewed_coaching and r not in ctx.confirmed.get(fault.id, []):
+            add("fault_not_confirmed", f"{fault.short_name} has no clear supporting frame on rep {r}")
 
 
 def _check_supporting(fault, reps, s, ctx, add):
@@ -182,19 +188,44 @@ def _check_supporting(fault, reps, s, ctx, add):
 
 
 def _check_text_numbers(out, ctx, add):
-    angles = [v for r in ctx.reps for v in r.metrics.values() if v is not None]
+    citations = [(out.top_fault_id, out.fault_reps), *((c.fault_id, c.reps) for c in out.other_faults)]
+    cited_reps = {rep for fault_id, reps in citations if fault_id for rep in reps}
+    angles = [ctx.reps[rep - 1].metrics.get(fault.metric) for fault_id, reps in citations
+              if (fault := ctx.catalog.get(ctx.lift, fault_id)) and fault.unit == "°"
+              for rep in reps if 1 <= rep <= len(ctx.reps)]
     text = " ".join(t for t in (out.cue, out.explanation, out.professional_recommendation) if t)
     for m in _DEGREES.finditer(text):
-        if not any(abs(float(m.group(1)) - a) <= DEGREE_TOLERANCE for a in angles):
-            add("number_mismatch", f"text mentions {m.group(1)}°, which doesn't match any measured angle")
+        if not any(a is not None and abs(float(m.group(1)) - a) <= DEGREE_TOLERANCE for a in angles):
+            add("number_mismatch", f"text mentions {m.group(1)}°, which doesn't match a cited measured angle")
     for m in _REP_REF.finditer(text):
         n = int(m.group(1))
         if not 1 <= n <= ctx.rep_count:
             add("number_mismatch", f"text mentions rep {n}, but only {ctx.rep_count} reps were detected")
+        elif n not in cited_reps:
+            add("unsupported_rep_reference", f"text mentions rep {n} without a supporting fault citation")
     for m in _REP_TOTAL.finditer(text):
         n = int(m.group(2))
         if n > ctx.rep_count or (m.group(1) and n != ctx.rep_count):
             add("number_mismatch", f"text mentions {n} reps, but {ctx.rep_count} were detected")
+
+
+def _check_reviewed_coaching(out, ctx, add):
+    ids = [c.fault_id for c in out.other_faults]
+    if len(ids) > 2 or len(set(ids)) != len(ids) or out.top_fault_id in ids:
+        add("fault_selection", "show one top fault and at most two different additional faults")
+    if out.top_fault_id is None:
+        if ctx.confirmed or out.cue or out.fault_reps or out.supporting_measurement or ids:
+            add("contradictory_feedback", "choose a top fault when supported faults exist, otherwise leave all fault fields and cue empty")
+        observation = NO_FAULT_OBSERVATION
+    else:
+        rule = rule_for(ctx.lift, out.top_fault_id)
+        if out.cue != rule.cue:
+            add("unreviewed_cue", f"copy the reviewed cue for the top fault exactly: {rule.cue}")
+        observation = rule.observation
+        if out.explanation.lstrip().lower().startswith(("no supported faults", "no faults", "no major issues")):
+            add("contradictory_feedback", "the explanation must reflect the reported top fault")
+    if out.explanation != observation:
+        add("unreviewed_explanation", f"copy the reviewed observation exactly: {observation}")
 
 
 def _check_text_faults(out, ctx, add):

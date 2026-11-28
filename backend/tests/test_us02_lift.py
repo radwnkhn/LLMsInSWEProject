@@ -14,13 +14,23 @@ def test_us02_backend_knows_the_supported_lifts():
 # ---- [integration] the selected lift is saved with the upload and passed to the analysis ----
 
 @pytest.mark.parametrize("lift,filename", [("squat", "set.mp4"), ("deadlift", "deadlift.mp4"), ("bench_press", "bench.mp4")])
-def test_us02_selected_lift_saved_and_passed_to_analysis(client, services, lift, filename):
+def test_us02_selected_lift_saved_and_passed_to_analysis(client, services, lift, filename, monkeypatch):
+    from app import uploads
+
+    seen = []
+    analyze = uploads.analyze_set
+
+    def record_selection(frames, selected, *args, **kwargs):
+        seen.append(selected)
+        return analyze(frames, selected, *args, **kwargs)
+
+    monkeypatch.setattr(uploads, "analyze_set", record_selection)
     headers, _ = signup(client)
     analysis_id = upload_ok(client, headers, lift=lift, filename=filename)
     analysis = services.repo.get_analysis(analysis_id)
     assert analysis.lift == lift
     assert services.repo.get_upload(analysis.upload_id).lift == lift
-    assert services.llm.requests[-1].payload["lift"] == lift
+    assert seen == [lift]
     assert client.get(f"/analyses/{analysis_id}", headers=headers).json()["lift"] == lift
 
 

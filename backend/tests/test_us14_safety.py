@@ -1,12 +1,11 @@
 """US-14: Safety issues always come first. (Warning label: frontend/src/components/__tests__/us14-*.test.tsx.)"""
-import numpy as np
 import pytest
 
 from app.faults import faults_for
 from app.lifts import LIFTS
 from app.pipeline import analyze_set
 from app.results import build_result_view
-from app.testing.fakes import RuleFollowingLLM
+from app.testing.fakes import RuleFollowingLLM, synthetic_image
 from app.testing.synthetic import squat
 from app.validator import validate
 from tests.helpers import coach_output, context_for
@@ -68,7 +67,7 @@ def test_us14_accepts_safety_fault_on_top(both):
 
 def test_us14_result_view_flags_safety_faults():
     outcome = analyze_set(squat(5, view="front", valgus={4: 16}, depth_deg={2: 70}), "squat", note=None,
-                          llm=RuleFollowingLLM(), fps=30, frame_loader=lambda i: np.zeros((360, 640, 3), np.uint8))
+                          llm=RuleFollowingLLM(), fps=30, frame_loader=synthetic_image)
     view = build_result_view(outcome, note=None)
     assert view["top_fix"]["fault_id"] == "knee_cave"
     assert view["top_fix"]["safety"] is True

@@ -8,7 +8,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 from app.faults import Fault
-from app.measure import RepMeasurement
+from app.measure import CONFIDENCE_THRESHOLD, RepMeasurement
 from app.pose import Landmark
 
 SKELETON = [
@@ -23,7 +23,6 @@ SKELETON = [
 LINE_COLOR = (0, 220, 255)      # BGR yellow
 JOINT_COLOR = (255, 255, 255)
 LABEL_BG = (24, 24, 24)
-MIN_DRAW_CONFIDENCE = 0.3
 
 
 @dataclass(frozen=True)
@@ -47,6 +46,8 @@ def select_annotation_frame(rep: RepMeasurement, metric: str) -> int:
 
 
 def measurement_label(fault: Fault, value: float) -> str:
+    if fault.metric == "wrist_height_diff_ratio":
+        return f"Wrist height gap {value:.2f}"
     return fault.label_format.format(value=value)
 
 
@@ -57,8 +58,11 @@ def draw_annotation(image: np.ndarray, landmarks: dict[str, Landmark] | None, la
     thickness = max(2, w // 200)
     if landmarks:
         def px(name):
-            lm = landmarks[name]
-            return (int(round(lm.x * w)), int(round(lm.y * h))) if lm.confidence >= MIN_DRAW_CONFIDENCE else None
+            lm = landmarks.get(name)
+            if (lm is None or not CONFIDENCE_THRESHOLD <= lm.confidence <= 1
+                    or not (0 <= lm.x <= 1 and 0 <= lm.y <= 1)):
+                return None
+            return min(w - 1, int(round(lm.x * w))), min(h - 1, int(round(lm.y * h)))
 
         def mid(a, b):
             pa, pb = px(a), px(b)

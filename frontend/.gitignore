@@ -17,6 +17,7 @@
 /.next/
 /.next-e2e/
 /.next-us21-e2e/
+/.next-feedback-e2e/
 /out/
 
 # production

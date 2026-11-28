@@ -14,7 +14,7 @@ video does not support a reliable assessment, Alibi explains what could not be m
   video with guidance on camera placement.
 - Follow analysis progress, view results, and retry a failed analysis using the saved video.
 - Preview an upload and optionally choose a start and end time for analysis while keeping the full video.
-- Review measured reps, annotated frames, and coaching feedback.
+- Review coaching explanations, measured reps, annotated frames, and a pose skeleton over your video.
 - Browse your history and compare completed sets of the same lift.
 - Rate feedback and delete individual uploads or your account.
 - As an admin, review analyses and validation attempts and manage the lift fault catalog.

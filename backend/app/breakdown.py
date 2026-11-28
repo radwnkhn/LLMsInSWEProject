@@ -3,12 +3,12 @@ from __future__ import annotations
 
 from app.measure import RepMeasurement
 
-FATIGUE_NOTE = "Form broke down late in the set, likely from fatigue."
+FATIGUE_NOTE = "The checks flagged movement findings only in the final third of the set."
 MIN_REPS_FOR_FATIGUE = 3
 
 
 def build_rep_breakdown(reps: list[RepMeasurement], faults_by_rep: dict[int, list[str]]) -> dict:
-    """One row per rep: "Clean" or its faults. Adds a fatigue note when faults appear only in the last third."""
+    """One row per rep, with a note when every finding occurs in the last third."""
     rows = [{"rep": r.rep, "start_time": r.start_time, "end_time": r.end_time,
              "faults": list(faults_by_rep.get(r.rep, [])), "clean": not faults_by_rep.get(r.rep)} for r in reps]
     n = len(reps)

@@ -284,10 +284,12 @@ def test_us22_trainer_list_shows_lift_and_status_newest_first(client, admin, tra
     upload_ok(client, lifter)
     _assigned(client, admin, trainer[1])
     upload_ok(client, lifter, filename="bench.mp4", lift="bench_press")
-    _assigned(client, admin, trainer[1], lift="bench_press")
+    assert _assign(client, admin, trainer[1], 1, lift="bench_press").status_code == 409
+    upload_ok(client, lifter, filename="deadlift.mp4", lift="deadlift")
+    _assigned(client, admin, trainer[1], lift="deadlift")
     items = _mine(client, trainer[0])
     assert [(i["lift"], i["lift_label"], i["status"], i["status_label"]) for i in items] == [
-        ("bench_press", "Bench Press", "waiting", "To grade"), ("squat", "Squat", "waiting", "To grade")]
+        ("deadlift", "Deadlift", "waiting", "To grade"), ("squat", "Squat", "waiting", "To grade")]
 
 
 # ---- 3. [integration] no names or emails ----

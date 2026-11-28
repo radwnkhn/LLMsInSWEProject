@@ -1,0 +1,200 @@
+
+> frontend@0.1.0 test:coverage
+> vitest run --coverage --maxWorkers=2
+
+
+ RUN  v3.2.7 C:/Users/imran/LLMsInSWEProject/frontend
+      Coverage enabled with v8
+
+ ✓ src/components/__tests__/us24-thresholds.test.tsx (12 tests) 6689ms
+   ✓ US-24 threshold editing > us24_edit_form_shows_the_current_threshold_with_its_unit_and_allowed_range  1548ms
+   ✓ US-24 threshold editing > us24_saving_sends_the_new_threshold_and_shows_the_new_rule  860ms
+   ✓ US-24 threshold editing > us24_invalid_threshold__is_rejected_before_saving  377ms
+   ✓ US-24 threshold editing > us24_invalid_threshold_181_is_rejected_before_saving  967ms
+   ✓ US-24 threshold editing > us24_invalid_threshold_-1_is_rejected_before_saving  452ms
+   ✓ US-24 threshold editing > us24_ratio_thresholds_use_their_own_range  820ms
+   ✓ US-24 threshold editing > us24_a_threshold_the_api_rejects_shows_its_reason  405ms
+   ✓ US-24 threshold change log > us24_saving_a_threshold_refreshes_the_change_log  751ms
+ ✓ src/components/__tests__/us25-fault-list.test.tsx (9 tests) 9791ms
+   ✓ US-25 fault list page > us25_lists_every_fault_per_lift_with_category_safety_measurement_and_status  1411ms
+   ✓ US-25 fault list page > us25_editing_saves_the_display_name_and_short_description  1567ms
+   ✓ US-25 fault list page > us25_blank_or_too_long_names_are_rejected_before_saving  2605ms
+   ✓ US-25 fault list page > us25_disable_and_enable_switch_the_fault_status  327ms
+   ✓ US-25 fault list page > us25_add_form_offers_only_measurements_the_lift_already_computes  599ms
+   ✓ US-25 fault list page > us25_adding_a_fault_sends_it_and_lists_it_under_its_lift  1700ms
+   ✓ US-25 fault list page > us25_rejected_additions_show_the_reason  1277ms
+ ✓ src/components/__tests__/us22-grading.test.tsx (20 tests) 4619ms
+   ✓ US-22 admin grading page > us22_admin_assigns_a_sample_to_a_trainer_with_a_count_and_optional_lift  1572ms
+   ✓ US-22 admin grading page > us22_count_51_is_rejected_before_assigning  610ms
+   ✓ US-22 trainer pages > us22_before_answering_the_trainer_sees_the_video_but_not_our_feedback  584ms
+ ✓ src/components/__tests__/us27-moderation.test.tsx (11 tests) 4077ms
+   ✓ US-27 usage > us27_shows_signups_and_uploads_per_day_with_totals  1340ms
+   ✓ US-27 usage > us27_choosing_dates_reloads_usage_and_uploads  446ms
+   ✓ US-27 removing an upload > us27_remove_asks_for_confirmation_and_a_reason_before_removing  611ms
+   ✓ US-27 removing an upload > us27_confirmed_removal_takes_the_upload_off_the_list_and_logs_it  525ms
+   ✓ US-27 removing an upload > us27_a_failed_removal_keeps_the_dialog_open_with_the_reason  355ms
+   ✓ US-27 removing an upload > us27_moderation_log_shows_who_removed_what_when_and_why  369ms
+ ✓ src/components/__tests__/us04-upload-form.test.tsx (9 tests) 3580ms
+   ✓ US-04 upload a set video from my phone > us04_wrong_type_rejected_before_uploading  660ms
+   ✓ US-04 upload a set video from my phone > us04_too_long_video_rejected_with_the_limit  656ms
+   ✓ US-04 upload a set video from my phone > us04_progress_is_shown_as_a_percentage  349ms
+   ✓ US-04 upload a set video from my phone > us04_success_hands_back_the_analysis_id  592ms
+   ✓ US-04 upload a set video from my phone > us04_failed_upload_shows_error_with_retry_that_reuses_the_file  371ms
+   ✓ US-04 upload a set video from my phone > us04_server_rejection_message_is_shown  326ms
+ ✓ src/components/__tests__/us23-metrics.test.tsx (10 tests) 2577ms
+   ✓ US-23 hypothesis metrics dashboard > us23_shows_the_four_metrics_with_value_target_fail_line_and_status  1010ms
+   ✓ US-23 hypothesis metrics dashboard > us23_filtering_by_date_range_reloads_the_metrics  998ms
+ ✓ src/components/__tests__/us13-us14-us15-results.test.tsx (11 tests) 2873ms
+   ✓ US-13 say what couldn't be measured > us13_not_measured_checks_listed_with_reasons  348ms
+   ✓ US-14 safety issues come first > us14_technique_fix_has_no_warning_label  461ms
+   ✓ US-15 recommend a professional if I mention pain > us15_note_field_is_optional_and_limited_to_300_characters  587ms
+   ✓ US-15 recommend a professional if I mention pain > us15_note_counter_and_text_are_sent  965ms
+ ✓ src/components/__tests__/us01-auth.test.tsx (6 tests) 3444ms
+   ✓ US-01 sign up and log in > us01_signup_submits_email_and_password_and_reports_success  1844ms
+   ✓ US-01 sign up and log in > us01_wrong_password_shows_message_and_does_not_log_in  666ms
+   ✓ US-01 sign up and log in > us01_network_failure_shows_a_generic_error  899ms
+ ✓ src/components/__tests__/us21-deletion.test.tsx (10 tests) 2859ms
+   ✓ US-21 upload deletion > us21_upload_delete_requires_confirmation_and_cancel_preserves_the_upload  1064ms
+   ✓ US-21 upload deletion > us21_deleted_entries_cannot_remain_selected_for_comparison  646ms
+ ✓ src/components/__tests__/us20-comparison.test.tsx (12 tests) 2566ms
+   ✓ US-20 compare uploads > us20_history_selects_two_same_lift_uploads_and_opens_the_comparison  1134ms
+   ✓ US-20 compare uploads > us20_only_two_completed_measurable_uploads_can_be_selected  546ms
+   ✓ US-20 compare uploads > us20_changing_the_history_filter_clears_hidden_selections  353ms
+ ✓ src/components/__tests__/us19-processing.test.tsx (12 tests) 2127ms
+   ✓ US-19 live processing status > us19_uploading_shows_all_steps_in_order_and_preserves_byte_progress  953ms
+ ✓ src/components/__tests__/us26-ai-cost.test.tsx (7 tests) 1965ms
+   ✓ US-26 cost on the analysis detail page > us26_each_attempt_shows_provider_model_tokens_and_cost  447ms
+   ✓ US-26 cost summary on the admin page > us26_choosing_dates_reloads_the_summary_for_that_range  1096ms
+ ✓ src/components/__tests__/us02-lift-picker.test.tsx (5 tests) 2008ms
+   ✓ US-02 choose the lift before uploading > us02_lift_picker_offers_the_supported_lifts  443ms
+   ✓ US-02 choose the lift before uploading > us02_upload_button_disabled_until_lift_selected  622ms
+   ✓ US-02 choose the lift before uploading > us02_upload_button_disabled_without_a_video_even_with_a_lift  324ms
+   ✓ US-02 choose the lift before uploading > us02_selected_lift_is_sent_with_the_upload  506ms
+ ✓ src/components/__tests__/us03-filming-guide.test.tsx (12 tests) 2335ms
+   ✓ US-03 filming guidance before recording > us03_guide_shows_the_core_tips_for_Squat  325ms
+   ✓ US-03 filming guidance before recording > us03_guide_can_be_dismissed_and_reopened  820ms
+   ✓ US-03 filming guidance before recording > us03_guide_does_not_reopen_on_its_own_when_changing_lift  510ms
+ ✓ src/components/__tests__/us17-us18-lists.test.tsx (9 tests) 1736ms
+   ✓ US-17 upload history > us17_lists_entries_with_date_lift_reps_and_top_fix  457ms
+   ✓ US-17 upload history > us17_history_can_be_filtered_by_lift  344ms
+   ✓ US-18 inspect analyses and validator logs > us18_table_shows_lift_attempts_and_final_status  449ms
+   ✓ US-18 inspect analyses and validator logs > us18_filter_by_lift_and_final_status  307ms
+ ✓ src/components/__tests__/us16-feedback.test.tsx (8 tests) 1741ms
+   ✓ US-16 rate the feedback and say if I tried the cue > us16_asks_for_a_1_to_5_rating_and_whether_the_cue_was_tried  541ms
+   ✓ US-16 rate the feedback and say if I tried the cue > us16_submits_the_answers  768ms
+ ✓ src/components/__tests__/us10-top-fix.test.tsx (8 tests) 2145ms
+   ✓ US-10 show one top fix and one cue > us10_shows_exactly_one_top_fix_in_plain_language  1101ms
+   ✓ US-10 show one top fix and one cue > us10_no_major_issues_says_one_check_was_skipped  399ms
+ ✓ src/components/__tests__/us17-single-video-feedback.test.tsx (4 tests) 2230ms
+   ✓ US-17 individual feedback in history > us17_one_upload_has_a_direct_view_feedback_action_without_comparison_controls  736ms
+   ✓ US-17 individual feedback in history > us17_multiple_uploads_still_open_individually_before_comparison_is_requested  651ms
+   ✓ US-17 individual feedback in history > us17_comparison_is_opt_in_and_cancel_clears_the_selection  719ms
+ ✓ src/components/__tests__/us10-feedback-details.test.tsx (4 tests) 1430ms
+   ✓ US-10 detailed feedback from one set > us10_other_validated_findings_are_visible_without_opening_a_second_video  509ms
+   ✓ US-10 detailed feedback from one set > us10_reps_show_plain_measurement_labels_values_and_missing_data  618ms
+ ✓ src/components/__tests__/us20-comparison-page.test.tsx (8 tests) 1333ms
+   ✓ US-20 comparison page > us20_fetches_the_selected_uploads_and_displays_the_comparison  991ms
+ ✓ src/components/__tests__/us28-more-lifts.test.tsx (10 tests) 1466ms
+   ✓ US-28 more lifts > us28_picker_offers_the_two_new_lifts_after_the_existing_three  1085ms
+ ✓ src/components/__tests__/us21-pages.test.tsx (2 tests) 1398ms
+   ✓ US-21 deletion pages > us21_history_removes_every_analysis_of_the_deleted_upload  1235ms
+ ✓ src/components/__tests__/us11-us12-frame-and-reps.test.tsx (7 tests) 1180ms
+   ✓ US-11 annotated frame > us11_frame_image_and_caption_match_the_stored_values  762ms
+ ✓ src/components/__tests__/us05-us09-status.test.tsx (4 tests) 1060ms
+   ✓ US-05 tell me when a video can't be analyzed > us05_unanalyzable_result_shows_the_reason_and_a_refilm_link  854ms
+ ✓ src/lib/__tests__/us26-cost-requests.test.ts (3 tests) 90ms
+ ✓ src/lib/__tests__/us25-fault-requests.test.ts (4 tests) 60ms
+ ✓ src/lib/__tests__/us27-moderation-requests.test.ts (4 tests) 62ms
+ ✓ src/lib/__tests__/us21-session-redirect.test.ts (2 tests) 58ms
+ ✓ src/lib/__tests__/us04-video-file.test.ts (13 tests) 416ms
+ ✓ src/lib/__tests__/us04-upload-request.test.ts (4 tests) 34ms
+ ✓ src/lib/__tests__/us21-delete-request.test.ts (2 tests) 39ms
+ ✓ src/lib/__tests__/us11-pose-overlay.test.ts (3 tests) 38ms
+
+ Test Files  32 passed (32)
+      Tests  245 passed (245)
+   Start at  11:47:35
+   Duration  247.43s (transform 2.43s, setup 84.68s, collect 21.33s, tests 68.02s, environment 274.61s, prepare 12.85s)
+
+ % Coverage report from v8
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s
+-------------------|---------|----------|---------|---------|-------------------
+All files          |   93.09 |    88.34 |   85.55 |   93.09 |
+ src               |    87.5 |       60 |     100 |    87.5 |
+  middleware.ts    |    87.5 |       60 |     100 |    87.5 | 17-18
+ src/app           |       0 |        0 |       0 |       0 |
+  page.tsx         |       0 |        0 |       0 |       0 | 1-5
+ src/app/admin     |     100 |    83.33 |     100 |     100 |
+  page.tsx         |     100 |    83.33 |     100 |     100 | 24
+ .../analyses/[id] |   97.36 |    58.82 |     100 |   97.36 |
+  page.tsx         |   97.36 |    58.82 |     100 |   97.36 | 43,75
+ ...p/admin/faults |   96.87 |    77.77 |     100 |   96.87 |
+  page.tsx         |   96.87 |    77.77 |     100 |   96.87 | 24
+ .../admin/grading |     100 |      100 |     100 |     100 |
+  page.tsx         |     100 |      100 |     100 |     100 |
+ .../admin/metrics |     100 |      100 |     100 |     100 |
+  page.tsx         |     100 |      100 |     100 |     100 |
+ ...min/moderation |   95.52 |    68.96 |     100 |   95.52 |
+  page.tsx         |   95.52 |    68.96 |     100 |   95.52 | 29,56-57
+ src/app/compare   |     100 |    91.66 |     100 |     100 |
+  page.tsx         |     100 |    91.66 |     100 |     100 | 28,37
+ src/app/grading   |     100 |    84.61 |     100 |     100 |
+  page.tsx         |     100 |    84.61 |     100 |     100 | 18,27
+ ...p/grading/[id] |     100 |       60 |     100 |     100 |
+  page.tsx         |     100 |       60 |     100 |     100 | 23-24
+ src/app/history   |     100 |    77.77 |     100 |     100 |
+  page.tsx         |     100 |    77.77 |     100 |     100 | 19,22
+ src/app/login     |       0 |        0 |       0 |       0 |
+  page.tsx         |       0 |        0 |       0 |       0 | 1-7
+ ...p/results/[id] |     100 |     87.5 |   66.66 |     100 |
+  page.tsx         |     100 |     87.5 |   66.66 |     100 | 39-40,42,82
+ src/app/settings  |     100 |      100 |     100 |     100 |
+  page.tsx         |     100 |      100 |     100 |     100 |
+ src/app/signup    |       0 |        0 |       0 |       0 |
+  page.tsx         |       0 |        0 |       0 |       0 | 1-7
+ src/app/status    |       0 |      100 |     100 |       0 |
+  page.tsx         |       0 |      100 |     100 |       0 | 3-19
+ src/app/upload    |       0 |      100 |     100 |       0 |
+  page.tsx         |       0 |      100 |     100 |       0 | 3-30
+ src/components    |   95.01 |     90.8 |    93.6 |   95.01 |
+  ...ysesTable.tsx |     100 |      100 |     100 |     100 |
+  ...FaultList.tsx |   99.65 |     90.4 |   93.02 |   99.65 | 125
+  ...Forbidden.tsx |     100 |      100 |     100 |     100 |
+  AdminGrading.tsx |    99.2 |    88.09 |     100 |    99.2 | 125
+  ...sProgress.tsx |     100 |      100 |     100 |     100 |
+  ...atedFrame.tsx |     100 |      100 |     100 |     100 |
+  AuthForm.tsx     |     100 |      100 |     100 |     100 |
+  AuthPage.tsx     |       0 |      100 |     100 |       0 | 3-34
+  ...risonView.tsx |     100 |    92.85 |     100 |     100 | 19
+  CostSummary.tsx  |   98.61 |    79.16 |     100 |   98.61 | 18
+  ...countForm.tsx |     100 |      100 |     100 |     100 |
+  ...firmation.tsx |     100 |    90.32 |     100 |     100 | 35,42,55
+  ...oadButton.tsx |     100 |      100 |     100 |     100 |
+  ErrorSummary.tsx |     100 |    83.33 |     100 |     100 | 32
+  ...ckDetails.tsx |   90.56 |    88.23 |     100 |   90.56 | 11-15
+  FeedbackForm.tsx |   96.15 |    84.21 |     100 |   96.15 | 30-31
+  FilmingGuide.tsx |     100 |      100 |     100 |     100 |
+  ...ssignment.tsx |   94.69 |    86.66 |    90.9 |   94.69 | 16-18,36-38,110
+  HistoryList.tsx  |     100 |    97.72 |     100 |     100 | 56
+  LiftPicker.tsx   |     100 |      100 |     100 |     100 |
+  ...Dashboard.tsx |     100 |    83.33 |     100 |     100 | 40,66,74
+  Moderation.tsx   |     100 |    87.17 |   92.85 |     100 | ...29,164,173-174
+  NavBar.tsx       |       0 |      100 |     100 |       0 | 3-38
+  NotMeasured.tsx  |     100 |      100 |     100 |     100 |
+  PoseVideo.tsx    |   81.69 |    78.12 |      75 |   81.69 | 35-47
+  ...CuePrompt.tsx |     100 |      100 |     100 |     100 |
+  RepBreakdown.tsx |     100 |      100 |     100 |     100 |
+  ResultsView.tsx  |   94.64 |    97.29 |      60 |   94.64 | 86-91
+  ...Forbidden.tsx |     100 |      100 |     100 |     100 |
+  UploadForm.tsx   |     100 |       95 |     100 |     100 | 54,74
+ src/lib           |   88.96 |    89.47 |    61.4 |   88.96 |
+  api.ts           |   84.16 |    88.88 |   46.15 |   84.16 | ...05,107,109,132
+  filming.ts       |     100 |      100 |     100 |     100 |
+  format.ts        |     100 |      100 |     100 |     100 |
+  lifts.ts         |     100 |       75 |     100 |     100 | 12,16
+  pose-overlay.ts  |     100 |       84 |     100 |     100 | 21,29,36,46
+  session.ts       |     100 |    88.88 |     100 |     100 | 9
+  types.ts         |       0 |        0 |       0 |       0 |
+  videoFile.ts     |   53.12 |      100 |   66.66 |   53.12 | 24-38
+-------------------|---------|----------|---------|---------|-------------------

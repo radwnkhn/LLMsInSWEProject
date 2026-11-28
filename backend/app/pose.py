@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from hashlib import blake2b
 import math
 from typing import Callable, Iterable
 
@@ -23,11 +24,43 @@ class Landmark:
     confidence: float
 
 
+@dataclass(frozen=True)
+class FrameReference:
+    width: int
+    height: int
+    fingerprint: bytes
+
+    @classmethod
+    def from_image(cls, image: np.ndarray) -> FrameReference:
+        height, width = image.shape[:2]
+        # Sample the full image area without retaining the decoded frame for the whole set.
+        sample = image[::max(1, height // 72), ::max(1, width // 72)]
+        return cls(width, height, blake2b(sample.tobytes(), digest_size=16).digest())
+
+
 @dataclass
 class PoseFrame:
     index: int
     timestamp: float
     landmarks: dict[str, Landmark] | None  # None: no person detected on this frame
+    source: FrameReference | None = None
+    foreground_joints: frozenset[str] | None = None
+
+
+def _foreground_joints(mask_image, marks: dict[str, Landmark]) -> frozenset[str]:
+    data = mask_image.numpy_view()
+    height, width = data.shape[:2]
+    mask = data.reshape(height, width)
+    radius = max(1, min(9, round(min(width, height) * 0.02)))
+    seen = set()
+    for name, point in marks.items():
+        if not (0 <= point.x <= 1 and 0 <= point.y <= 1):
+            continue
+        x, y = min(width - 1, int(point.x * width)), min(height - 1, int(point.y * height))
+        patch = mask[max(0, y - radius):y + radius + 1, max(0, x - radius):x + radius + 1]
+        if np.count_nonzero(patch >= 0.5) >= max(1, patch.size * 0.1):
+            seen.add(name)
+    return frozenset(seen)
 
 
 def _to_mp_image(bgr: np.ndarray):
@@ -59,6 +92,7 @@ class MediaPipePoseEstimator:
                 base_options=BaseOptions(model_asset_path=self._model_path),
                 running_mode=vision.RunningMode.VIDEO,
                 num_poses=1,
+                output_segmentation_masks=True,
             )
             self._landmarker = vision.PoseLandmarker.create_from_options(options)
         return self._landmarker
@@ -88,5 +122,7 @@ class MediaPipePoseEstimator:
                     confidence = (max(0., min(1., visibility, presence))
                                   if all(math.isfinite(v) for v in (x, y, visibility, presence)) else 0.)
                     marks[name] = Landmark(x, y, confidence)
-            out.append(PoseFrame(index=i, timestamp=timestamp, landmarks=marks))
+            masks = getattr(result, "segmentation_masks", None)
+            foreground = _foreground_joints(masks[0], marks) if masks and marks else frozenset()
+            out.append(PoseFrame(index=i, timestamp=timestamp, landmarks=marks, foreground_joints=foreground))
         return out

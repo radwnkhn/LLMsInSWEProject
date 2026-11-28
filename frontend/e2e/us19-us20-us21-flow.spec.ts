@@ -26,6 +26,7 @@ test("us19_us20_us21_retry_compare_delete_upload_and_account", async ({ page }) 
   const keptId = new URL(keptUrl).pathname.split("/").pop()!;
   expect(uploadRequests).toBe(2);
   await page.getByRole("link", { name: "History", exact: true }).click();
+  await page.getByRole("button", { name: "Compare uploads", exact: true }).click();
   await expect(page.getByRole("listitem")).toHaveCount(3);
   const retryRow = page.getByRole("listitem").filter({ has: page.locator(`a[href="/results/${retriedId}"]`) });
   const keptRow = page.getByRole("listitem").filter({ has: page.locator(`a[href="/results/${keptId}"]`) });
@@ -39,6 +40,7 @@ test("us19_us20_us21_retry_compare_delete_upload_and_account", async ({ page }) 
 
   // US-21: deleting the retried upload removes both attempts and its comparison selection.
   await page.getByRole("link", { name: "History", exact: true }).click();
+  await page.getByRole("button", { name: "Compare uploads", exact: true }).click();
   await retryRow.getByRole("checkbox").check();
   await keptRow.getByRole("checkbox").check();
   await retryRow.getByRole("button", { name: "Delete upload", exact: true }).click();

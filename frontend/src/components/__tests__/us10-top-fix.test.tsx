@@ -1,5 +1,4 @@
 import { render, screen } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 
 import { ResultsView } from "@/components/ResultsView";
@@ -24,19 +23,15 @@ describe("US-10 show one top fix and one cue", () => {
     expect(cues[0].textContent!.trim().split(/\s+/).length).toBeLessThanOrEqual(12);
   });
 
-  it("us10_other_faults_are_collapsed_under_see_more", async () => {
+  it("us10_other_validated_faults_are_visible_separately_from_the_top_fix", () => {
     render(<ResultsView result={passedResult()} onFeedback={noop} />);
-    const toggle = screen.getByRole("button", { name: "See more" });
-    expect(toggle).toHaveAttribute("aria-expanded", "false");
-    expect(screen.queryByText("Bar drifts forward and back")).not.toBeInTheDocument();
-    await userEvent.click(toggle);
-    expect(toggle).toHaveAttribute("aria-expanded", "true");
+    expect(screen.getByRole("region", { name: "Other feedback" })).toBeVisible();
     expect(screen.getByText("Bar drifts forward and back")).toBeVisible();
   });
 
-  it("us10_no_see_more_without_other_faults", () => {
+  it("us10_no_other_feedback_section_without_other_faults", () => {
     render(<ResultsView result={passedResult({ other_faults: [] })} onFeedback={noop} />);
-    expect(screen.queryByRole("button", { name: "See more" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("region", { name: "Other feedback" })).not.toBeInTheDocument();
   });
 
   it("us10_no_major_issues_found", () => {

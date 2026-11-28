@@ -31,7 +31,7 @@ class _Strict(BaseModel):
 class SupportingMeasurement(_Strict):
     metric: str
     rep: int
-    value: float
+    value: float = Field(allow_inf_nan=False)
 
 
 class FaultCitation(_Strict):

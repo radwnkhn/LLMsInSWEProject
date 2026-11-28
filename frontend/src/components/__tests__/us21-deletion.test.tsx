@@ -71,6 +71,7 @@ describe("US-21 upload deletion", () => {
   it("us21_deleted_entries_cannot_remain_selected_for_comparison", async () => {
     const second = { ...item, upload_id: "upload-2", analysis_id: "analysis-2" };
     const { rerender } = render(<HistoryList items={[item, second]} onDelete={vi.fn()} />);
+    await userEvent.click(screen.getByRole("button", { name: "Compare uploads" }));
     await userEvent.click(screen.getAllByRole("checkbox")[0]);
     await userEvent.click(screen.getAllByRole("checkbox")[1]);
     rerender(<HistoryList items={[second]} onDelete={vi.fn()} />);

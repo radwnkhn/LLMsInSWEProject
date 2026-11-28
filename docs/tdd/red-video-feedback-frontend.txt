@@ -1,0 +1,5555 @@
+
+> frontend@0.1.0 test
+> vitest run src/components/__tests__/us10-feedback-details.test.tsx src/lib/__tests__/us11-pose-overlay.test.ts --maxWorkers=2
+
+
+ RUN  v3.2.7 C:/Users/imran/LLMsInSWEProject/frontend
+
+ ❯ src/components/__tests__/us10-feedback-details.test.tsx (4 tests | 4 failed) 1462ms
+   × US-10 detailed feedback from one set > us10_other_validated_findings_are_visible_without_opening_a_second_video 637ms
+     → Unable to find an accessible element with the role "region" and name "Other feedback"
+
+Here are the accessible roles:
+
+  banner:
+
+  Name "":
+  [36m<header />[39m
+
+  --------------------------------------------------
+  heading:
+
+  Name "Squat":
+  [36m<h1[39m
+    [33mclass[39m=[32m"text-2xl font-bold"[39m
+  [36m/>[39m
+
+  Name "Top fix":
+  [36m<h2[39m
+    [33mclass[39m=[32m"text-sm font-semibold uppercase tracking-wide text-zinc-500"[39m
+    [33mid[39m=[32m"«r0»"[39m
+  [36m/>[39m
+
+  Name "Rep by rep":
+  [36m<h2[39m
+    [33mclass[39m=[32m"text-lg font-semibold"[39m
+    [33mid[39m=[32m"«r2»"[39m
+  [36m/>[39m
+
+  Name "Not measured":
+  [36m<h2[39m
+    [33mclass[39m=[32m"text-lg font-semibold"[39m
+    [33mid[39m=[32m"«r3»"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-sm text-zinc-600"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-xl font-bold"[39m
+  [36m/>[39m
+
+  Name "Cue for your next set":
+  [36m<p[39m
+    [33maria-label[39m=[32m"Cue for your next set"[39m
+    [33mclass[39m=[32m"rounded-lg bg-zinc-900 px-3 py-2 font-medium text-white"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-sm text-zinc-700"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-sm text-zinc-600"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  link:
+
+  Name "Compare with a past upload":
+  [36m<a[39m
+    [33mclass[39m=[32m"inline-block text-sm font-medium underline"[39m
+    [33mhref[39m=[32m"/history"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  region:
+
+  Name "Top fix":
+  [36m<section[39m
+    [33maria-labelledby[39m=[32m"«r0»"[39m
+    [33mclass[39m=[32m"space-y-2 rounded-xl border-2 border-zinc-900 p-4"[39m
+  [36m/>[39m
+
+  Name "Rep by rep":
+  [36m<section[39m
+    [33maria-labelledby[39m=[32m"«r2»"[39m
+    [33mclass[39m=[32m"space-y-2"[39m
+  [36m/>[39m
+
+  Name "Not measured":
+  [36m<section[39m
+    [33maria-labelledby[39m=[32m"«r3»"[39m
+    [33mclass[39m=[32m"space-y-1"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  button:
+
+  Name "See more":
+  [36m<button[39m
+    [33maria-controls[39m=[32m"«r1»"[39m
+    [33maria-expanded[39m=[32m"false"[39m
+    [33mclass[39m=[32m"text-sm font-medium underline"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "Play rep 4 from the start":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Play rep 4 from the start"[39m
+    [33mclass[39m=[32m"block w-full overflow-hidden rounded-xl border border-zinc-200"[39m
+    [33mdata-rep-start[39m=[32m"5.53"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "Rep 1 0:00.0Clean":
+  [36m<button[39m
+    [33mclass[39m=[32m"flex w-full items-start justify-between gap-3 px-3 py-2.5 text-left text-sm"[39m
+    [33mdata-rep-start[39m=[32m"0"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "Rep 2 0:01.7Clean":
+  [36m<button[39m
+    [33mclass[39m=[32m"flex w-full items-start justify-between gap-3 px-3 py-2.5 text-left text-sm"[39m
+    [33mdata-rep-start[39m=[32m"1.73"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "Rep 3 0:03.5Clean":
+  [36m<button[39m
+    [33mclass[39m=[32m"flex w-full items-start justify-between gap-3 px-3 py-2.5 text-left text-sm"[39m
+    [33mdata-rep-start[39m=[32m"3.46"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "Rep 4 0:05.2Hips rise before your shoulders":
+  [36m<button[39m
+    [33mclass[39m=[32m"flex w-full items-start justify-between gap-3 px-3 py-2.5 text-left text-sm"[39m
+    [33mdata-rep-start[39m=[32m"5.1899999999999995"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "Rep 5 0:06.9Hips rise before your shoulders":
+  [36m<button[39m
+    [33mclass[39m=[32m"flex w-full items-start justify-between gap-3 px-3 py-2.5 text-left text-sm"[39m
+    [33mdata-rep-start[39m=[32m"6.92"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "Send feedback":
+  [36m<button[39m
+    [33mclass[39m=[32m"rounded-lg bg-zinc-900 px-4 py-2 text-sm font-semibold text-white disabled:opacity-40"[39m
+    [33mdisabled[39m=[32m""[39m
+    [33mtype[39m=[32m"submit"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  figure:
+
+  Name "":
+  [36m<figure[39m
+    [33mclass[39m=[32m"space-y-2"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  img:
+
+  Name "Rep 4 at 0:06.7 with the measurement Torso +14°":
+  [36m<img[39m
+    [33malt[39m=[32m"Rep 4 at 0:06.7 with the measurement Torso +14°"[39m
+    [33mclass[39m=[32m"h-auto w-full"[39m
+    [33msrc[39m=[32m"https://storage.test/frame.png?token=abc"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  list:
+
+  Name "":
+  [36m<ol[39m
+    [33mclass[39m=[32m"divide-y divide-zinc-200 rounded-xl border border-zinc-200"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<ul[39m
+    [33mclass[39m=[32m"list-disc space-y-1 pl-5 text-sm"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  listitem:
+
+  Name "Rep 1":
+  [36m<li[39m
+    [33maria-label[39m=[32m"Rep 1"[39m
+  [36m/>[39m
+
+  Name "Rep 2":
+  [36m<li[39m
+    [33maria-label[39m=[32m"Rep 2"[39m
+  [36m/>[39m
+
+  Name "Rep 3":
+  [36m<li[39m
+    [33maria-label[39m=[32m"Rep 3"[39m
+  [36m/>[39m
+
+  Name "Rep 4":
+  [36m<li[39m
+    [33maria-label[39m=[32m"Rep 4"[39m
+  [36m/>[39m
+
+  Name "Rep 5":
+  [36m<li[39m
+    [33maria-label[39m=[32m"Rep 5"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<li />[39m
+
+  --------------------------------------------------
+  radiogroup:
+
+  Name "How helpful was this feedback?":
+  [36m<fieldset[39m
+    [33maria-label[39m=[32m"How helpful was this feedback?"[39m
+    [33mrole[39m=[32m"radiogroup"[39m
+  [36m/>[39m
+
+  Name "Did you try the cue?":
+  [36m<fieldset[39m
+    [33maria-label[39m=[32m"Did you try the cue?"[39m
+    [33mrole[39m=[32m"radiogroup"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  radio:
+
+  Name "1":
+  [36m<input[39m
+    [33mname[39m=[32m"rating"[39m
+    [33mtype[39m=[32m"radio"[39m
+    [33mvalue[39m=[32m"1"[39m
+  [36m/>[39m
+
+  Name "2":
+  [36m<input[39m
+    [33mname[39m=[32m"rating"[39m
+    [33mtype[39m=[32m"radio"[39m
+    [33mvalue[39m=[32m"2"[39m
+  [36m/>[39m
+
+  Name "3":
+  [36m<input[39m
+    [33mname[39m=[32m"rating"[39m
+    [33mtype[39m=[32m"radio"[39m
+    [33mvalue[39m=[32m"3"[39m
+  [36m/>[39m
+
+  Name "4":
+  [36m<input[39m
+    [33mname[39m=[32m"rating"[39m
+    [33mtype[39m=[32m"radio"[39m
+    [33mvalue[39m=[32m"4"[39m
+  [36m/>[39m
+
+  Name "5":
+  [36m<input[39m
+    [33mname[39m=[32m"rating"[39m
+    [33mtype[39m=[32m"radio"[39m
+    [33mvalue[39m=[32m"5"[39m
+  [36m/>[39m
+
+  Name "Yes":
+  [36m<input[39m
+    [33mname[39m=[32m"tried_cue"[39m
+    [33mtype[39m=[32m"radio"[39m
+    [33mvalue[39m=[32m"yes"[39m
+  [36m/>[39m
+
+  Name "No":
+  [36m<input[39m
+    [33mname[39m=[32m"tried_cue"[39m
+    [33mtype[39m=[32m"radio"[39m
+    [33mvalue[39m=[32m"no"[39m
+  [36m/>[39m
+
+  Name "Not yet":
+  [36m<input[39m
+    [33mname[39m=[32m"tried_cue"[39m
+    [33mtype[39m=[32m"radio"[39m
+    [33mvalue[39m=[32m"not_yet"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"space-y-6"[39m
+    [36m>[39m
+      [36m<header>[39m
+        [36m<h1[39m
+          [33mclass[39m=[32m"text-2xl font-bold"[39m
+        [36m>[39m
+          [0mSquat[0m
+        [36m</h1>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"text-sm text-zinc-600"[39m
+        [36m>[39m
+          [0m5[0m
+          [0m reps[0m
+        [36m</p>[39m
+      [36m</header>[39m
+      [36m<a[39m
+        [33mclass[39m=[32m"inline-block text-sm font-medium underline"[39m
+        [33mhref[39m=[32m"/history"[39m
+      [36m>[39m
+        [0mCompare with a past upload[0m
+      [36m</a>[39m
+      [36m<section[39m
+        [33maria-labelledby[39m=[32m"«r0»"[39m
+        [33mclass[39m=[32m"space-y-2 rounded-xl border-2 border-zinc-900 p-4"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"flex items-center gap-2"[39m
+        [36m>[39m
+          [36m<h2[39m
+            [33mclass[39m=[32m"text-sm font-semibold uppercase tracking-wide text-zinc-500"[39m
+            [33mid[39m=[32m"«r0»"[39m
+          [36m>[39m
+            [0mTop fix[0m
+          [36m</h2>[39m
+        [36m</div>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"text-xl font-bold"[39m
+        [36m>[39m
+          [0mHips rise before your shoulders[0m
+        [36m</p>[39m
+        [36m<p[39m
+          [33maria-label[39m=[32m"Cue for your next set"[39m
+          [33mclass[39m=[32m"rounded-lg bg-zinc-900 px-3 py-2 font-medium text-white"[39m
+        [36m>[39m
+          [0mDrive your chest up with your hips[0m
+        [36m</p>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"text-sm text-zinc-700"[39m
+        [36m>[39m
+          [0mOn reps 4 and 5 your torso tipped forward as you stood up.[0m
+        [36m</p>[39m
+      [36m</section>[39m
+      [36m<div>[39m
+        [36m<button[39m
+          [33maria-controls[39m=[32m"«r1»"[39m
+          [33maria-expanded[39m=[32m"false"[39m
+          [33mclass[39m=[32m"text-sm font-medium underline"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0mSee more[0m
+        [36m</button>[39m
+      [36m</div>[39m
+      [36m<video[39m
+        [33mclass[39m=[32m"w-full rounded-xl bg-black"[39m
+        [33mcontrols[39m=[32m""[39m
+        [33mplaysinline[39m=[32m""[39m
+        [33mpreload[39m=[32m"metadata"[39m
+        [33msrc[39m=[32m"https://storage.test/video.mp4?token=abc"[39m
+      [36m/>[39m
+      [36m<figure[39m
+        [33mclass[39m=[32m"space-y-2"[39m
+      [36m>[39m
+        [36m<button[39m
+          [33maria-label[39m=[32m"Play rep 4 from the start"[39m
+          [33mclass[39m=[32m"block w-full overflow-hidden rounded-xl border border-zinc-200"[39m
+          [33mdata-rep-start[39m=[32m"5.53"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [36m<img[39m
+            [33malt[39m=[32m"Rep 4 at 0:06.7 with the measurement Torso +14°"[39m
+            [33mclass[39m=[32m"h-auto w-full"[39m
+            [33msrc[39m=[32m"https://storage.test/frame.png?token=abc"[39m
+          [36m/>[39m
+        [36m</button>[39m
+        [36m<figcaption[39m
+          [33mclass[39m=[32m"text-sm text-zinc-600"[39m
+        [36m>[39m
+          [0mRep 4 · 0:06.7 · Torso +14°[0m
+        [36m</figcaption>[39m
+      [36m</figure>[39m
+      [36m<section[39m
+        [33maria-labelledby[39m=[32m"«r2»"[39m
+        [33mclass[39m=[32m"space-y-2"[39m
+      [36m>[39m
+        [36m<h2[39m
+          [33mclass[39m=[32m"text-lg font-semibold"[39m
+          [33mid[39m=[32m"«r2»"[39m
+        [36m>[39m
+          [0mRep by rep[0m
+        [36m</h2>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900"[39m
+        [36m>[39m
+          [0mForm broke down late in the set, likely from fatigue.[0m
+        [36m</p>[39m
+        [36m<ol[39m
+          [33mclass[39m=[32m"divide-y divide-zinc-200 rounded-xl border border-zinc-200"[39m
+        [36m>[39m
+          [36m<li[39m
+            [33maria-label[39m=[32m"Rep 1"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"flex w-full items-start justify-between gap-3 px-3 py-2.5 text-left text-sm"[39m
+              [33mdata-rep-start[39m=[32m"0"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"font-medium"[39m
+              [36m>[39m
+                [0mRep [0m
+                [0m1[0m
+                [0m [0m
+                [36m<span[39m
+                  [33mclass[39m=[32m"font-normal text-zinc-500"[39m
+                [36m>[39m
+                  [0m0:00.0[0m
+                [36m</span>[39m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"text-right"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"text-emerald-700"[39m
+                [36m>[39m
+                  [0mClean[0m
+                [36m</span>[39m
+              [36m</span>[39m
+            [36m</button>[39m
+          [36m</li>[39m
+          [36m<li[39m
+            [33maria-label[39m=[32m"Rep 2"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"flex w-full items-start justify-between gap-3 px-3 py-2.5 text-left text-sm"[39m
+              [33mdata-rep-start[39m=[32m"1.73"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"font-medium"[39m
+              [36m>[39m
+                [0mRep [0m
+                [0m2[0m
+                [0m [0m
+                [36m<span[39m
+                  [33mclass[39m=[32m"font-normal text-zinc-500"[39m
+                [36m>[39m
+                  [0m0:01.7[0m
+                [36m</span>[39m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"text-right"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"text-emerald-700"[39m
+                [36m>[39m
+                  [0mClean[0m
+                [36m</span>[39m
+              [36m</span>[39m
+            [36m</button>[39m
+          [36m</li>[39m
+          [36m<li[39m
+            [33maria-label[39m=[32m"Rep 3"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"flex w-full items-start justify-between gap-3 px-3 py-2.5 text-left text-sm"[39m
+              [33mdata-rep-start[39m=[32m"3.46"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"font-medium"[39m
+              [36m>[39m
+                [0mRep [0m
+                [0m3[0m
+                [0m [0m
+                [36m<span[39m
+                  [33mclass[39m=[32m"font-normal text-zinc-500"[39m
+                [36m>[39m
+                  [0m0:03.5[0m
+                [36m</span>[39m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"text-right"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"text-emerald-700"[39m
+                [36m>[39m
+                  [0mClean[0m
+                [36m</span>[39m
+              [36m</span>[39m
+            [36m</button>[39m
+          [36m</li>[39m
+          [36m<li[39m
+            [33maria-label[39m=[32m"Rep 4"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"flex w-full items-start justify-between gap-3 px-3 py-2.5 text-left text-sm"[39m
+              [33mdata-rep-start[39m=[32m"5.1899999999999995"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"font-medium"[39m
+              [36m>[39m
+                [0mRep [0m
+                [0m4[0m
+                [0m [0m
+                [36m<span[39m
+                  [33mclass[39m=[32m"font-normal text-zinc-500"[39m
+                [36m>[39m
+                  [0m0:05.2[0m
+                [36m</span>[39m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"text-right"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"block text-red-700"[39m
+                [36m>[39m
+                  [0mHips rise before your shoulders[0m
+                [36m</span>[39m
+              [36m</span>[39m
+            [36m</button>[39m
+          [36m</li>[39m
+          [36m<li[39m
+            [33maria-label[39m=[32m"Rep 5"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"flex w-full items-start justify-between gap-3 px-3 py-2.5 text-left text-sm"[39m
+              [33mdata-rep-start[39m=[32m"6.92"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"font-medium"[39m
+              [36m>[39m
+                [0mRep [0m
+                [0m5[0m
+                [0m [0m
+                [36m<span[39m
+                  [33mclass[39m=[32m"font-normal text-zinc-500"[39m
+                [36m>[39m
+                  [0m0:06.9[0m
+                [36m</span>[39m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"text-right"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"block text-red-700"[39m
+                [36m>[39m
+                  [0mHips rise before your shoulders[0m
+                [36m</span>[39m
+              [36m</span>[39m
+            [36m</button>[39m
+          [36m</li>[39m
+        [36m</ol>[39m
+      [36m</section>[39m
+      [36m<section[39m
+        [33maria-labelledby[39m=[32m"«r3»"[39m
+        [33mclass[39m=[32m"space-y-1"[39m
+      [36m>[39m
+        [36m<h2[39m
+          [33mclass[39m=[32m"text-lg font-semibold"[39m
+          [33mid[39m=[32m"«r3»"[39m
+        [36m>[39m
+          [0mNot measured[0m
+        [36m</h2>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"text-sm text-zinc-600"[39m
+        [36m>[39m
+          [0mWe don't guess. These checks couldn't be measured from this video:[0m
+        [36m</p>[39m
+        [36m<ul[39m
+          [33mclass[39m=[32m"list-disc space-y-1 pl-5 text-sm"[39m
+        [36m>[39m
+          [36m<li>[39m
+            [0mKnees cave inward: needs a front view[0m
+          [36m</li>[39m
+        [36m</ul>[39m
+      [36m</section>[39m
+      [36m<form[39m
+        [33mclass[39m=[32m"space-y-3 rounded-xl border border-zinc-200 p-4"[39m
+      [36m>[39m
+        [36m<fieldset[39m
+          [33maria-label[39m=[32m"How helpful was this feedback?"[39m
+          [33mrole[39m=[32m"radiogroup"[39m
+        [36m>[39m
+          [36m<legend[39m
+            [33mclass[39m=[32m"text-sm font-medium"[39m
+          [36m>[39m
+            [0mHow helpful was this feedback?[0m
+          [36m</legend>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"mt-2 flex gap-2"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"flex items-center gap-1 text-sm"[39m
+            [36m>[39m
+              [36m<input[39m
+                [33mname[39m=[32m"rating"[39m
+                [33mtype[39m=[32m"radio"[39m
+                [33mvalue[39m=[32m"1"[39m
+              [36m/>[39m
+              [0m1[0m
+            [36m</label>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"flex items-center gap-1 text-sm"[39m
+            [36m>[39m
+              [36m<input[39m
+                [33mname[39m=[32m"rating"[39m
+                [33mtype[39m=[32m"radio"[39m
+                [33mvalue[39m=[32m"2"[39m
+              [36m/>[39m
+              [0m2[0m
+            [36m</label>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"flex items-center gap-1 text-sm"[39m
+            [36m>[39m
+              [36m<input[39m
+                [33mname[39m=[32m"rating"[39m
+                [33mtype[39m=[32m"radio"[39m
+                [33mvalue[39m=[32m"3"[39m
+              [36m/>[39m
+              [0m3[0m
+            [36m</label>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"flex items-center gap-1 text-sm"[39m
+            [36m>[39m
+              [36m<input[39m
+                [33mname[39m=[32m"rating"[39m
+                [33mtype[39m=[32m"radio"[39m
+                [33mvalue[39m=[32m"4"[39m
+              [36m/>[39m
+              [0m4[0m
+            [36m</label>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"flex items-center gap-1 text-sm"[39m
+            [36m>[39m
+              [36m<input[39m
+                [33mname[39m=[32m"rating"[39m
+                [33mtype[39m=[32m"radio"[39m
+                [33mvalue[39m=[32m"5"[39m
+              [36m/>[39m
+              [0m5[0m
+            [36m</label>[39m
+          [36m</div>[39m
+        [36m</fieldset>[39m
+        [36m<fieldset[39m
+          [33maria-label[39m=[32m"Did you try the cue?"[39m
+          [33mrole[39m=[32m"radiogroup"[39m
+        [36m>[39m
+          [36m<legend[39m
+            [33mclass[39m=[32m"text-sm font-medium"[39m
+          [36m>[39m
+            [0mDid you try the cue?[0m
+          [36m</legend>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"mt-2 flex gap-3"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"flex items-center gap-1 text-sm"[39m
+            [36m>[39m
+              [36m<input[39m
+                [33mname[39m=[32m"tried_cue"[39m
+                [33mtype[39m=[32m"radio"[39m
+                [33mvalue[39m=[32m"yes"[39m
+              [36m/>[39m
+              [0mYes[0m
+            [36m</label>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"flex items-center gap-1 text-sm"[39m
+            [36m>[39m
+              [36m<input[39m
+                [33mname[39m=[32m"tried_cue"[39m
+                [33mtype[39m=[32m"radio"[39m
+                [33mvalue[39m=[32m"no"[39m
+              [36m/>[39m
+              [0mNo[0m
+            [36m</label>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"flex items-center gap-1 text-sm"[39m
+            [36m>[39m
+              [36m<input[39m
+                [33mname[39m=[32m"tried_cue"[39m
+                [33mtype[39m=[32m"radio"[39m
+                [33mvalue[39m=[32m"not_yet"[39m
+              [36m/>[39m
+              [0mNot yet[0m
+            [36m</label>[39m
+          [36m</div>[39m
+        [36m</fieldset>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"rounded-lg bg-zinc-900 px-4 py-2 text-sm font-semibold text-white disabled:opacity-40"[39m
+          [33mdisabled[39m=[32m""[39m
+          [33mtype[39m=[32m"submit"[39m
+        [36m>[39m
+          [0mSend feedback[0m
+        [36m</button>[39m
+      [36m</form>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+   × US-10 detailed feedback from one set > us10_the_validated_explanation_is_visible_even_when_no_top_fault_is_reported 444ms
+     → Unable to find an accessible element with the role "region" and name "Set feedback"
+
+Here are the accessible roles:
+
+  banner:
+
+  Name "":
+  [36m<header />[39m
+
+  --------------------------------------------------
+  heading:
+
+  Name "Squat":
+  [36m<h1[39m
+    [33mclass[39m=[32m"text-2xl font-bold"[39m
+  [36m/>[39m
+
+  Name "Rep by rep":
+  [36m<h2[39m
+    [33mclass[39m=[32m"text-lg font-semibold"[39m
+    [33mid[39m=[32m"«r4»"[39m
+  [36m/>[39m
+
+  Name "Not measured":
+  [36m<h2[39m
+    [33mclass[39m=[32m"text-lg font-semibold"[39m
+    [33mid[39m=[32m"«r5»"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-sm text-zinc-600"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"font-semibold"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"mt-1 text-sm"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-sm text-zinc-600"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  link:
+
+  Name "Compare with a past upload":
+  [36m<a[39m
+    [33mclass[39m=[32m"inline-block text-sm font-medium underline"[39m
+    [33mhref[39m=[32m"/history"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  figure:
+
+  Name "":
+  [36m<figure[39m
+    [33mclass[39m=[32m"space-y-2"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  button:
+
+  Name "Play rep 4 from the start":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Play rep 4 from the start"[39m
+    [33mclass[39m=[32m"block w-full overflow-hidden rounded-xl border border-zinc-200"[39m
+    [33mdata-rep-start[39m=[32m"5.53"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "Rep 1 0:00.0Clean":
+  [36m<button[39m
+    [33mclass[39m=[32m"flex w-full items-start justify-between gap-3 px-3 py-2.5 text-left text-sm"[39m
+    [33mdata-rep-start[39m=[32m"0"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "Rep 2 0:01.7Clean":
+  [36m<button[39m
+    [33mclass[39m=[32m"flex w-full items-start justify-between gap-3 px-3 py-2.5 text-left text-sm"[39m
+    [33mdata-rep-start[39m=[32m"1.73"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "Rep 3 0:03.5Clean":
+  [36m<button[39m
+    [33mclass[39m=[32m"flex w-full items-start justify-between gap-3 px-3 py-2.5 text-left text-sm"[39m
+    [33mdata-rep-start[39m=[32m"3.46"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "Rep 4 0:05.2Hips rise before your shoulders":
+  [36m<button[39m
+    [33mclass[39m=[32m"flex w-full items-start justify-between gap-3 px-3 py-2.5 text-left text-sm"[39m
+    [33mdata-rep-start[39m=[32m"5.1899999999999995"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "Rep 5 0:06.9Hips rise before your shoulders":
+  [36m<button[39m
+    [33mclass[39m=[32m"flex w-full items-start justify-between gap-3 px-3 py-2.5 text-left text-sm"[39m
+    [33mdata-rep-start[39m=[32m"6.92"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "Send feedback":
+  [36m<button[39m
+    [33mclass[39m=[32m"rounded-lg bg-zinc-900 px-4 py-2 text-sm font-semibold text-white disabled:opacity-40"[39m
+    [33mdisabled[39m=[32m""[39m
+    [33mtype[39m=[32m"submit"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  img:
+
+  Name "Rep 4 at 0:06.7 with the measurement Torso +14°":
+  [36m<img[39m
+    [33malt[39m=[32m"Rep 4 at 0:06.7 with the measurement Torso +14°"[39m
+    [33mclass[39m=[32m"h-auto w-full"[39m
+    [33msrc[39m=[32m"https://storage.test/frame.png?token=abc"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  region:
+
+  Name "Rep by rep":
+  [36m<section[39m
+    [33maria-labelledby[39m=[32m"«r4»"[39m
+    [33mclass[39m=[32m"space-y-2"[39m
+  [36m/>[39m
+
+  Name "Not measured":
+  [36m<section[39m
+    [33maria-labelledby[39m=[32m"«r5»"[39m
+    [33mclass[39m=[32m"space-y-1"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  list:
+
+  Name "":
+  [36m<ol[39m
+    [33mclass[39m=[32m"divide-y divide-zinc-200 rounded-xl border border-zinc-200"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<ul[39m
+    [33mclass[39m=[32m"list-disc space-y-1 pl-5 text-sm"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  listitem:
+
+  Name "Rep 1":
+  [36m<li[39m
+    [33maria-label[39m=[32m"Rep 1"[39m
+  [36m/>[39m
+
+  Name "Rep 2":
+  [36m<li[39m
+    [33maria-label[39m=[32m"Rep 2"[39m
+  [36m/>[39m
+
+  Name "Rep 3":
+  [36m<li[39m
+    [33maria-label[39m=[32m"Rep 3"[39m
+  [36m/>[39m
+
+  Name "Rep 4":
+  [36m<li[39m
+    [33maria-label[39m=[32m"Rep 4"[39m
+  [36m/>[39m
+
+  Name "Rep 5":
+  [36m<li[39m
+    [33maria-label[39m=[32m"Rep 5"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<li />[39m
+
+  --------------------------------------------------
+  radiogroup:
+
+  Name "How helpful was this feedback?":
+  [36m<fieldset[39m
+    [33maria-label[39m=[32m"How helpful was this feedback?"[39m
+    [33mrole[39m=[32m"radiogroup"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  radio:
+
+  Name "1":
+  [36m<input[39m
+    [33mname[39m=[32m"rating"[39m
+    [33mtype[39m=[32m"radio"[39m
+    [33mvalue[39m=[32m"1"[39m
+  [36m/>[39m
+
+  Name "2":
+  [36m<input[39m
+    [33mname[39m=[32m"rating"[39m
+    [33mtype[39m=[32m"radio"[39m
+    [33mvalue[39m=[32m"2"[39m
+  [36m/>[39m
+
+  Name "3":
+  [36m<input[39m
+    [33mname[39m=[32m"rating"[39m
+    [33mtype[39m=[32m"radio"[39m
+    [33mvalue[39m=[32m"3"[39m
+  [36m/>[39m
+
+  Name "4":
+  [36m<input[39m
+    [33mname[39m=[32m"rating"[39m
+    [33mtype[39m=[32m"radio"[39m
+    [33mvalue[39m=[32m"4"[39m
+  [36m/>[39m
+
+  Name "5":
+  [36m<input[39m
+    [33mname[39m=[32m"rating"[39m
+    [33mtype[39m=[32m"radio"[39m
+    [33mvalue[39m=[32m"5"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"space-y-6"[39m
+    [36m>[39m
+      [36m<header>[39m
+        [36m<h1[39m
+          [33mclass[39m=[32m"text-2xl font-bold"[39m
+        [36m>[39m
+          [0mSquat[0m
+        [36m</h1>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"text-sm text-zinc-600"[39m
+        [36m>[39m
+          [0m5[0m
+          [0m reps[0m
+        [36m</p>[39m
+      [36m</header>[39m
+      [36m<a[39m
+        [33mclass[39m=[32m"inline-block text-sm font-medium underline"[39m
+        [33mhref[39m=[32m"/history"[39m
+      [36m>[39m
+        [0mCompare with a past upload[0m
+      [36m</a>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"rounded-xl bg-emerald-50 p-4 text-emerald-800"[39m
+      [36m>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"font-semibold"[39m
+        [36m>[39m
+          [0mNo major issues found[0m
+        [36m</p>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"mt-1 text-sm"[39m
+        [36m>[39m
+          [0m1 check couldn't be run from this video, so it isn't covered.[0m
+          [0m [0m
+          [0mSee "Not measured" below.[0m
+        [36m</p>[39m
+      [36m</div>[39m
+      [36m<video[39m
+        [33mclass[39m=[32m"w-full rounded-xl bg-black"[39m
+        [33mcontrols[39m=[32m""[39m
+        [33mplaysinline[39m=[32m""[39m
+        [33mpreload[39m=[32m"metadata"[39m
+        [33msrc[39m=[32m"https://storage.test/video.mp4?token=abc"[39m
+      [36m/>[39m
+      [36m<figure[39m
+        [33mclass[39m=[32m"space-y-2"[39m
+      [36m>[39m
+        [36m<button[39m
+          [33maria-label[39m=[32m"Play rep 4 from the start"[39m
+          [33mclass[39m=[32m"block w-full overflow-hidden rounded-xl border border-zinc-200"[39m
+          [33mdata-rep-start[39m=[32m"5.53"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [36m<img[39m
+            [33malt[39m=[32m"Rep 4 at 0:06.7 with the measurement Torso +14°"[39m
+            [33mclass[39m=[32m"h-auto w-full"[39m
+            [33msrc[39m=[32m"https://storage.test/frame.png?token=abc"[39m
+          [36m/>[39m
+        [36m</button>[39m
+        [36m<figcaption[39m
+          [33mclass[39m=[32m"text-sm text-zinc-600"[39m
+        [36m>[39m
+          [0mRep 4 · 0:06.7 · Torso +14°[0m
+        [36m</figcaption>[39m
+      [36m</figure>[39m
+      [36m<section[39m
+        [33maria-labelledby[39m=[32m"«r4»"[39m
+        [33mclass[39m=[32m"space-y-2"[39m
+      [36m>[39m
+        [36m<h2[39m
+          [33mclass[39m=[32m"text-lg font-semibold"[39m
+          [33mid[39m=[32m"«r4»"[39m
+        [36m>[39m
+          [0mRep by rep[0m
+        [36m</h2>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900"[39m
+        [36m>[39m
+          [0mForm broke down late in the set, likely from fatigue.[0m
+        [36m</p>[39m
+        [36m<ol[39m
+          [33mclass[39m=[32m"divide-y divide-zinc-200 rounded-xl border border-zinc-200"[39m
+        [36m>[39m
+          [36m<li[39m
+            [33maria-label[39m=[32m"Rep 1"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"flex w-full items-start justify-between gap-3 px-3 py-2.5 text-left text-sm"[39m
+              [33mdata-rep-start[39m=[32m"0"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"font-medium"[39m
+              [36m>[39m
+                [0mRep [0m
+                [0m1[0m
+                [0m [0m
+                [36m<span[39m
+                  [33mclass[39m=[32m"font-normal text-zinc-500"[39m
+                [36m>[39m
+                  [0m0:00.0[0m
+                [36m</span>[39m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"text-right"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"text-emerald-700"[39m
+                [36m>[39m
+                  [0mClean[0m
+                [36m</span>[39m
+              [36m</span>[39m
+            [36m</button>[39m
+          [36m</li>[39m
+          [36m<li[39m
+            [33maria-label[39m=[32m"Rep 2"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"flex w-full items-start justify-between gap-3 px-3 py-2.5 text-left text-sm"[39m
+              [33mdata-rep-start[39m=[32m"1.73"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"font-medium"[39m
+              [36m>[39m
+                [0mRep [0m
+                [0m2[0m
+                [0m [0m
+                [36m<span[39m
+                  [33mclass[39m=[32m"font-normal text-zinc-500"[39m
+                [36m>[39m
+                  [0m0:01.7[0m
+                [36m</span>[39m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"text-right"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"text-emerald-700"[39m
+                [36m>[39m
+                  [0mClean[0m
+                [36m</span>[39m
+              [36m</span>[39m
+            [36m</button>[39m
+          [36m</li>[39m
+          [36m<li[39m
+            [33maria-label[39m=[32m"Rep 3"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"flex w-full items-start justify-between gap-3 px-3 py-2.5 text-left text-sm"[39m
+              [33mdata-rep-start[39m=[32m"3.46"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"font-medium"[39m
+              [36m>[39m
+                [0mRep [0m
+                [0m3[0m
+                [0m [0m
+                [36m<span[39m
+                  [33mclass[39m=[32m"font-normal text-zinc-500"[39m
+                [36m>[39m
+                  [0m0:03.5[0m
+                [36m</span>[39m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"text-right"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"text-emerald-700"[39m
+                [36m>[39m
+                  [0mClean[0m
+                [36m</span>[39m
+              [36m</span>[39m
+            [36m</button>[39m
+          [36m</li>[39m
+          [36m<li[39m
+            [33maria-label[39m=[32m"Rep 4"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"flex w-full items-start justify-between gap-3 px-3 py-2.5 text-left text-sm"[39m
+              [33mdata-rep-start[39m=[32m"5.1899999999999995"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"font-medium"[39m
+              [36m>[39m
+                [0mRep [0m
+                [0m4[0m
+                [0m [0m
+                [36m<span[39m
+                  [33mclass[39m=[32m"font-normal text-zinc-500"[39m
+                [36m>[39m
+                  [0m0:05.2[0m
+                [36m</span>[39m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"text-right"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"block text-red-700"[39m
+                [36m>[39m
+                  [0mHips rise before your shoulders[0m
+                [36m</span>[39m
+              [36m</span>[39m
+            [36m</button>[39m
+          [36m</li>[39m
+          [36m<li[39m
+            [33maria-label[39m=[32m"Rep 5"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"flex w-full items-start justify-between gap-3 px-3 py-2.5 text-left text-sm"[39m
+              [33mdata-rep-start[39m=[32m"6.92"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"font-medium"[39m
+              [36m>[39m
+                [0mRep [0m
+                [0m5[0m
+                [0m [0m
+                [36m<span[39m
+                  [33mclass[39m=[32m"font-normal text-zinc-500"[39m
+                [36m>[39m
+                  [0m0:06.9[0m
+                [36m</span>[39m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"text-right"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"block text-red-700"[39m
+                [36m>[39m
+                  [0mHips rise before your shoulders[0m
+                [36m</span>[39m
+              [36m</span>[39m
+            [36m</button>[39m
+          [36m</li>[39m
+        [36m</ol>[39m
+      [36m</section>[39m
+      [36m<section[39m
+        [33maria-labelledby[39m=[32m"«r5»"[39m
+        [33mclass[39m=[32m"space-y-1"[39m
+      [36m>[39m
+        [36m<h2[39m
+          [33mclass[39m=[32m"text-lg font-semibold"[39m
+          [33mid[39m=[32m"«r5»"[39m
+        [36m>[39m
+          [0mNot measured[0m
+        [36m</h2>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"text-sm text-zinc-600"[39m
+        [36m>[39m
+          [0mWe don't guess. These checks couldn't be measured from this video:[0m
+        [36m</p>[39m
+        [36m<ul[39m
+          [33mclass[39m=[32m"list-disc space-y-1 pl-5 text-sm"[39m
+        [36m>[39m
+          [36m<li>[39m
+            [0mKnees cave inward: needs a front view[0m
+          [36m</li>[39m
+        [36m</ul>[39m
+      [36m</section>[39m
+      [36m<form[39m
+        [33mclass[39m=[32m"space-y-3 rounded-xl border border-zinc-200 p-4"[39m
+      [36m>[39m
+        [36m<fieldset[39m
+          [33maria-label[39m=[32m"How helpful was this feedback?"[39m
+          [33mrole[39m=[32m"radiogroup"[39m
+        [36m>[39m
+          [36m<legend[39m
+            [33mclass[39m=[32m"text-sm font-medium"[39m
+          [36m>[39m
+            [0mHow helpful was this feedback?[0m
+          [36m</legend>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"mt-2 flex gap-2"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"flex items-center gap-1 text-sm"[39m
+            [36m>[39m
+              [36m<input[39m
+                [33mname[39m=[32m"rating"[39m
+                [33mtype[39m=[32m"radio"[39m
+                [33mvalue[39m=[32m"1"[39m
+              [36m/>[39m
+              [0m1[0m
+            [36m</label>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"flex items-center gap-1 text-sm"[39m
+            [36m>[39m
+              [36m<input[39m
+                [33mname[39m=[32m"rating"[39m
+                [33mtype[39m=[32m"radio"[39m
+                [33mvalue[39m=[32m"2"[39m
+              [36m/>[39m
+              [0m2[0m
+            [36m</label>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"flex items-center gap-1 text-sm"[39m
+            [36m>[39m
+              [36m<input[39m
+                [33mname[39m=[32m"rating"[39m
+                [33mtype[39m=[32m"radio"[39m
+                [33mvalue[39m=[32m"3"[39m
+              [36m/>[39m
+              [0m3[0m
+            [36m</label>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"flex items-center gap-1 text-sm"[39m
+            [36m>[39m
+              [36m<input[39m
+                [33mname[39m=[32m"rating"[39m
+                [33mtype[39m=[32m"radio"[39m
+                [33mvalue[39m=[32m"4"[39m
+              [36m/>[39m
+              [0m4[0m
+            [36m</label>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"flex items-center gap-1 text-sm"[39m
+            [36m>[39m
+              [36m<input[39m
+                [33mname[39m=[32m"rating"[39m
+                [33mtype[39m=[32m"radio"[39m
+                [33mvalue[39m=[32m"5"[39m
+              [36m/>[39m
+              [0m5[0m
+            [36m</label>[39m
+          [36m</div>[39m
+        [36m</fieldset>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"rounded-lg bg-zinc-900 px-4 py-2 text-sm font-semibold text-white disabled:opacity-40"[39m
+          [33mdisabled[39m=[32m""[39m
+          [33mtype[39m=[32m"submit"[39m
+        [36m>[39m
+          [0mSend feedback[0m
+        [36m</button>[39m
+      [36m</form>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+   × US-10 detailed feedback from one set > us10_reps_show_plain_measurement_labels_values_and_missing_data 179ms
+     → Unable to find an accessible element with the role "table" and name "Rep measurements"
+
+Here are the accessible roles:
+
+  banner:
+
+  Name "":
+  [36m<header />[39m
+
+  --------------------------------------------------
+  heading:
+
+  Name "Squat":
+  [36m<h1[39m
+    [33mclass[39m=[32m"text-2xl font-bold"[39m
+  [36m/>[39m
+
+  Name "Top fix":
+  [36m<h2[39m
+    [33mclass[39m=[32m"text-sm font-semibold uppercase tracking-wide text-zinc-500"[39m
+    [33mid[39m=[32m"«r6»"[39m
+  [36m/>[39m
+
+  Name "Rep by rep":
+  [36m<h2[39m
+    [33mclass[39m=[32m"text-lg font-semibold"[39m
+    [33mid[39m=[32m"«r8»"[39m
+  [36m/>[39m
+
+  Name "Not measured":
+  [36m<h2[39m
+    [33mclass[39m=[32m"text-lg font-semibold"[39m
+    [33mid[39m=[32m"«r9»"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-sm text-zinc-600"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-xl font-bold"[39m
+  [36m/>[39m
+
+  Name "Cue for your next set":
+  [36m<p[39m
+    [33maria-label[39m=[32m"Cue for your next set"[39m
+    [33mclass[39m=[32m"rounded-lg bg-zinc-900 px-3 py-2 font-medium text-white"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-sm text-zinc-700"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-sm text-zinc-600"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  link:
+
+  Name "Compare with a past upload":
+  [36m<a[39m
+    [33mclass[39m=[32m"inline-block text-sm font-medium underline"[39m
+    [33mhref[39m=[32m"/history"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  region:
+
+  Name "Top fix":
+  [36m<section[39m
+    [33maria-labelledby[39m=[32m"«r6»"[39m
+    [33mclass[39m=[32m"space-y-2 rounded-xl border-2 border-zinc-900 p-4"[39m
+  [36m/>[39m
+
+  Name "Rep by rep":
+  [36m<section[39m
+    [33maria-labelledby[39m=[32m"«r8»"[39m
+    [33mclass[39m=[32m"space-y-2"[39m
+  [36m/>[39m
+
+  Name "Not measured":
+  [36m<section[39m
+    [33maria-labelledby[39m=[32m"«r9»"[39m
+    [33mclass[39m=[32m"space-y-1"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  button:
+
+  Name "See more":
+  [36m<button[39m
+    [33maria-controls[39m=[32m"«r7»"[39m
+    [33maria-expanded[39m=[32m"false"[39m
+    [33mclass[39m=[32m"text-sm font-medium underline"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "Play rep 4 from the start":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Play rep 4 from the start"[39m
+    [33mclass[39m=[32m"block w-full overflow-hidden rounded-xl border border-zinc-200"[39m
+    [33mdata-rep-start[39m=[32m"5.53"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "Rep 1 0:00.0Clean":
+  [36m<button[39m
+    [33mclass[39m=[32m"flex w-full items-start justify-between gap-3 px-3 py-2.5 text-left text-sm"[39m
+    [33mdata-rep-start[39m=[32m"0"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "Rep 2 0:01.7Clean":
+  [36m<button[39m
+    [33mclass[39m=[32m"flex w-full items-start justify-between gap-3 px-3 py-2.5 text-left text-sm"[39m
+    [33mdata-rep-start[39m=[32m"1.73"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "Rep 3 0:03.5Clean":
+  [36m<button[39m
+    [33mclass[39m=[32m"flex w-full items-start justify-between gap-3 px-3 py-2.5 text-left text-sm"[39m
+    [33mdata-rep-start[39m=[32m"3.46"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "Rep 4 0:05.2Hips rise before your shoulders":
+  [36m<button[39m
+    [33mclass[39m=[32m"flex w-full items-start justify-between gap-3 px-3 py-2.5 text-left text-sm"[39m
+    [33mdata-rep-start[39m=[32m"5.1899999999999995"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "Rep 5 0:06.9Hips rise before your shoulders":
+  [36m<button[39m
+    [33mclass[39m=[32m"flex w-full items-start justify-between gap-3 px-3 py-2.5 text-left text-sm"[39m
+    [33mdata-rep-start[39m=[32m"6.92"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "Send feedback":
+  [36m<button[39m
+    [33mclass[39m=[32m"rounded-lg bg-zinc-900 px-4 py-2 text-sm font-semibold text-white disabled:opacity-40"[39m
+    [33mdisabled[39m=[32m""[39m
+    [33mtype[39m=[32m"submit"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  figure:
+
+  Name "":
+  [36m<figure[39m
+    [33mclass[39m=[32m"space-y-2"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  img:
+
+  Name "Rep 4 at 0:06.7 with the measurement Torso +14°":
+  [36m<img[39m
+    [33malt[39m=[32m"Rep 4 at 0:06.7 with the measurement Torso +14°"[39m
+    [33mclass[39m=[32m"h-auto w-full"[39m
+    [33msrc[39m=[32m"https://storage.test/frame.png?token=abc"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  list:
+
+  Name "":
+  [36m<ol[39m
+    [33mclass[39m=[32m"divide-y divide-zinc-200 rounded-xl border border-zinc-200"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<ul[39m
+    [33mclass[39m=[32m"list-disc space-y-1 pl-5 text-sm"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  listitem:
+
+  Name "Rep 1":
+  [36m<li[39m
+    [33maria-label[39m=[32m"Rep 1"[39m
+  [36m/>[39m
+
+  Name "Rep 2":
+  [36m<li[39m
+    [33maria-label[39m=[32m"Rep 2"[39m
+  [36m/>[39m
+
+  Name "Rep 3":
+  [36m<li[39m
+    [33maria-label[39m=[32m"Rep 3"[39m
+  [36m/>[39m
+
+  Name "Rep 4":
+  [36m<li[39m
+    [33maria-label[39m=[32m"Rep 4"[39m
+  [36m/>[39m
+
+  Name "Rep 5":
+  [36m<li[39m
+    [33maria-label[39m=[32m"Rep 5"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<li />[39m
+
+  --------------------------------------------------
+  radiogroup:
+
+  Name "How helpful was this feedback?":
+  [36m<fieldset[39m
+    [33maria-label[39m=[32m"How helpful was this feedback?"[39m
+    [33mrole[39m=[32m"radiogroup"[39m
+  [36m/>[39m
+
+  Name "Did you try the cue?":
+  [36m<fieldset[39m
+    [33maria-label[39m=[32m"Did you try the cue?"[39m
+    [33mrole[39m=[32m"radiogroup"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  radio:
+
+  Name "1":
+  [36m<input[39m
+    [33mname[39m=[32m"rating"[39m
+    [33mtype[39m=[32m"radio"[39m
+    [33mvalue[39m=[32m"1"[39m
+  [36m/>[39m
+
+  Name "2":
+  [36m<input[39m
+    [33mname[39m=[32m"rating"[39m
+    [33mtype[39m=[32m"radio"[39m
+    [33mvalue[39m=[32m"2"[39m
+  [36m/>[39m
+
+  Name "3":
+  [36m<input[39m
+    [33mname[39m=[32m"rating"[39m
+    [33mtype[39m=[32m"radio"[39m
+    [33mvalue[39m=[32m"3"[39m
+  [36m/>[39m
+
+  Name "4":
+  [36m<input[39m
+    [33mname[39m=[32m"rating"[39m
+    [33mtype[39m=[32m"radio"[39m
+    [33mvalue[39m=[32m"4"[39m
+  [36m/>[39m
+
+  Name "5":
+  [36m<input[39m
+    [33mname[39m=[32m"rating"[39m
+    [33mtype[39m=[32m"radio"[39m
+    [33mvalue[39m=[32m"5"[39m
+  [36m/>[39m
+
+  Name "Yes":
+  [36m<input[39m
+    [33mname[39m=[32m"tried_cue"[39m
+    [33mtype[39m=[32m"radio"[39m
+    [33mvalue[39m=[32m"yes"[39m
+  [36m/>[39m
+
+  Name "No":
+  [36m<input[39m
+    [33mname[39m=[32m"tried_cue"[39m
+    [33mtype[39m=[32m"radio"[39m
+    [33mvalue[39m=[32m"no"[39m
+  [36m/>[39m
+
+  Name "Not yet":
+  [36m<input[39m
+    [33mname[39m=[32m"tried_cue"[39m
+    [33mtype[39m=[32m"radio"[39m
+    [33mvalue[39m=[32m"not_yet"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"space-y-6"[39m
+    [36m>[39m
+      [36m<header>[39m
+        [36m<h1[39m
+          [33mclass[39m=[32m"text-2xl font-bold"[39m
+        [36m>[39m
+          [0mSquat[0m
+        [36m</h1>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"text-sm text-zinc-600"[39m
+        [36m>[39m
+          [0m5[0m
+          [0m reps[0m
+        [36m</p>[39m
+      [36m</header>[39m
+      [36m<a[39m
+        [33mclass[39m=[32m"inline-block text-sm font-medium underline"[39m
+        [33mhref[39m=[32m"/history"[39m
+      [36m>[39m
+        [0mCompare with a past upload[0m
+      [36m</a>[39m
+      [36m<section[39m
+        [33maria-labelledby[39m=[32m"«r6»"[39m
+        [33mclass[39m=[32m"space-y-2 rounded-xl border-2 border-zinc-900 p-4"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"flex items-center gap-2"[39m
+        [36m>[39m
+          [36m<h2[39m
+            [33mclass[39m=[32m"text-sm font-semibold uppercase tracking-wide text-zinc-500"[39m
+            [33mid[39m=[32m"«r6»"[39m
+          [36m>[39m
+            [0mTop fix[0m
+          [36m</h2>[39m
+        [36m</div>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"text-xl font-bold"[39m
+        [36m>[39m
+          [0mHips rise before your shoulders[0m
+        [36m</p>[39m
+        [36m<p[39m
+          [33maria-label[39m=[32m"Cue for your next set"[39m
+          [33mclass[39m=[32m"rounded-lg bg-zinc-900 px-3 py-2 font-medium text-white"[39m
+        [36m>[39m
+          [0mDrive your chest up with your hips[0m
+        [36m</p>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"text-sm text-zinc-700"[39m
+        [36m>[39m
+          [0mOn reps 4 and 5 your torso tipped forward as you stood up.[0m
+        [36m</p>[39m
+      [36m</section>[39m
+      [36m<div>[39m
+        [36m<button[39m
+          [33maria-controls[39m=[32m"«r7»"[39m
+          [33maria-expanded[39m=[32m"false"[39m
+          [33mclass[39m=[32m"text-sm font-medium underline"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0mSee more[0m
+        [36m</button>[39m
+      [36m</div>[39m
+      [36m<video[39m
+        [33mclass[39m=[32m"w-full rounded-xl bg-black"[39m
+        [33mcontrols[39m=[32m""[39m
+        [33mplaysinline[39m=[32m""[39m
+        [33mpreload[39m=[32m"metadata"[39m
+        [33msrc[39m=[32m"https://storage.test/video.mp4?token=abc"[39m
+      [36m/>[39m
+      [36m<figure[39m
+        [33mclass[39m=[32m"space-y-2"[39m
+      [36m>[39m
+        [36m<button[39m
+          [33maria-label[39m=[32m"Play rep 4 from the start"[39m
+          [33mclass[39m=[32m"block w-full overflow-hidden rounded-xl border border-zinc-200"[39m
+          [33mdata-rep-start[39m=[32m"5.53"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [36m<img[39m
+            [33malt[39m=[32m"Rep 4 at 0:06.7 with the measurement Torso +14°"[39m
+            [33mclass[39m=[32m"h-auto w-full"[39m
+            [33msrc[39m=[32m"https://storage.test/frame.png?token=abc"[39m
+          [36m/>[39m
+        [36m</button>[39m
+        [36m<figcaption[39m
+          [33mclass[39m=[32m"text-sm text-zinc-600"[39m
+        [36m>[39m
+          [0mRep 4 · 0:06.7 · Torso +14°[0m
+        [36m</figcaption>[39m
+      [36m</figure>[39m
+      [36m<section[39m
+        [33maria-labelledby[39m=[32m"«r8»"[39m
+        [33mclass[39m=[32m"space-y-2"[39m
+      [36m>[39m
+        [36m<h2[39m
+          [33mclass[39m=[32m"text-lg font-semibold"[39m
+          [33mid[39m=[32m"«r8»"[39m
+        [36m>[39m
+          [0mRep by rep[0m
+        [36m</h2>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900"[39m
+        [36m>[39m
+          [0mForm broke down late in the set, likely from fatigue.[0m
+        [36m</p>[39m
+        [36m<ol[39m
+          [33mclass[39m=[32m"divide-y divide-zinc-200 rounded-xl border border-zinc-200"[39m
+        [36m>[39m
+          [36m<li[39m
+            [33maria-label[39m=[32m"Rep 1"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"flex w-full items-start justify-between gap-3 px-3 py-2.5 text-left text-sm"[39m
+              [33mdata-rep-start[39m=[32m"0"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"font-medium"[39m
+              [36m>[39m
+                [0mRep [0m
+                [0m1[0m
+                [0m [0m
+                [36m<span[39m
+                  [33mclass[39m=[32m"font-normal text-zinc-500"[39m
+                [36m>[39m
+                  [0m0:00.0[0m
+                [36m</span>[39m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"text-right"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"text-emerald-700"[39m
+                [36m>[39m
+                  [0mClean[0m
+                [36m</span>[39m
+              [36m</span>[39m
+            [36m</button>[39m
+          [36m</li>[39m
+          [36m<li[39m
+            [33maria-label[39m=[32m"Rep 2"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"flex w-full items-start justify-between gap-3 px-3 py-2.5 text-left text-sm"[39m
+              [33mdata-rep-start[39m=[32m"1.73"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"font-medium"[39m
+              [36m>[39m
+                [0mRep [0m
+                [0m2[0m
+                [0m [0m
+                [36m<span[39m
+                  [33mclass[39m=[32m"font-normal text-zinc-500"[39m
+                [36m>[39m
+                  [0m0:01.7[0m
+                [36m</span>[39m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"text-right"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"text-emerald-700"[39m
+                [36m>[39m
+                  [0mClean[0m
+                [36m</span>[39m
+              [36m</span>[39m
+            [36m</button>[39m
+          [36m</li>[39m
+          [36m<li[39m
+            [33maria-label[39m=[32m"Rep 3"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"flex w-full items-start justify-between gap-3 px-3 py-2.5 text-left text-sm"[39m
+              [33mdata-rep-start[39m=[32m"3.46"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"font-medium"[39m
+              [36m>[39m
+                [0mRep [0m
+                [0m3[0m
+                [0m [0m
+                [36m<span[39m
+                  [33mclass[39m=[32m"font-normal text-zinc-500"[39m
+                [36m>[39m
+                  [0m0:03.5[0m
+                [36m</span>[39m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"text-right"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"text-emerald-700"[39m
+                [36m>[39m
+                  [0mClean[0m
+                [36m</span>[39m
+              [36m</span>[39m
+            [36m</button>[39m
+          [36m</li>[39m
+          [36m<li[39m
+            [33maria-label[39m=[32m"Rep 4"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"flex w-full items-start justify-between gap-3 px-3 py-2.5 text-left text-sm"[39m
+              [33mdata-rep-start[39m=[32m"5.1899999999999995"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"font-medium"[39m
+              [36m>[39m
+                [0mRep [0m
+                [0m4[0m
+                [0m [0m
+                [36m<span[39m
+                  [33mclass[39m=[32m"font-normal text-zinc-500"[39m
+                [36m>[39m
+                  [0m0:05.2[0m
+                [36m</span>[39m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"text-right"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"block text-red-700"[39m
+                [36m>[39m
+                  [0mHips rise before your shoulders[0m
+                [36m</span>[39m
+              [36m</span>[39m
+            [36m</button>[39m
+          [36m</li>[39m
+          [36m<li[39m
+            [33maria-label[39m=[32m"Rep 5"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"flex w-full items-start justify-between gap-3 px-3 py-2.5 text-left text-sm"[39m
+              [33mdata-rep-start[39m=[32m"6.92"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"font-medium"[39m
+              [36m>[39m
+                [0mRep [0m
+                [0m5[0m
+                [0m [0m
+                [36m<span[39m
+                  [33mclass[39m=[32m"font-normal text-zinc-500"[39m
+                [36m>[39m
+                  [0m0:06.9[0m
+                [36m</span>[39m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"text-right"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"block text-red-700"[39m
+                [36m>[39m
+                  [0mHips rise before your shoulders[0m
+                [36m</span>[39m
+              [36m</span>[39m
+            [36m</button>[39m
+          [36m</li>[39m
+        [36m</ol>[39m
+      [36m</section>[39m
+      [36m<section[39m
+        [33maria-labelledby[39m=[32m"«r9»"[39m
+        [33mclass[39m=[32m"space-y-1"[39m
+      [36m>[39m
+        [36m<h2[39m
+          [33mclass[39m=[32m"text-lg font-semibold"[39m
+          [33mid[39m=[32m"«r9»"[39m
+        [36m>[39m
+          [0mNot measured[0m
+        [36m</h2>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"text-sm text-zinc-600"[39m
+        [36m>[39m
+          [0mWe don't guess. These checks couldn't be measured from this video:[0m
+        [36m</p>[39m
+        [36m<ul[39m
+          [33mclass[39m=[32m"list-disc space-y-1 pl-5 text-sm"[39m
+        [36m>[39m
+          [36m<li>[39m
+            [0mKnees cave inward: needs a front view[0m
+          [36m</li>[39m
+        [36m</ul>[39m
+      [36m</section>[39m
+      [36m<form[39m
+        [33mclass[39m=[32m"space-y-3 rounded-xl border border-zinc-200 p-4"[39m
+      [36m>[39m
+        [36m<fieldset[39m
+          [33maria-label[39m=[32m"How helpful was this feedback?"[39m
+          [33mrole[39m=[32m"radiogroup"[39m
+        [36m>[39m
+          [36m<legend[39m
+            [33mclass[39m=[32m"text-sm font-medium"[39m
+          [36m>[39m
+            [0mHow helpful was this feedback?[0m
+          [36m</legend>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"mt-2 flex gap-2"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"flex items-center gap-1 text-sm"[39m
+            [36m>[39m
+              [36m<input[39m
+                [33mname[39m=[32m"rating"[39m
+                [33mtype[39m=[32m"radio"[39m
+                [33mvalue[39m=[32m"1"[39m
+              [36m/>[39m
+              [0m1[0m
+            [36m</label>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"flex items-center gap-1 text-sm"[39m
+            [36m>[39m
+              [36m<input[39m
+                [33mname[39m=[32m"rating"[39m
+                [33mtype[39m=[32m"radio"[39m
+                [33mvalue[39m=[32m"2"[39m
+              [36m/>[39m
+              [0m2[0m
+            [36m</label>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"flex items-center gap-1 text-sm"[39m
+            [36m>[39m
+              [36m<input[39m
+                [33mname[39m=[32m"rating"[39m
+                [33mtype[39m=[32m"radio"[39m
+                [33mvalue[39m=[32m"3"[39m
+              [36m/>[39m
+              [0m3[0m
+            [36m</label>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"flex items-center gap-1 text-sm"[39m
+            [36m>[39m
+              [36m<input[39m
+                [33mname[39m=[32m"rating"[39m
+                [33mtype[39m=[32m"radio"[39m
+                [33mvalue[39m=[32m"4"[39m
+              [36m/>[39m
+              [0m4[0m
+            [36m</label>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"flex items-center gap-1 text-sm"[39m
+            [36m>[39m
+              [36m<input[39m
+                [33mname[39m=[32m"rating"[39m
+                [33mtype[39m=[32m"radio"[39m
+                [33mvalue[39m=[32m"5"[39m
+              [36m/>[39m
+              [0m5[0m
+            [36m</label>[39m
+          [36m</div>[39m
+        [36m</fieldset>[39m
+        [36m<fieldset[39m
+          [33maria-label[39m=[32m"Did you try the cue?"[39m
+          [33mrole[39m=[32m"radiogroup"[39m
+        [36m>[39m
+          [36m<legend[39m
+            [33mclass[39m=[32m"text-sm font-medium"[39m
+          [36m>[39m
+            [0mDid you try the cue?[0m
+          [36m</legend>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"mt-2 flex gap-3"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"flex items-center gap-1 text-sm"[39m
+            [36m>[39m
+              [36m<input[39m
+                [33mname[39m=[32m"tried_cue"[39m
+                [33mtype[39m=[32m"radio"[39m
+                [33mvalue[39m=[32m"yes"[39m
+              [36m/>[39m
+              [0mYes[0m
+            [36m</label>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"flex items-center gap-1 text-sm"[39m
+            [36m>[39m
+              [36m<input[39m
+                [33mname[39m=[32m"tried_cue"[39m
+                [33mtype[39m=[32m"radio"[39m
+                [33mvalue[39m=[32m"no"[39m
+              [36m/>[39m
+              [0mNo[0m
+            [36m</label>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"flex items-center gap-1 text-sm"[39m
+            [36m>[39m
+              [36m<input[39m
+                [33mname[39m=[32m"tried_cue"[39m
+                [33mtype[39m=[32m"radio"[39m
+                [33mvalue[39m=[32m"not_yet"[39m
+              [36m/>[39m
+              [0mNot yet[0m
+            [36m</label>[39m
+          [36m</div>[39m
+        [36m</fieldset>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"rounded-lg bg-zinc-900 px-4 py-2 text-sm font-semibold text-white disabled:opacity-40"[39m
+          [33mdisabled[39m=[32m""[39m
+          [33mtype[39m=[32m"submit"[39m
+        [36m>[39m
+          [0mSend feedback[0m
+        [36m</button>[39m
+      [36m</form>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+   × US-10 detailed feedback from one set > us11_the_video_has_a_visible_pose_layer_that_can_be_switched_off 200ms
+     → Unable to find an accessible element with the role "img" and name "Pose skeleton overlay"
+
+Here are the accessible roles:
+
+  banner:
+
+  Name "":
+  [36m<header />[39m
+
+  --------------------------------------------------
+  heading:
+
+  Name "Squat":
+  [36m<h1[39m
+    [33mclass[39m=[32m"text-2xl font-bold"[39m
+  [36m/>[39m
+
+  Name "Top fix":
+  [36m<h2[39m
+    [33mclass[39m=[32m"text-sm font-semibold uppercase tracking-wide text-zinc-500"[39m
+    [33mid[39m=[32m"«ra»"[39m
+  [36m/>[39m
+
+  Name "Rep by rep":
+  [36m<h2[39m
+    [33mclass[39m=[32m"text-lg font-semibold"[39m
+    [33mid[39m=[32m"«rc»"[39m
+  [36m/>[39m
+
+  Name "Not measured":
+  [36m<h2[39m
+    [33mclass[39m=[32m"text-lg font-semibold"[39m
+    [33mid[39m=[32m"«rd»"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-sm text-zinc-600"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-xl font-bold"[39m
+  [36m/>[39m
+
+  Name "Cue for your next set":
+  [36m<p[39m
+    [33maria-label[39m=[32m"Cue for your next set"[39m
+    [33mclass[39m=[32m"rounded-lg bg-zinc-900 px-3 py-2 font-medium text-white"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-sm text-zinc-700"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-sm text-zinc-600"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  link:
+
+  Name "Compare with a past upload":
+  [36m<a[39m
+    [33mclass[39m=[32m"inline-block text-sm font-medium underline"[39m
+    [33mhref[39m=[32m"/history"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  region:
+
+  Name "Top fix":
+  [36m<section[39m
+    [33maria-labelledby[39m=[32m"«ra»"[39m
+    [33mclass[39m=[32m"space-y-2 rounded-xl border-2 border-zinc-900 p-4"[39m
+  [36m/>[39m
+
+  Name "Rep by rep":
+  [36m<section[39m
+    [33maria-labelledby[39m=[32m"«rc»"[39m
+    [33mclass[39m=[32m"space-y-2"[39m
+  [36m/>[39m
+
+  Name "Not measured":
+  [36m<section[39m
+    [33maria-labelledby[39m=[32m"«rd»"[39m
+    [33mclass[39m=[32m"space-y-1"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  button:
+
+  Name "See more":
+  [36m<button[39m
+    [33maria-controls[39m=[32m"«rb»"[39m
+    [33maria-expanded[39m=[32m"false"[39m
+    [33mclass[39m=[32m"text-sm font-medium underline"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "Play rep 4 from the start":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Play rep 4 from the start"[39m
+    [33mclass[39m=[32m"block w-full overflow-hidden rounded-xl border border-zinc-200"[39m
+    [33mdata-rep-start[39m=[32m"5.53"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "Rep 1 0:00.0Clean":
+  [36m<button[39m
+    [33mclass[39m=[32m"flex w-full items-start justify-between gap-3 px-3 py-2.5 text-left text-sm"[39m
+    [33mdata-rep-start[39m=[32m"0"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "Rep 2 0:01.7Clean":
+  [36m<button[39m
+    [33mclass[39m=[32m"flex w-full items-start justify-between gap-3 px-3 py-2.5 text-left text-sm"[39m
+    [33mdata-rep-start[39m=[32m"1.73"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "Rep 3 0:03.5Clean":
+  [36m<button[39m
+    [33mclass[39m=[32m"flex w-full items-start justify-between gap-3 px-3 py-2.5 text-left text-sm"[39m
+    [33mdata-rep-start[39m=[32m"3.46"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "Rep 4 0:05.2Hips rise before your shoulders":
+  [36m<button[39m
+    [33mclass[39m=[32m"flex w-full items-start justify-between gap-3 px-3 py-2.5 text-left text-sm"[39m
+    [33mdata-rep-start[39m=[32m"5.1899999999999995"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "Rep 5 0:06.9Hips rise before your shoulders":
+  [36m<button[39m
+    [33mclass[39m=[32m"flex w-full items-start justify-between gap-3 px-3 py-2.5 text-left text-sm"[39m
+    [33mdata-rep-start[39m=[32m"6.92"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "Send feedback":
+  [36m<button[39m
+    [33mclass[39m=[32m"rounded-lg bg-zinc-900 px-4 py-2 text-sm font-semibold text-white disabled:opacity-40"[39m
+    [33mdisabled[39m=[32m""[39m
+    [33mtype[39m=[32m"submit"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  figure:
+
+  Name "":
+  [36m<figure[39m
+    [33mclass[39m=[32m"space-y-2"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  img:
+
+  Name "Rep 4 at 0:06.7 with the measurement Torso +14°":
+  [36m<img[39m
+    [33malt[39m=[32m"Rep 4 at 0:06.7 with the measurement Torso +14°"[39m
+    [33mclass[39m=[32m"h-auto w-full"[39m
+    [33msrc[39m=[32m"https://storage.test/frame.png?token=abc"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  list:
+
+  Name "":
+  [36m<ol[39m
+    [33mclass[39m=[32m"divide-y divide-zinc-200 rounded-xl border border-zinc-200"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<ul[39m
+    [33mclass[39m=[32m"list-disc space-y-1 pl-5 text-sm"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  listitem:
+
+  Name "Rep 1":
+  [36m<li[39m
+    [33maria-label[39m=[32m"Rep 1"[39m
+  [36m/>[39m
+
+  Name "Rep 2":
+  [36m<li[39m
+    [33maria-label[39m=[32m"Rep 2"[39m
+  [36m/>[39m
+
+  Name "Rep 3":
+  [36m<li[39m
+    [33maria-label[39m=[32m"Rep 3"[39m
+  [36m/>[39m
+
+  Name "Rep 4":
+  [36m<li[39m
+    [33maria-label[39m=[32m"Rep 4"[39m
+  [36m/>[39m
+
+  Name "Rep 5":
+  [36m<li[39m
+    [33maria-label[39m=[32m"Rep 5"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<li />[39m
+
+  --------------------------------------------------
+  radiogroup:
+
+  Name "How helpful was this feedback?":
+  [36m<fieldset[39m
+    [33maria-label[39m=[32m"How helpful was this feedback?"[39m
+    [33mrole[39m=[32m"radiogroup"[39m
+  [36m/>[39m
+
+  Name "Did you try the cue?":
+  [36m<fieldset[39m
+    [33maria-label[39m=[32m"Did you try the cue?"[39m
+    [33mrole[39m=[32m"radiogroup"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  radio:
+
+  Name "1":
+  [36m<input[39m
+    [33mname[39m=[32m"rating"[39m
+    [33mtype[39m=[32m"radio"[39m
+    [33mvalue[39m=[32m"1"[39m
+  [36m/>[39m
+
+  Name "2":
+  [36m<input[39m
+    [33mname[39m=[32m"rating"[39m
+    [33mtype[39m=[32m"radio"[39m
+    [33mvalue[39m=[32m"2"[39m
+  [36m/>[39m
+
+  Name "3":
+  [36m<input[39m
+    [33mname[39m=[32m"rating"[39m
+    [33mtype[39m=[32m"radio"[39m
+    [33mvalue[39m=[32m"3"[39m
+  [36m/>[39m
+
+  Name "4":
+  [36m<input[39m
+    [33mname[39m=[32m"rating"[39m
+    [33mtype[39m=[32m"radio"[39m
+    [33mvalue[39m=[32m"4"[39m
+  [36m/>[39m
+
+  Name "5":
+  [36m<input[39m
+    [33mname[39m=[32m"rating"[39m
+    [33mtype[39m=[32m"radio"[39m
+    [33mvalue[39m=[32m"5"[39m
+  [36m/>[39m
+
+  Name "Yes":
+  [36m<input[39m
+    [33mname[39m=[32m"tried_cue"[39m
+    [33mtype[39m=[32m"radio"[39m
+    [33mvalue[39m=[32m"yes"[39m
+  [36m/>[39m
+
+  Name "No":
+  [36m<input[39m
+    [33mname[39m=[32m"tried_cue"[39m
+    [33mtype[39m=[32m"radio"[39m
+    [33mvalue[39m=[32m"no"[39m
+  [36m/>[39m
+
+  Name "Not yet":
+  [36m<input[39m
+    [33mname[39m=[32m"tried_cue"[39m
+    [33mtype[39m=[32m"radio"[39m
+    [33mvalue[39m=[32m"not_yet"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"space-y-6"[39m
+    [36m>[39m
+      [36m<header>[39m
+        [36m<h1[39m
+          [33mclass[39m=[32m"text-2xl font-bold"[39m
+        [36m>[39m
+          [0mSquat[0m
+        [36m</h1>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"text-sm text-zinc-600"[39m
+        [36m>[39m
+          [0m5[0m
+          [0m reps[0m
+        [36m</p>[39m
+      [36m</header>[39m
+      [36m<a[39m
+        [33mclass[39m=[32m"inline-block text-sm font-medium underline"[39m
+        [33mhref[39m=[32m"/history"[39m
+      [36m>[39m
+        [0mCompare with a past upload[0m
+      [36m</a>[39m
+      [36m<section[39m
+        [33maria-labelledby[39m=[32m"«ra»"[39m
+        [33mclass[39m=[32m"space-y-2 rounded-xl border-2 border-zinc-900 p-4"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"flex items-center gap-2"[39m
+        [36m>[39m
+          [36m<h2[39m
+            [33mclass[39m=[32m"text-sm font-semibold uppercase tracking-wide text-zinc-500"[39m
+            [33mid[39m=[32m"«ra»"[39m
+          [36m>[39m
+            [0mTop fix[0m
+          [36m</h2>[39m
+        [36m</div>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"text-xl font-bold"[39m
+        [36m>[39m
+          [0mHips rise before your shoulders[0m
+        [36m</p>[39m
+        [36m<p[39m
+          [33maria-label[39m=[32m"Cue for your next set"[39m
+          [33mclass[39m=[32m"rounded-lg bg-zinc-900 px-3 py-2 font-medium text-white"[39m
+        [36m>[39m
+          [0mDrive your chest up with your hips[0m
+        [36m</p>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"text-sm text-zinc-700"[39m
+        [36m>[39m
+          [0mOn reps 4 and 5 your torso tipped forward as you stood up.[0m
+        [36m</p>[39m
+      [36m</section>[39m
+      [36m<div>[39m
+        [36m<button[39m
+          [33maria-controls[39m=[32m"«rb»"[39m
+          [33maria-expanded[39m=[32m"false"[39m
+          [33mclass[39m=[32m"text-sm font-medium underline"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0mSee more[0m
+        [36m</button>[39m
+      [36m</div>[39m
+      [36m<video[39m
+        [33mclass[39m=[32m"w-full rounded-xl bg-black"[39m
+        [33mcontrols[39m=[32m""[39m
+        [33mplaysinline[39m=[32m""[39m
+        [33mpreload[39m=[32m"metadata"[39m
+        [33msrc[39m=[32m"https://storage.test/video.mp4?token=abc"[39m
+      [36m/>[39m
+      [36m<figure[39m
+        [33mclass[39m=[32m"space-y-2"[39m
+      [36m>[39m
+        [36m<button[39m
+          [33maria-label[39m=[32m"Play rep 4 from the start"[39m
+          [33mclass[39m=[32m"block w-full overflow-hidden rounded-xl border border-zinc-200"[39m
+          [33mdata-rep-start[39m=[32m"5.53"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [36m<img[39m
+            [33malt[39m=[32m"Rep 4 at 0:06.7 with the measurement Torso +14°"[39m
+            [33mclass[39m=[32m"h-auto w-full"[39m
+            [33msrc[39m=[32m"https://storage.test/frame.png?token=abc"[39m
+          [36m/>[39m
+        [36m</button>[39m
+        [36m<figcaption[39m
+          [33mclass[39m=[32m"text-sm text-zinc-600"[39m
+        [36m>[39m
+          [0mRep 4 · 0:06.7 · Torso +14°[0m
+        [36m</figcaption>[39m
+      [36m</figure>[39m
+      [36m<section[39m
+        [33maria-labelledby[39m=[32m"«rc»"[39m
+        [33mclass[39m=[32m"space-y-2"[39m
+      [36m>[39m
+        [36m<h2[39m
+          [33mclass[39m=[32m"text-lg font-semibold"[39m
+          [33mid[39m=[32m"«rc»"[39m
+        [36m>[39m
+          [0mRep by rep[0m
+        [36m</h2>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900"[39m
+        [36m>[39m
+          [0mForm broke down late in the set, likely from fatigue.[0m
+        [36m</p>[39m
+        [36m<ol[39m
+          [33mclass[39m=[32m"divide-y divide-zinc-200 rounded-xl border border-zinc-200"[39m
+        [36m>[39m
+          [36m<li[39m
+            [33maria-label[39m=[32m"Rep 1"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"flex w-full items-start justify-between gap-3 px-3 py-2.5 text-left text-sm"[39m
+              [33mdata-rep-start[39m=[32m"0"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"font-medium"[39m
+              [36m>[39m
+                [0mRep [0m
+                [0m1[0m
+                [0m [0m
+                [36m<span[39m
+                  [33mclass[39m=[32m"font-normal text-zinc-500"[39m
+                [36m>[39m
+                  [0m0:00.0[0m
+                [36m</span>[39m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"text-right"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"text-emerald-700"[39m
+                [36m>[39m
+                  [0mClean[0m
+                [36m</span>[39m
+              [36m</span>[39m
+            [36m</button>[39m
+          [36m</li>[39m
+          [36m<li[39m
+            [33maria-label[39m=[32m"Rep 2"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"flex w-full items-start justify-between gap-3 px-3 py-2.5 text-left text-sm"[39m
+              [33mdata-rep-start[39m=[32m"1.73"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"font-medium"[39m
+              [36m>[39m
+                [0mRep [0m
+                [0m2[0m
+                [0m [0m
+                [36m<span[39m
+                  [33mclass[39m=[32m"font-normal text-zinc-500"[39m
+                [36m>[39m
+                  [0m0:01.7[0m
+                [36m</span>[39m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"text-right"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"text-emerald-700"[39m
+                [36m>[39m
+                  [0mClean[0m
+                [36m</span>[39m
+              [36m</span>[39m
+            [36m</button>[39m
+          [36m</li>[39m
+          [36m<li[39m
+            [33maria-label[39m=[32m"Rep 3"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"flex w-full items-start justify-between gap-3 px-3 py-2.5 text-left text-sm"[39m
+              [33mdata-rep-start[39m=[32m"3.46"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"font-medium"[39m
+              [36m>[39m
+                [0mRep [0m
+                [0m3[0m
+                [0m [0m
+                [36m<span[39m
+                  [33mclass[39m=[32m"font-normal text-zinc-500"[39m
+                [36m>[39m
+                  [0m0:03.5[0m
+                [36m</span>[39m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"text-right"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"text-emerald-700"[39m
+                [36m>[39m
+                  [0mClean[0m
+                [36m</span>[39m
+              [36m</span>[39m
+            [36m</button>[39m
+          [36m</li>[39m
+          [36m<li[39m
+            [33maria-label[39m=[32m"Rep 4"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"flex w-full items-start justify-between gap-3 px-3 py-2.5 text-left text-sm"[39m
+              [33mdata-rep-start[39m=[32m"5.1899999999999995"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"font-medium"[39m
+              [36m>[39m
+                [0mRep [0m
+                [0m4[0m
+                [0m [0m
+                [36m<span[39m
+                  [33mclass[39m=[32m"font-normal text-zinc-500"[39m
+                [36m>[39m
+                  [0m0:05.2[0m
+                [36m</span>[39m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"text-right"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"block text-red-700"[39m
+                [36m>[39m
+                  [0mHips rise before your shoulders[0m
+                [36m</span>[39m
+              [36m</span>[39m
+            [36m</button>[39m
+          [36m</li>[39m
+          [36m<li[39m
+            [33maria-label[39m=[32m"Rep 5"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"flex w-full items-start justify-between gap-3 px-3 py-2.5 text-left text-sm"[39m
+              [33mdata-rep-start[39m=[32m"6.92"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"font-medium"[39m
+              [36m>[39m
+                [0mRep [0m
+                [0m5[0m
+                [0m [0m
+                [36m<span[39m
+                  [33mclass[39m=[32m"font-normal text-zinc-500"[39m
+                [36m>[39m
+                  [0m0:06.9[0m
+                [36m</span>[39m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"text-right"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"block text-red-700"[39m
+                [36m>[39m
+                  [0mHips rise before your shoulders[0m
+                [36m</span>[39m
+              [36m</span>[39m
+            [36m</button>[39m
+          [36m</li>[39m
+        [36m</ol>[39m
+      [36m</section>[39m
+      [36m<section[39m
+        [33maria-labelledby[39m=[32m"«rd»"[39m
+        [33mclass[39m=[32m"space-y-1"[39m
+      [36m>[39m
+        [36m<h2[39m
+          [33mclass[39m=[32m"text-lg font-semibold"[39m
+          [33mid[39m=[32m"«rd»"[39m
+        [36m>[39m
+          [0mNot measured[0m
+        [36m</h2>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"text-sm text-zinc-600"[39m
+        [36m>[39m
+          [0mWe don't guess. These checks couldn't be measured from this video:[0m
+        [36m</p>[39m
+        [36m<ul[39m
+          [33mclass[39m=[32m"list-disc space-y-1 pl-5 text-sm"[39m
+        [36m>[39m
+          [36m<li>[39m
+            [0mKnees cave inward: needs a front view[0m
+          [36m</li>[39m
+        [36m</ul>[39m
+      [36m</section>[39m
+      [36m<form[39m
+        [33mclass[39m=[32m"space-y-3 rounded-xl border border-zinc-200 p-4"[39m
+      [36m>[39m
+        [36m<fieldset[39m
+          [33maria-label[39m=[32m"How helpful was this feedback?"[39m
+          [33mrole[39m=[32m"radiogroup"[39m
+        [36m>[39m
+          [36m<legend[39m
+            [33mclass[39m=[32m"text-sm font-medium"[39m
+          [36m>[39m
+            [0mHow helpful was this feedback?[0m
+          [36m</legend>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"mt-2 flex gap-2"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"flex items-center gap-1 text-sm"[39m
+            [36m>[39m
+              [36m<input[39m
+                [33mname[39m=[32m"rating"[39m
+                [33mtype[39m=[32m"radio"[39m
+                [33mvalue[39m=[32m"1"[39m
+              [36m/>[39m
+              [0m1[0m
+            [36m</label>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"flex items-center gap-1 text-sm"[39m
+            [36m>[39m
+              [36m<input[39m
+                [33mname[39m=[32m"rating"[39m
+                [33mtype[39m=[32m"radio"[39m
+                [33mvalue[39m=[32m"2"[39m
+              [36m/>[39m
+              [0m2[0m
+            [36m</label>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"flex items-center gap-1 text-sm"[39m
+            [36m>[39m
+              [36m<input[39m
+                [33mname[39m=[32m"rating"[39m
+                [33mtype[39m=[32m"radio"[39m
+                [33mvalue[39m=[32m"3"[39m
+              [36m/>[39m
+              [0m3[0m
+            [36m</label>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"flex items-center gap-1 text-sm"[39m
+            [36m>[39m
+              [36m<input[39m
+                [33mname[39m=[32m"rating"[39m
+                [33mtype[39m=[32m"radio"[39m
+                [33mvalue[39m=[32m"4"[39m
+              [36m/>[39m
+              [0m4[0m
+            [36m</label>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"flex items-center gap-1 text-sm"[39m
+            [36m>[39m
+              [36m<input[39m
+                [33mname[39m=[32m"rating"[39m
+                [33mtype[39m=[32m"radio"[39m
+                [33mvalue[39m=[32m"5"[39m
+              [36m/>[39m
+              [0m5[0m
+            [36m</label>[39m
+          [36m</div>[39m
+        [36m</fieldset>[39m
+        [36m<fieldset[39m
+          [33maria-label[39m=[32m"Did you try the cue?"[39m
+          [33mrole[39m=[32m"radiogroup"[39m
+        [36m>[39m
+          [36m<legend[39m
+            [33mclass[39m=[32m"text-sm font-medium"[39m
+          [36m>[39m
+            [0mDid you try the cue?[0m
+          [36m</legend>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"mt-2 flex gap-3"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"flex items-center gap-1 text-sm"[39m
+            [36m>[39m
+              [36m<input[39m
+                [33mname[39m=[32m"tried_cue"[39m
+                [33mtype[39m=[32m"radio"[39m
+                [33mvalue[39m=[32m"yes"[39m
+              [36m/>[39m
+              [0mYes[0m
+            [36m</label>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"flex items-center gap-1 text-sm"[39m
+            [36m>[39m
+              [36m<input[39m
+                [33mname[39m=[32m"tried_cue"[39m
+                [33mtype[39m=[32m"radio"[39m
+                [33mvalue[39m=[32m"no"[39m
+              [36m/>[39m
+              [0mNo[0m
+            [36m</label>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"flex items-center gap-1 text-sm"[39m
+            [36m>[39m
+              [36m<input[39m
+                [33mname[39m=[32m"tried_cue"[39m
+                [33mtype[39m=[32m"radio"[39m
+                [33mvalue[39m=[32m"not_yet"[39m
+              [36m/>[39m
+              [0mNot yet[0m
+            [36m</label>[39m
+          [36m</div>[39m
+        [36m</fieldset>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"rounded-lg bg-zinc-900 px-4 py-2 text-sm font-semibold text-white disabled:opacity-40"[39m
+          [33mdisabled[39m=[32m""[39m
+          [33mtype[39m=[32m"submit"[39m
+        [36m>[39m
+          [0mSend feedback[0m
+        [36m</button>[39m
+      [36m</form>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/__tests__/us11-pose-overlay.test.ts [ src/lib/__tests__/us11-pose-overlay.test.ts ]
+Error: Failed to resolve import "@/lib/pose-overlay" from "src/lib/__tests__/us11-pose-overlay.test.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: C:/Users/imran/LLMsInSWEProject/frontend/src/lib/__tests__/us11-pose-overlay.test.ts:13:42
+  10 |  describe("US-11 synchronized pose rendering", () => {
+  11 |    it("us11_overlay_interpolates_positions_between_adjacent_sampled_frames", async () => {
+  12 |      const { posePointsAt } = await import("@/lib/pose-overlay");
+     |                                            ^
+  13 |      expect(posePointsAt(overlay, 0.05)[0][0]).toBeCloseTo(0.375);
+  14 |    });
+ ❯ TransformPluginContext._formatLog node_modules/vitest/node_modules/vite/dist/node/chunks/config.js:29250:43
+ ❯ TransformPluginContext.error node_modules/vitest/node_modules/vite/dist/node/chunks/config.js:29247:14
+ ❯ normalizeUrl node_modules/vitest/node_modules/vite/dist/node/chunks/config.js:27370:18
+ ❯ node_modules/vitest/node_modules/vite/dist/node/chunks/config.js:27428:32
+ ❯ TransformPluginContext.transform node_modules/vitest/node_modules/vite/dist/node/chunks/config.js:27396:4
+ ❯ EnvironmentPluginContainer.transform node_modules/vitest/node_modules/vite/dist/node/chunks/config.js:29048:14
+ ❯ loadAndTransform node_modules/vitest/node_modules/vite/dist/node/chunks/config.js:22914:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/__tests__/us10-feedback-details.test.tsx > US-10 detailed feedback from one set > us10_other_validated_findings_are_visible_without_opening_a_second_video
+TestingLibraryElementError: Unable to find an accessible element with the role "region" and name "Other feedback"
+
+Here are the accessible roles:
+
+  banner:
+
+  Name "":
+  <header />
+
+  --------------------------------------------------
+  heading:
+
+  Name "Squat":
+  <h1
+    class="text-2xl font-bold"
+  />
+
+  Name "Top fix":
+  <h2
+    class="text-sm font-semibold uppercase tracking-wide text-zinc-500"
+    id="«r0»"
+  />
+
+  Name "Rep by rep":
+  <h2
+    class="text-lg font-semibold"
+    id="«r2»"
+  />
+
+  Name "Not measured":
+  <h2
+    class="text-lg font-semibold"
+    id="«r3»"
+  />
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  <p
+    class="text-sm text-zinc-600"
+  />
+
+  Name "":
+  <p
+    class="text-xl font-bold"
+  />
+
+  Name "Cue for your next set":
+  <p
+    aria-label="Cue for your next set"
+    class="rounded-lg bg-zinc-900 px-3 py-2 font-medium text-white"
+  />
+
+  Name "":
+  <p
+    class="text-sm text-zinc-700"
+  />
+
+  Name "":
+  <p
+    class="rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900"
+  />
+
+  Name "":
+  <p
+    class="text-sm text-zinc-600"
+  />
+
+  --------------------------------------------------
+  link:
+
+  Name "Compare with a past upload":
+  <a
+    class="inline-block text-sm font-medium underline"
+    href="/history"
+  />
+
+  --------------------------------------------------
+  region:
+
+  Name "Top fix":
+  <section
+    aria-labelledby="«r0»"
+    class="space-y-2 rounded-xl border-2 border-zinc-900 p-4"
+  />
+
+  Name "Rep by rep":
+  <section
+    aria-labelledby="«r2»"
+    class="space-y-2"
+  />
+
+  Name "Not measured":
+  <section
+    aria-labelledby="«r3»"
+    class="space-y-1"
+  />
+
+  --------------------------------------------------
+  button:
+
+  Name "See more":
+  <button
+    aria-controls="«r1»"
+    aria-expanded="false"
+    class="text-sm font-medium underline"
+    type="button"
+  />
+
+  Name "Play rep 4 from the start":
+  <button
+    aria-label="Play rep 4 from the start"
+    class="block w-full overflow-hidden rounded-xl border border-zinc-200"
+    data-rep-start="5.53"
+    type="button"
+  />
+
+  Name "Rep 1 0:00.0Clean":
+  <button
+    class="flex w-full items-start justify-between gap-3 px-3 py-2.5 text-left text-sm"
+    data-rep-start="0"
+    type="button"
+  />
+
+  Name "Rep 2 0:01.7Clean":
+  <button
+    class="flex w-full items-start justify-between gap-3 px-3 py-2.5 text-left text-sm"
+    data-rep-start="1.73"
+    type="button"
+  />
+
+  Name "Rep 3 0:03.5Clean":
+  <button
+    class="flex w-full items-start justify-between gap-3 px-3 py-2.5 text-left text-sm"
+    data-rep-start="3.46"
+    type="button"
+  />
+
+  Name "Rep 4 0:05.2Hips rise before your shoulders":
+  <button
+    class="flex w-full items-start justify-between gap-3 px-3 py-2.5 text-left text-sm"
+    data-rep-start="5.1899999999999995"
+    type="button"
+  />
+
+  Name "Rep 5 0:06.9Hips rise before your shoulders":
+  <button
+    class="flex w-full items-start justify-between gap-3 px-3 py-2.5 text-left text-sm"
+    data-rep-start="6.92"
+    type="button"
+  />
+
+  Name "Send feedback":
+  <button
+    class="rounded-lg bg-zinc-900 px-4 py-2 text-sm font-semibold text-white disabled:opacity-40"
+    disabled=""
+    type="submit"
+  />
+
+  --------------------------------------------------
+  figure:
+
+  Name "":
+  <figure
+    class="space-y-2"
+  />
+
+  --------------------------------------------------
+  img:
+
+  Name "Rep 4 at 0:06.7 with the measurement Torso +14°":
+  <img
+    alt="Rep 4 at 0:06.7 with the measurement Torso +14°"
+    class="h-auto w-full"
+    src="https://storage.test/frame.png?token=abc"
+  />
+
+  --------------------------------------------------
+  list:
+
+  Name "":
+  <ol
+    class="divide-y divide-zinc-200 rounded-xl border border-zinc-200"
+  />
+
+  Name "":
+  <ul
+    class="list-disc space-y-1 pl-5 text-sm"
+  />
+
+  --------------------------------------------------
+  listitem:
+
+  Name "Rep 1":
+  <li
+    aria-label="Rep 1"
+  />
+
+  Name "Rep 2":
+  <li
+    aria-label="Rep 2"
+  />
+
+  Name "Rep 3":
+  <li
+    aria-label="Rep 3"
+  />
+
+  Name "Rep 4":
+  <li
+    aria-label="Rep 4"
+  />
+
+  Name "Rep 5":
+  <li
+    aria-label="Rep 5"
+  />
+
+  Name "":
+  <li />
+
+  --------------------------------------------------
+  radiogroup:
+
+  Name "How helpful was this feedback?":
+  <fieldset
+    aria-label="How helpful was this feedback?"
+    role="radiogroup"
+  />
+
+  Name "Did you try the cue?":
+  <fieldset
+    aria-label="Did you try the cue?"
+    role="radiogroup"
+  />
+
+  --------------------------------------------------
+  radio:
+
+  Name "1":
+  <input
+    name="rating"
+    type="radio"
+    value="1"
+  />
+
+  Name "2":
+  <input
+    name="rating"
+    type="radio"
+    value="2"
+  />
+
+  Name "3":
+  <input
+    name="rating"
+    type="radio"
+    value="3"
+  />
+
+  Name "4":
+  <input
+    name="rating"
+    type="radio"
+    value="4"
+  />
+
+  Name "5":
+  <input
+    name="rating"
+    type="radio"
+    value="5"
+  />
+
+  Name "Yes":
+  <input
+    name="tried_cue"
+    type="radio"
+    value="yes"
+  />
+
+  Name "No":
+  <input
+    name="tried_cue"
+    type="radio"
+    value="no"
+  />
+
+  Name "Not yet":
+  <input
+    name="tried_cue"
+    type="radio"
+    value="not_yet"
+  />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      class="space-y-6"
+    >
+      <header>
+        <h1
+          class="text-2xl font-bold"
+        >
+          Squat
+        </h1>
+        <p
+          class="text-sm text-zinc-600"
+        >
+          5
+           reps
+        </p>
+      </header>
+      <a
+        class="inline-block text-sm font-medium underline"
+        href="/history"
+      >
+        Compare with a past upload
+      </a>
+      <section
+        aria-labelledby="«r0»"
+        class="space-y-2 rounded-xl border-2 border-zinc-900 p-4"
+      >
+        <div
+          class="flex items-center gap-2"
+        >
+          <h2
+            class="text-sm font-semibold uppercase tracking-wide text-zinc-500"
+            id="«r0»"
+          >
+            Top fix
+          </h2>
+        </div>
+        <p
+          class="text-xl font-bold"
+        >
+          Hips rise before your shoulders
+        </p>
+        <p
+          aria-label="Cue for your next set"
+          class="rounded-lg bg-zinc-900 px-3 py-2 font-medium text-white"
+        >
+          Drive your chest up with your hips
+        </p>
+        <p
+          class="text-sm text-zinc-700"
+        >
+          On reps 4 and 5 your torso tipped forward as you stood up.
+        </p>
+      </section>
+      <div>
+        <button
+          aria-controls="«r1»"
+          aria-expanded="false"
+          class="text-sm font-medium underline"
+          type="button"
+        >
+          See more
+        </button>
+      </div>
+      <video
+        class="w-full rounded-xl bg-black"
+        controls=""
+        playsinline=""
+        preload="metadata"
+        src="https://storage.test/video.mp4?token=abc"
+      />
+      <figure
+        class="space-y-2"
+      >
+        <button
+          aria-label="Play rep 4 from the start"
+          class="block w-full overflow-hidden rounded-xl border border-zinc-200"
+          data-rep-start="5.53"
+          type="button"
+        >
+          <img
+            alt="Rep 4 at 0:06.7 with the measurement Torso +14°"
+            class="h-auto w-full"
+            src="https://storage.test/frame.png?token=abc"
+          />
+        </button>
+        <figcaption
+          class="text-sm text-zinc-600"
+        >
+          Rep 4 · 0:06.7 · Torso +14°
+        </figcaption>
+      </figure>
+      <section
+        aria-labelledby="«r2»"
+        class="space-y-2"
+      >
+        <h2
+          class="text-lg font-semibold"
+          id="«r2»"
+        >
+          Rep by rep
+        </h2>
+        <p
+          class="rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900"
+        >
+          Form broke down late in the set, likely from fatigue.
+        </p>
+        <ol
+          class="divide-y divide-zinc-200 rounded-xl border border-zinc-200"
+        >
+          <li
+            aria-label="Rep 1"
+          >
+            <button
+              class="flex w-full items-start justify-between gap-3 px-3 py-2.5 text-left text-sm"
+              data-rep-start="0"
+              type="button"
+            >
+              <span
+                class="font-medium"
+              >
+                Rep
+                1
+
+                <span
+                  class="font-normal text-zinc-500"
+                >
+                  0:00.0
+                </span>
+              </span>
+              <span
+                class="text-right"
+              >
+                <span
+                  class="text-emerald-700"
+                >
+                  Clean
+                </span>
+              </span>
+            </button>
+          </li>
+          <li
+            aria-label="Rep 2"
+          >
+            <button
+              class="flex w-full items-start justify-between gap-3 px-3 py-2.5 text-left text-sm"
+              data-rep-start="1.73"
+              type="button"
+            >
+              <span
+                class="font-medium"
+              >
+                Rep
+                2
+
+                <span
+                  class="font-normal text-zinc-500"
+                >
+                  0:01.7
+                </span>
+              </span>
+              <span
+                class="text-right"
+              >
+                <span
+                  class="text-emerald-700"
+                >
+                  Clean
+                </span>
+              </span>
+            </button>
+          </li>
+          <li
+            aria-label="Rep 3"
+          >
+            <button
+              class="flex w-full items-start justify-between gap-3 px-3 py-2.5 text-left text-sm"
+              data-rep-start="3.46"
+              type="button"
+            >
+              <span
+                class="font-medium"
+              >
+                Rep
+                3
+
+                <span
+                  class="font-normal text-zinc-500"
+                >
+                  0:03.5
+                </span>
+              </span>
+              <span
+                class="text-right"
+              >
+                <span
+                  class="text-emerald-700"
+                >
+                  Clean
+                </span>
+              </span>
+            </button>
+          </li>
+          <li
+            aria-label="Rep 4"
+          >
+            <button
+              class="flex w-full items-start justify-between gap-3 px-3 py-2.5 text-left text-sm"
+              data-rep-start="5.1899999999999995"
+              type="button"
+            >
+              <span
+                class="font-medium"
+              >
+                Rep
+                4
+
+                <span
+                  class="font-normal text-zinc-500"
+                >
+                  0:05.2
+                </span>
+              </span>
+              <span
+                class="text-right"
+              >
+                <span
+                  class="block text-red-700"
+                >
+                  Hips rise before your shoulders
+                </span>
+              </span>
+            </button>
+          </li>
+          <li
+            aria-label="Rep 5"
+          >
+            <button
+              class="flex w-full items-start justify-between gap-3 px-3 py-2.5 text-left text-sm"
+              data-rep-start="6.92"
+              type="button"
+            >
+              <span
+                class="font-medium"
+              >
+                Rep
+                5
+
+                <span
+                  class="font-normal text-zinc-500"
+                >
+                  0:06.9
+                </span>
+              </span>
+              <span
+                class="text-right"
+              >
+                <span
+                  class="block text-red-700"
+                >
+                  Hips rise before your shoulders
+                </span>
+              </span>
+            </button>
+          </li>
+        </ol>
+      </section>
+      <section
+        aria-labelledby="«r3»"
+        class="space-y-1"
+      >
+        <h2
+          class="text-lg font-semibold"
+          id="«r3»"
+        >
+          Not measured
+        </h2>
+        <p
+          class="text-sm text-zinc-600"
+        >
+          We don't guess. These checks couldn't be measured from this video:
+        </p>
+        <ul
+          class="list-disc space-y-1 pl-5 text-sm"
+        >
+          <li>
+            Knees cave inward: needs a front view
+          </li>
+        </ul>
+      </section>
+      <form
+        class="space-y-3 rounded-xl border border-zinc-200 p-4"
+      >
+        <fieldset
+          aria-label="How helpful was this feedback?"
+          role="radiogroup"
+        >
+          <legend
+            class="text-sm font-medium"
+          >
+            How helpful was this feedback?
+          </legend>
+          <div
+            class="mt-2 flex gap-2"
+          >
+            <label
+              class="flex items-center gap-1 text-sm"
+            >
+              <input
+                name="rating"
+                type="radio"
+                value="1"
+              />
+              1
+            </label>
+            <label
+              class="flex items-center gap-1 text-sm"
+            >
+              <input
+                name="rating"
+                type="radio"
+                value="2"
+              />
+              2
+            </label>
+            <label
+              class="flex items-center gap-1 text-sm"
+            >
+              <input
+                name="rating"
+                type="radio"
+                value="3"
+              />
+              3
+            </label>
+            <label
+              class="flex items-center gap-1 text-sm"
+            >
+              <input
+                name="rating"
+                type="radio"
+                value="4"
+              />
+              4
+            </label>
+            <label
+              class="flex items-center gap-1 text-sm"
+            >
+              <input
+                name="rating"
+                type="radio"
+                value="5"
+              />
+              5
+            </label>
+          </div>
+        </fieldset>
+        <fieldset
+          aria-label="Did you try the cue?"
+          role="radiogroup"
+        >
+          <legend
+            class="text-sm font-medium"
+          >
+            Did you try the cue?
+          </legend>
+          <div
+            class="mt-2 flex gap-3"
+          >
+            <label
+              class="flex items-center gap-1 text-sm"
+            >
+              <input
+                name="tried_cue"
+                type="radio"
+                value="yes"
+              />
+              Yes
+            </label>
+            <label
+              class="flex items-center gap-1 text-sm"
+            >
+              <input
+                name="tried_cue"
+                type="radio"
+                value="no"
+              />
+              No
+            </label>
+            <label
+              class="flex items-center gap-1 text-sm"
+            >
+              <input
+                name="tried_cue"
+                type="radio"
+                value="not_yet"
+              />
+              Not yet
+            </label>
+          </div>
+        </fieldset>
+        <button
+          class="rounded-lg bg-zinc-900 px-4 py-2 text-sm font-semibold text-white disabled:opacity-40"
+          disabled=""
+          type="submit"
+        >
+          Send feedback
+        </button>
+      </form>
+    </div>
+  </div>
+</body>
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/components/__tests__/us10-feedback-details.test.tsx:14:26
+     12|   it("us10_other_validated_findings_are_visible_without_opening_a_seco…
+     13|     render(<ResultsView result={passedResult()} onFeedback={noop} />);
+     14|     expect(within(screen.getByRole("region", { name: "Other feedback" …
+       |                          ^
+     15|       .toBeVisible();
+     16|     expect(screen.getAllByLabelText("Cue for your next set")).toHaveLe…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  src/components/__tests__/us10-feedback-details.test.tsx > US-10 detailed feedback from one set > us10_the_validated_explanation_is_visible_even_when_no_top_fault_is_reported
+TestingLibraryElementError: Unable to find an accessible element with the role "region" and name "Set feedback"
+
+Here are the accessible roles:
+
+  banner:
+
+  Name "":
+  <header />
+
+  --------------------------------------------------
+  heading:
+
+  Name "Squat":
+  <h1
+    class="text-2xl font-bold"
+  />
+
+  Name "Rep by rep":
+  <h2
+    class="text-lg font-semibold"
+    id="«r4»"
+  />
+
+  Name "Not measured":
+  <h2
+    class="text-lg font-semibold"
+    id="«r5»"
+  />
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  <p
+    class="text-sm text-zinc-600"
+  />
+
+  Name "":
+  <p
+    class="font-semibold"
+  />
+
+  Name "":
+  <p
+    class="mt-1 text-sm"
+  />
+
+  Name "":
+  <p
+    class="rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900"
+  />
+
+  Name "":
+  <p
+    class="text-sm text-zinc-600"
+  />
+
+  --------------------------------------------------
+  link:
+
+  Name "Compare with a past upload":
+  <a
+    class="inline-block text-sm font-medium underline"
+    href="/history"
+  />
+
+  --------------------------------------------------
+  figure:
+
+  Name "":
+  <figure
+    class="space-y-2"
+  />
+
+  --------------------------------------------------
+  button:
+
+  Name "Play rep 4 from the start":
+  <button
+    aria-label="Play rep 4 from the start"
+    class="block w-full overflow-hidden rounded-xl border border-zinc-200"
+    data-rep-start="5.53"
+    type="button"
+  />
+
+  Name "Rep 1 0:00.0Clean":
+  <button
+    class="flex w-full items-start justify-between gap-3 px-3 py-2.5 text-left text-sm"
+    data-rep-start="0"
+    type="button"
+  />
+
+  Name "Rep 2 0:01.7Clean":
+  <button
+    class="flex w-full items-start justify-between gap-3 px-3 py-2.5 text-left text-sm"
+    data-rep-start="1.73"
+    type="button"
+  />
+
+  Name "Rep 3 0:03.5Clean":
+  <button
+    class="flex w-full items-start justify-between gap-3 px-3 py-2.5 text-left text-sm"
+    data-rep-start="3.46"
+    type="button"
+  />
+
+  Name "Rep 4 0:05.2Hips rise before your shoulders":
+  <button
+    class="flex w-full items-start justify-between gap-3 px-3 py-2.5 text-left text-sm"
+    data-rep-start="5.1899999999999995"
+    type="button"
+  />
+
+  Name "Rep 5 0:06.9Hips rise before your shoulders":
+  <button
+    class="flex w-full items-start justify-between gap-3 px-3 py-2.5 text-left text-sm"
+    data-rep-start="6.92"
+    type="button"
+  />
+
+  Name "Send feedback":
+  <button
+    class="rounded-lg bg-zinc-900 px-4 py-2 text-sm font-semibold text-white disabled:opacity-40"
+    disabled=""
+    type="submit"
+  />
+
+  --------------------------------------------------
+  img:
+
+  Name "Rep 4 at 0:06.7 with the measurement Torso +14°":
+  <img
+    alt="Rep 4 at 0:06.7 with the measurement Torso +14°"
+    class="h-auto w-full"
+    src="https://storage.test/frame.png?token=abc"
+  />
+
+  --------------------------------------------------
+  region:
+
+  Name "Rep by rep":
+  <section
+    aria-labelledby="«r4»"
+    class="space-y-2"
+  />
+
+  Name "Not measured":
+  <section
+    aria-labelledby="«r5»"
+    class="space-y-1"
+  />
+
+  --------------------------------------------------
+  list:
+
+  Name "":
+  <ol
+    class="divide-y divide-zinc-200 rounded-xl border border-zinc-200"
+  />
+
+  Name "":
+  <ul
+    class="list-disc space-y-1 pl-5 text-sm"
+  />
+
+  --------------------------------------------------
+  listitem:
+
+  Name "Rep 1":
+  <li
+    aria-label="Rep 1"
+  />
+
+  Name "Rep 2":
+  <li
+    aria-label="Rep 2"
+  />
+
+  Name "Rep 3":
+  <li
+    aria-label="Rep 3"
+  />
+
+  Name "Rep 4":
+  <li
+    aria-label="Rep 4"
+  />
+
+  Name "Rep 5":
+  <li
+    aria-label="Rep 5"
+  />
+
+  Name "":
+  <li />
+
+  --------------------------------------------------
+  radiogroup:
+
+  Name "How helpful was this feedback?":
+  <fieldset
+    aria-label="How helpful was this feedback?"
+    role="radiogroup"
+  />
+
+  --------------------------------------------------
+  radio:
+
+  Name "1":
+  <input
+    name="rating"
+    type="radio"
+    value="1"
+  />
+
+  Name "2":
+  <input
+    name="rating"
+    type="radio"
+    value="2"
+  />
+
+  Name "3":
+  <input
+    name="rating"
+    type="radio"
+    value="3"
+  />
+
+  Name "4":
+  <input
+    name="rating"
+    type="radio"
+    value="4"
+  />
+
+  Name "5":
+  <input
+    name="rating"
+    type="radio"
+    value="5"
+  />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      class="space-y-6"
+    >
+      <header>
+        <h1
+          class="text-2xl font-bold"
+        >
+          Squat
+        </h1>
+        <p
+          class="text-sm text-zinc-600"
+        >
+          5
+           reps
+        </p>
+      </header>
+      <a
+        class="inline-block text-sm font-medium underline"
+        href="/history"
+      >
+        Compare with a past upload
+      </a>
+      <div
+        class="rounded-xl bg-emerald-50 p-4 text-emerald-800"
+      >
+        <p
+          class="font-semibold"
+        >
+          No major issues found
+        </p>
+        <p
+          class="mt-1 text-sm"
+        >
+          1 check couldn't be run from this video, so it isn't covered.
+
+          See "Not measured" below.
+        </p>
+      </div>
+      <video
+        class="w-full rounded-xl bg-black"
+        controls=""
+        playsinline=""
+        preload="metadata"
+        src="https://storage.test/video.mp4?token=abc"
+      />
+      <figure
+        class="space-y-2"
+      >
+        <button
+          aria-label="Play rep 4 from the start"
+          class="block w-full overflow-hidden rounded-xl border border-zinc-200"
+          data-rep-start="5.53"
+          type="button"
+        >
+          <img
+            alt="Rep 4 at 0:06.7 with the measurement Torso +14°"
+            class="h-auto w-full"
+            src="https://storage.test/frame.png?token=abc"
+          />
+        </button>
+        <figcaption
+          class="text-sm text-zinc-600"
+        >
+          Rep 4 · 0:06.7 · Torso +14°
+        </figcaption>
+      </figure>
+      <section
+        aria-labelledby="«r4»"
+        class="space-y-2"
+      >
+        <h2
+          class="text-lg font-semibold"
+          id="«r4»"
+        >
+          Rep by rep
+        </h2>
+        <p
+          class="rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900"
+        >
+          Form broke down late in the set, likely from fatigue.
+        </p>
+        <ol
+          class="divide-y divide-zinc-200 rounded-xl border border-zinc-200"
+        >
+          <li
+            aria-label="Rep 1"
+          >
+            <button
+              class="flex w-full items-start justify-between gap-3 px-3 py-2.5 text-left text-sm"
+              data-rep-start="0"
+              type="button"
+            >
+              <span
+                class="font-medium"
+              >
+                Rep
+                1
+
+                <span
+                  class="font-normal text-zinc-500"
+                >
+                  0:00.0
+                </span>
+              </span>
+              <span
+                class="text-right"
+              >
+                <span
+                  class="text-emerald-700"
+                >
+                  Clean
+                </span>
+              </span>
+            </button>
+          </li>
+          <li
+            aria-label="Rep 2"
+          >
+            <button
+              class="flex w-full items-start justify-between gap-3 px-3 py-2.5 text-left text-sm"
+              data-rep-start="1.73"
+              type="button"
+            >
+              <span
+                class="font-medium"
+              >
+                Rep
+                2
+
+                <span
+                  class="font-normal text-zinc-500"
+                >
+                  0:01.7
+                </span>
+              </span>
+              <span
+                class="text-right"
+              >
+                <span
+                  class="text-emerald-700"
+                >
+                  Clean
+                </span>
+              </span>
+            </button>
+          </li>
+          <li
+            aria-label="Rep 3"
+          >
+            <button
+              class="flex w-full items-start justify-between gap-3 px-3 py-2.5 text-left text-sm"
+              data-rep-start="3.46"
+              type="button"
+            >
+              <span
+                class="font-medium"
+              >
+                Rep
+                3
+
+                <span
+                  class="font-normal text-zinc-500"
+                >
+                  0:03.5
+                </span>
+              </span>
+              <span
+                class="text-right"
+              >
+                <span
+                  class="text-emerald-700"
+                >
+                  Clean
+                </span>
+              </span>
+            </button>
+          </li>
+          <li
+            aria-label="Rep 4"
+          >
+            <button
+              class="flex w-full items-start justify-between gap-3 px-3 py-2.5 text-left text-sm"
+              data-rep-start="5.1899999999999995"
+              type="button"
+            >
+              <span
+                class="font-medium"
+              >
+                Rep
+                4
+
+                <span
+                  class="font-normal text-zinc-500"
+                >
+                  0:05.2
+                </span>
+              </span>
+              <span
+                class="text-right"
+              >
+                <span
+                  class="block text-red-700"
+                >
+                  Hips rise before your shoulders
+                </span>
+              </span>
+            </button>
+          </li>
+          <li
+            aria-label="Rep 5"
+          >
+            <button
+              class="flex w-full items-start justify-between gap-3 px-3 py-2.5 text-left text-sm"
+              data-rep-start="6.92"
+              type="button"
+            >
+              <span
+                class="font-medium"
+              >
+                Rep
+                5
+
+                <span
+                  class="font-normal text-zinc-500"
+                >
+                  0:06.9
+                </span>
+              </span>
+              <span
+                class="text-right"
+              >
+                <span
+                  class="block text-red-700"
+                >
+                  Hips rise before your shoulders
+                </span>
+              </span>
+            </button>
+          </li>
+        </ol>
+      </section>
+      <section
+        aria-labelledby="«r5»"
+        class="space-y-1"
+      >
+        <h2
+          class="text-lg font-semibold"
+          id="«r5»"
+        >
+          Not measured
+        </h2>
+        <p
+          class="text-sm text-zinc-600"
+        >
+          We don't guess. These checks couldn't be measured from this video:
+        </p>
+        <ul
+          class="list-disc space-y-1 pl-5 text-sm"
+        >
+          <li>
+            Knees cave inward: needs a front view
+          </li>
+        </ul>
+      </section>
+      <form
+        class="space-y-3 rounded-xl border border-zinc-200 p-4"
+      >
+        <fieldset
+          aria-label="How helpful was this feedback?"
+          role="radiogroup"
+        >
+          <legend
+            class="text-sm font-medium"
+          >
+            How helpful was this feedback?
+          </legend>
+          <div
+            class="mt-2 flex gap-2"
+          >
+            <label
+              class="flex items-center gap-1 text-sm"
+            >
+              <input
+                name="rating"
+                type="radio"
+                value="1"
+              />
+              1
+            </label>
+            <label
+              class="flex items-center gap-1 text-sm"
+            >
+              <input
+                name="rating"
+                type="radio"
+                value="2"
+              />
+              2
+            </label>
+            <label
+              class="flex items-center gap-1 text-sm"
+            >
+              <input
+                name="rating"
+                type="radio"
+                value="3"
+              />
+              3
+            </label>
+            <label
+              class="flex items-center gap-1 text-sm"
+            >
+              <input
+                name="rating"
+                type="radio"
+                value="4"
+              />
+              4
+            </label>
+            <label
+              class="flex items-center gap-1 text-sm"
+            >
+              <input
+                name="rating"
+                type="radio"
+                value="5"
+              />
+              5
+            </label>
+          </div>
+        </fieldset>
+        <button
+          class="rounded-lg bg-zinc-900 px-4 py-2 text-sm font-semibold text-white disabled:opacity-40"
+          disabled=""
+          type="submit"
+        >
+          Send feedback
+        </button>
+      </form>
+    </div>
+  </div>
+</body>
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/components/__tests__/us10-feedback-details.test.tsx:22:26
+     20|     render(<ResultsView result={passedResult({ top_fix: null, cue: nul…
+     21|       explanation: "Your measured reps stayed consistent throughout th…
+     22|     expect(within(screen.getByRole("region", { name: "Set feedback" }))
+       |                          ^
+     23|       .getByText("Your measured reps stayed consistent throughout this…
+     24|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  src/components/__tests__/us10-feedback-details.test.tsx > US-10 detailed feedback from one set > us10_reps_show_plain_measurement_labels_values_and_missing_data
+TestingLibraryElementError: Unable to find an accessible element with the role "table" and name "Rep measurements"
+
+Here are the accessible roles:
+
+  banner:
+
+  Name "":
+  <header />
+
+  --------------------------------------------------
+  heading:
+
+  Name "Squat":
+  <h1
+    class="text-2xl font-bold"
+  />
+
+  Name "Top fix":
+  <h2
+    class="text-sm font-semibold uppercase tracking-wide text-zinc-500"
+    id="«r6»"
+  />
+
+  Name "Rep by rep":
+  <h2
+    class="text-lg font-semibold"
+    id="«r8»"
+  />
+
+  Name "Not measured":
+  <h2
+    class="text-lg font-semibold"
+    id="«r9»"
+  />
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  <p
+    class="text-sm text-zinc-600"
+  />
+
+  Name "":
+  <p
+    class="text-xl font-bold"
+  />
+
+  Name "Cue for your next set":
+  <p
+    aria-label="Cue for your next set"
+    class="rounded-lg bg-zinc-900 px-3 py-2 font-medium text-white"
+  />
+
+  Name "":
+  <p
+    class="text-sm text-zinc-700"
+  />
+
+  Name "":
+  <p
+    class="rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900"
+  />
+
+  Name "":
+  <p
+    class="text-sm text-zinc-600"
+  />
+
+  --------------------------------------------------
+  link:
+
+  Name "Compare with a past upload":
+  <a
+    class="inline-block text-sm font-medium underline"
+    href="/history"
+  />
+
+  --------------------------------------------------
+  region:
+
+  Name "Top fix":
+  <section
+    aria-labelledby="«r6»"
+    class="space-y-2 rounded-xl border-2 border-zinc-900 p-4"
+  />
+
+  Name "Rep by rep":
+  <section
+    aria-labelledby="«r8»"
+    class="space-y-2"
+  />
+
+  Name "Not measured":
+  <section
+    aria-labelledby="«r9»"
+    class="space-y-1"
+  />
+
+  --------------------------------------------------
+  button:
+
+  Name "See more":
+  <button
+    aria-controls="«r7»"
+    aria-expanded="false"
+    class="text-sm font-medium underline"
+    type="button"
+  />
+
+  Name "Play rep 4 from the start":
+  <button
+    aria-label="Play rep 4 from the start"
+    class="block w-full overflow-hidden rounded-xl border border-zinc-200"
+    data-rep-start="5.53"
+    type="button"
+  />
+
+  Name "Rep 1 0:00.0Clean":
+  <button
+    class="flex w-full items-start justify-between gap-3 px-3 py-2.5 text-left text-sm"
+    data-rep-start="0"
+    type="button"
+  />
+
+  Name "Rep 2 0:01.7Clean":
+  <button
+    class="flex w-full items-start justify-between gap-3 px-3 py-2.5 text-left text-sm"
+    data-rep-start="1.73"
+    type="button"
+  />
+
+  Name "Rep 3 0:03.5Clean":
+  <button
+    class="flex w-full items-start justify-between gap-3 px-3 py-2.5 text-left text-sm"
+    data-rep-start="3.46"
+    type="button"
+  />
+
+  Name "Rep 4 0:05.2Hips rise before your shoulders":
+  <button
+    class="flex w-full items-start justify-between gap-3 px-3 py-2.5 text-left text-sm"
+    data-rep-start="5.1899999999999995"
+    type="button"
+  />
+
+  Name "Rep 5 0:06.9Hips rise before your shoulders":
+  <button
+    class="flex w-full items-start justify-between gap-3 px-3 py-2.5 text-left text-sm"
+    data-rep-start="6.92"
+    type="button"
+  />
+
+  Name "Send feedback":
+  <button
+    class="rounded-lg bg-zinc-900 px-4 py-2 text-sm font-semibold text-white disabled:opacity-40"
+    disabled=""
+    type="submit"
+  />
+
+  --------------------------------------------------
+  figure:
+
+  Name "":
+  <figure
+    class="space-y-2"
+  />
+
+  --------------------------------------------------
+  img:
+
+  Name "Rep 4 at 0:06.7 with the measurement Torso +14°":
+  <img
+    alt="Rep 4 at 0:06.7 with the measurement Torso +14°"
+    class="h-auto w-full"
+    src="https://storage.test/frame.png?token=abc"
+  />
+
+  --------------------------------------------------
+  list:
+
+  Name "":
+  <ol
+    class="divide-y divide-zinc-200 rounded-xl border border-zinc-200"
+  />
+
+  Name "":
+  <ul
+    class="list-disc space-y-1 pl-5 text-sm"
+  />
+
+  --------------------------------------------------
+  listitem:
+
+  Name "Rep 1":
+  <li
+    aria-label="Rep 1"
+  />
+
+  Name "Rep 2":
+  <li
+    aria-label="Rep 2"
+  />
+
+  Name "Rep 3":
+  <li
+    aria-label="Rep 3"
+  />
+
+  Name "Rep 4":
+  <li
+    aria-label="Rep 4"
+  />
+
+  Name "Rep 5":
+  <li
+    aria-label="Rep 5"
+  />
+
+  Name "":
+  <li />
+
+  --------------------------------------------------
+  radiogroup:
+
+  Name "How helpful was this feedback?":
+  <fieldset
+    aria-label="How helpful was this feedback?"
+    role="radiogroup"
+  />
+
+  Name "Did you try the cue?":
+  <fieldset
+    aria-label="Did you try the cue?"
+    role="radiogroup"
+  />
+
+  --------------------------------------------------
+  radio:
+
+  Name "1":
+  <input
+    name="rating"
+    type="radio"
+    value="1"
+  />
+
+  Name "2":
+  <input
+    name="rating"
+    type="radio"
+    value="2"
+  />
+
+  Name "3":
+  <input
+    name="rating"
+    type="radio"
+    value="3"
+  />
+
+  Name "4":
+  <input
+    name="rating"
+    type="radio"
+    value="4"
+  />
+
+  Name "5":
+  <input
+    name="rating"
+    type="radio"
+    value="5"
+  />
+
+  Name "Yes":
+  <input
+    name="tried_cue"
+    type="radio"
+    value="yes"
+  />
+
+  Name "No":
+  <input
+    name="tried_cue"
+    type="radio"
+    value="no"
+  />
+
+  Name "Not yet":
+  <input
+    name="tried_cue"
+    type="radio"
+    value="not_yet"
+  />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      class="space-y-6"
+    >
+      <header>
+        <h1
+          class="text-2xl font-bold"
+        >
+          Squat
+        </h1>
+        <p
+          class="text-sm text-zinc-600"
+        >
+          5
+           reps
+        </p>
+      </header>
+      <a
+        class="inline-block text-sm font-medium underline"
+        href="/history"
+      >
+        Compare with a past upload
+      </a>
+      <section
+        aria-labelledby="«r6»"
+        class="space-y-2 rounded-xl border-2 border-zinc-900 p-4"
+      >
+        <div
+          class="flex items-center gap-2"
+        >
+          <h2
+            class="text-sm font-semibold uppercase tracking-wide text-zinc-500"
+            id="«r6»"
+          >
+            Top fix
+          </h2>
+        </div>
+        <p
+          class="text-xl font-bold"
+        >
+          Hips rise before your shoulders
+        </p>
+        <p
+          aria-label="Cue for your next set"
+          class="rounded-lg bg-zinc-900 px-3 py-2 font-medium text-white"
+        >
+          Drive your chest up with your hips
+        </p>
+        <p
+          class="text-sm text-zinc-700"
+        >
+          On reps 4 and 5 your torso tipped forward as you stood up.
+        </p>
+      </section>
+      <div>
+        <button
+          aria-controls="«r7»"
+          aria-expanded="false"
+          class="text-sm font-medium underline"
+          type="button"
+        >
+          See more
+        </button>
+      </div>
+      <video
+        class="w-full rounded-xl bg-black"
+        controls=""
+        playsinline=""
+        preload="metadata"
+        src="https://storage.test/video.mp4?token=abc"
+      />
+      <figure
+        class="space-y-2"
+      >
+        <button
+          aria-label="Play rep 4 from the start"
+          class="block w-full overflow-hidden rounded-xl border border-zinc-200"
+          data-rep-start="5.53"
+          type="button"
+        >
+          <img
+            alt="Rep 4 at 0:06.7 with the measurement Torso +14°"
+            class="h-auto w-full"
+            src="https://storage.test/frame.png?token=abc"
+          />
+        </button>
+        <figcaption
+          class="text-sm text-zinc-600"
+        >
+          Rep 4 · 0:06.7 · Torso +14°
+        </figcaption>
+      </figure>
+      <section
+        aria-labelledby="«r8»"
+        class="space-y-2"
+      >
+        <h2
+          class="text-lg font-semibold"
+          id="«r8»"
+        >
+          Rep by rep
+        </h2>
+        <p
+          class="rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900"
+        >
+          Form broke down late in the set, likely from fatigue.
+        </p>
+        <ol
+          class="divide-y divide-zinc-200 rounded-xl border border-zinc-200"
+        >
+          <li
+            aria-label="Rep 1"
+          >
+            <button
+              class="flex w-full items-start justify-between gap-3 px-3 py-2.5 text-left text-sm"
+              data-rep-start="0"
+              type="button"
+            >
+              <span
+                class="font-medium"
+              >
+                Rep
+                1
+
+                <span
+                  class="font-normal text-zinc-500"
+                >
+                  0:00.0
+                </span>
+              </span>
+              <span
+                class="text-right"
+              >
+                <span
+                  class="text-emerald-700"
+                >
+                  Clean
+                </span>
+              </span>
+            </button>
+          </li>
+          <li
+            aria-label="Rep 2"
+          >
+            <button
+              class="flex w-full items-start justify-between gap-3 px-3 py-2.5 text-left text-sm"
+              data-rep-start="1.73"
+              type="button"
+            >
+              <span
+                class="font-medium"
+              >
+                Rep
+                2
+
+                <span
+                  class="font-normal text-zinc-500"
+                >
+                  0:01.7
+                </span>
+              </span>
+              <span
+                class="text-right"
+              >
+                <span
+                  class="text-emerald-700"
+                >
+                  Clean
+                </span>
+              </span>
+            </button>
+          </li>
+          <li
+            aria-label="Rep 3"
+          >
+            <button
+              class="flex w-full items-start justify-between gap-3 px-3 py-2.5 text-left text-sm"
+              data-rep-start="3.46"
+              type="button"
+            >
+              <span
+                class="font-medium"
+              >
+                Rep
+                3
+
+                <span
+                  class="font-normal text-zinc-500"
+                >
+                  0:03.5
+                </span>
+              </span>
+              <span
+                class="text-right"
+              >
+                <span
+                  class="text-emerald-700"
+                >
+                  Clean
+                </span>
+              </span>
+            </button>
+          </li>
+          <li
+            aria-label="Rep 4"
+          >
+            <button
+              class="flex w-full items-start justify-between gap-3 px-3 py-2.5 text-left text-sm"
+              data-rep-start="5.1899999999999995"
+              type="button"
+            >
+              <span
+                class="font-medium"
+              >
+                Rep
+                4
+
+                <span
+                  class="font-normal text-zinc-500"
+                >
+                  0:05.2
+                </span>
+              </span>
+              <span
+                class="text-right"
+              >
+                <span
+                  class="block text-red-700"
+                >
+                  Hips rise before your shoulders
+                </span>
+              </span>
+            </button>
+          </li>
+          <li
+            aria-label="Rep 5"
+          >
+            <button
+              class="flex w-full items-start justify-between gap-3 px-3 py-2.5 text-left text-sm"
+              data-rep-start="6.92"
+              type="button"
+            >
+              <span
+                class="font-medium"
+              >
+                Rep
+                5
+
+                <span
+                  class="font-normal text-zinc-500"
+                >
+                  0:06.9
+                </span>
+              </span>
+              <span
+                class="text-right"
+              >
+                <span
+                  class="block text-red-700"
+                >
+                  Hips rise before your shoulders
+                </span>
+              </span>
+            </button>
+          </li>
+        </ol>
+      </section>
+      <section
+        aria-labelledby="«r9»"
+        class="space-y-1"
+      >
+        <h2
+          class="text-lg font-semibold"
+          id="«r9»"
+        >
+          Not measured
+        </h2>
+        <p
+          class="text-sm text-zinc-600"
+        >
+          We don't guess. These checks couldn't be measured from this video:
+        </p>
+        <ul
+          class="list-disc space-y-1 pl-5 text-sm"
+        >
+          <li>
+            Knees cave inward: needs a front view
+          </li>
+        </ul>
+      </section>
+      <form
+        class="space-y-3 rounded-xl border border-zinc-200 p-4"
+      >
+        <fieldset
+          aria-label="How helpful was this feedback?"
+          role="radiogroup"
+        >
+          <legend
+            class="text-sm font-medium"
+          >
+            How helpful was this feedback?
+          </legend>
+          <div
+            class="mt-2 flex gap-2"
+          >
+            <label
+              class="flex items-center gap-1 text-sm"
+            >
+              <input
+                name="rating"
+                type="radio"
+                value="1"
+              />
+              1
+            </label>
+            <label
+              class="flex items-center gap-1 text-sm"
+            >
+              <input
+                name="rating"
+                type="radio"
+                value="2"
+              />
+              2
+            </label>
+            <label
+              class="flex items-center gap-1 text-sm"
+            >
+              <input
+                name="rating"
+                type="radio"
+                value="3"
+              />
+              3
+            </label>
+            <label
+              class="flex items-center gap-1 text-sm"
+            >
+              <input
+                name="rating"
+                type="radio"
+                value="4"
+              />
+              4
+            </label>
+            <label
+              class="flex items-center gap-1 text-sm"
+            >
+              <input
+                name="rating"
+                type="radio"
+                value="5"
+              />
+              5
+            </label>
+          </div>
+        </fieldset>
+        <fieldset
+          aria-label="Did you try the cue?"
+          role="radiogroup"
+        >
+          <legend
+            class="text-sm font-medium"
+          >
+            Did you try the cue?
+          </legend>
+          <div
+            class="mt-2 flex gap-3"
+          >
+            <label
+              class="flex items-center gap-1 text-sm"
+            >
+              <input
+                name="tried_cue"
+                type="radio"
+                value="yes"
+              />
+              Yes
+            </label>
+            <label
+              class="flex items-center gap-1 text-sm"
+            >
+              <input
+                name="tried_cue"
+                type="radio"
+                value="no"
+              />
+              No
+            </label>
+            <label
+              class="flex items-center gap-1 text-sm"
+            >
+              <input
+                name="tried_cue"
+                type="radio"
+                value="not_yet"
+              />
+              Not yet
+            </label>
+          </div>
+        </fieldset>
+        <button
+          class="rounded-lg bg-zinc-900 px-4 py-2 text-sm font-semibold text-white disabled:opacity-40"
+          disabled=""
+          type="submit"
+        >
+          Send feedback
+        </button>
+      </form>
+    </div>
+  </div>
+</body>
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/components/__tests__/us10-feedback-details.test.tsx:34:26
+     32|       ],
+     33|     })} onFeedback={noop} />);
+     34|     const table = screen.getByRole("table", { name: "Rep measurements"…
+       |                          ^
+     35|     expect(within(table).getByRole("columnheader", { name: "Knee angle…
+     36|     expect(within(table).getByText("83.5°")).toBeVisible();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  src/components/__tests__/us10-feedback-details.test.tsx > US-10 detailed feedback from one set > us11_the_video_has_a_visible_pose_layer_that_can_be_switched_off
+TestingLibraryElementError: Unable to find an accessible element with the role "img" and name "Pose skeleton overlay"
+
+Here are the accessible roles:
+
+  banner:
+
+  Name "":
+  <header />
+
+  --------------------------------------------------
+  heading:
+
+  Name "Squat":
+  <h1
+    class="text-2xl font-bold"
+  />
+
+  Name "Top fix":
+  <h2
+    class="text-sm font-semibold uppercase tracking-wide text-zinc-500"
+    id="«ra»"
+  />
+
+  Name "Rep by rep":
+  <h2
+    class="text-lg font-semibold"
+    id="«rc»"
+  />
+
+  Name "Not measured":
+  <h2
+    class="text-lg font-semibold"
+    id="«rd»"
+  />
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  <p
+    class="text-sm text-zinc-600"
+  />
+
+  Name "":
+  <p
+    class="text-xl font-bold"
+  />
+
+  Name "Cue for your next set":
+  <p
+    aria-label="Cue for your next set"
+    class="rounded-lg bg-zinc-900 px-3 py-2 font-medium text-white"
+  />
+
+  Name "":
+  <p
+    class="text-sm text-zinc-700"
+  />
+
+  Name "":
+  <p
+    class="rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900"
+  />
+
+  Name "":
+  <p
+    class="text-sm text-zinc-600"
+  />
+
+  --------------------------------------------------
+  link:
+
+  Name "Compare with a past upload":
+  <a
+    class="inline-block text-sm font-medium underline"
+    href="/history"
+  />
+
+  --------------------------------------------------
+  region:
+
+  Name "Top fix":
+  <section
+    aria-labelledby="«ra»"
+    class="space-y-2 rounded-xl border-2 border-zinc-900 p-4"
+  />
+
+  Name "Rep by rep":
+  <section
+    aria-labelledby="«rc»"
+    class="space-y-2"
+  />
+
+  Name "Not measured":
+  <section
+    aria-labelledby="«rd»"
+    class="space-y-1"
+  />
+
+  --------------------------------------------------
+  button:
+
+  Name "See more":
+  <button
+    aria-controls="«rb»"
+    aria-expanded="false"
+    class="text-sm font-medium underline"
+    type="button"
+  />
+
+  Name "Play rep 4 from the start":
+  <button
+    aria-label="Play rep 4 from the start"
+    class="block w-full overflow-hidden rounded-xl border border-zinc-200"
+    data-rep-start="5.53"
+    type="button"
+  />
+
+  Name "Rep 1 0:00.0Clean":
+  <button
+    class="flex w-full items-start justify-between gap-3 px-3 py-2.5 text-left text-sm"
+    data-rep-start="0"
+    type="button"
+  />
+
+  Name "Rep 2 0:01.7Clean":
+  <button
+    class="flex w-full items-start justify-between gap-3 px-3 py-2.5 text-left text-sm"
+    data-rep-start="1.73"
+    type="button"
+  />
+
+  Name "Rep 3 0:03.5Clean":
+  <button
+    class="flex w-full items-start justify-between gap-3 px-3 py-2.5 text-left text-sm"
+    data-rep-start="3.46"
+    type="button"
+  />
+
+  Name "Rep 4 0:05.2Hips rise before your shoulders":
+  <button
+    class="flex w-full items-start justify-between gap-3 px-3 py-2.5 text-left text-sm"
+    data-rep-start="5.1899999999999995"
+    type="button"
+  />
+
+  Name "Rep 5 0:06.9Hips rise before your shoulders":
+  <button
+    class="flex w-full items-start justify-between gap-3 px-3 py-2.5 text-left text-sm"
+    data-rep-start="6.92"
+    type="button"
+  />
+
+  Name "Send feedback":
+  <button
+    class="rounded-lg bg-zinc-900 px-4 py-2 text-sm font-semibold text-white disabled:opacity-40"
+    disabled=""
+    type="submit"
+  />
+
+  --------------------------------------------------
+  figure:
+
+  Name "":
+  <figure
+    class="space-y-2"
+  />
+
+  --------------------------------------------------
+  img:
+
+  Name "Rep 4 at 0:06.7 with the measurement Torso +14°":
+  <img
+    alt="Rep 4 at 0:06.7 with the measurement Torso +14°"
+    class="h-auto w-full"
+    src="https://storage.test/frame.png?token=abc"
+  />
+
+  --------------------------------------------------
+  list:
+
+  Name "":
+  <ol
+    class="divide-y divide-zinc-200 rounded-xl border border-zinc-200"
+  />
+
+  Name "":
+  <ul
+    class="list-disc space-y-1 pl-5 text-sm"
+  />
+
+  --------------------------------------------------
+  listitem:
+
+  Name "Rep 1":
+  <li
+    aria-label="Rep 1"
+  />
+
+  Name "Rep 2":
+  <li
+    aria-label="Rep 2"
+  />
+
+  Name "Rep 3":
+  <li
+    aria-label="Rep 3"
+  />
+
+  Name "Rep 4":
+  <li
+    aria-label="Rep 4"
+  />
+
+  Name "Rep 5":
+  <li
+    aria-label="Rep 5"
+  />
+
+  Name "":
+  <li />
+
+  --------------------------------------------------
+  radiogroup:
+
+  Name "How helpful was this feedback?":
+  <fieldset
+    aria-label="How helpful was this feedback?"
+    role="radiogroup"
+  />
+
+  Name "Did you try the cue?":
+  <fieldset
+    aria-label="Did you try the cue?"
+    role="radiogroup"
+  />
+
+  --------------------------------------------------
+  radio:
+
+  Name "1":
+  <input
+    name="rating"
+    type="radio"
+    value="1"
+  />
+
+  Name "2":
+  <input
+    name="rating"
+    type="radio"
+    value="2"
+  />
+
+  Name "3":
+  <input
+    name="rating"
+    type="radio"
+    value="3"
+  />
+
+  Name "4":
+  <input
+    name="rating"
+    type="radio"
+    value="4"
+  />
+
+  Name "5":
+  <input
+    name="rating"
+    type="radio"
+    value="5"
+  />
+
+  Name "Yes":
+  <input
+    name="tried_cue"
+    type="radio"
+    value="yes"
+  />
+
+  Name "No":
+  <input
+    name="tried_cue"
+    type="radio"
+    value="no"
+  />
+
+  Name "Not yet":
+  <input
+    name="tried_cue"
+    type="radio"
+    value="not_yet"
+  />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      class="space-y-6"
+    >
+      <header>
+        <h1
+          class="text-2xl font-bold"
+        >
+          Squat
+        </h1>
+        <p
+          class="text-sm text-zinc-600"
+        >
+          5
+           reps
+        </p>
+      </header>
+      <a
+        class="inline-block text-sm font-medium underline"
+        href="/history"
+      >
+        Compare with a past upload
+      </a>
+      <section
+        aria-labelledby="«ra»"
+        class="space-y-2 rounded-xl border-2 border-zinc-900 p-4"
+      >
+        <div
+          class="flex items-center gap-2"
+        >
+          <h2
+            class="text-sm font-semibold uppercase tracking-wide text-zinc-500"
+            id="«ra»"
+          >
+            Top fix
+          </h2>
+        </div>
+        <p
+          class="text-xl font-bold"
+        >
+          Hips rise before your shoulders
+        </p>
+        <p
+          aria-label="Cue for your next set"
+          class="rounded-lg bg-zinc-900 px-3 py-2 font-medium text-white"
+        >
+          Drive your chest up with your hips
+        </p>
+        <p
+          class="text-sm text-zinc-700"
+        >
+          On reps 4 and 5 your torso tipped forward as you stood up.
+        </p>
+      </section>
+      <div>
+        <button
+          aria-controls="«rb»"
+          aria-expanded="false"
+          class="text-sm font-medium underline"
+          type="button"
+        >
+          See more
+        </button>
+      </div>
+      <video
+        class="w-full rounded-xl bg-black"
+        controls=""
+        playsinline=""
+        preload="metadata"
+        src="https://storage.test/video.mp4?token=abc"
+      />
+      <figure
+        class="space-y-2"
+      >
+        <button
+          aria-label="Play rep 4 from the start"
+          class="block w-full overflow-hidden rounded-xl border border-zinc-200"
+          data-rep-start="5.53"
+          type="button"
+        >
+          <img
+            alt="Rep 4 at 0:06.7 with the measurement Torso +14°"
+            class="h-auto w-full"
+            src="https://storage.test/frame.png?token=abc"
+          />
+        </button>
+        <figcaption
+          class="text-sm text-zinc-600"
+        >
+          Rep 4 · 0:06.7 · Torso +14°
+        </figcaption>
+      </figure>
+      <section
+        aria-labelledby="«rc»"
+        class="space-y-2"
+      >
+        <h2
+          class="text-lg font-semibold"
+          id="«rc»"
+        >
+          Rep by rep
+        </h2>
+        <p
+          class="rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900"
+        >
+          Form broke down late in the set, likely from fatigue.
+        </p>
+        <ol
+          class="divide-y divide-zinc-200 rounded-xl border border-zinc-200"
+        >
+          <li
+            aria-label="Rep 1"
+          >
+            <button
+              class="flex w-full items-start justify-between gap-3 px-3 py-2.5 text-left text-sm"
+              data-rep-start="0"
+              type="button"
+            >
+              <span
+                class="font-medium"
+              >
+                Rep
+                1
+
+                <span
+                  class="font-normal text-zinc-500"
+                >
+                  0:00.0
+                </span>
+              </span>
+              <span
+                class="text-right"
+              >
+                <span
+                  class="text-emerald-700"
+                >
+                  Clean
+                </span>
+              </span>
+            </button>
+          </li>
+          <li
+            aria-label="Rep 2"
+          >
+            <button
+              class="flex w-full items-start justify-between gap-3 px-3 py-2.5 text-left text-sm"
+              data-rep-start="1.73"
+              type="button"
+            >
+              <span
+                class="font-medium"
+              >
+                Rep
+                2
+
+                <span
+                  class="font-normal text-zinc-500"
+                >
+                  0:01.7
+                </span>
+              </span>
+              <span
+                class="text-right"
+              >
+                <span
+                  class="text-emerald-700"
+                >
+                  Clean
+                </span>
+              </span>
+            </button>
+          </li>
+          <li
+            aria-label="Rep 3"
+          >
+            <button
+              class="flex w-full items-start justify-between gap-3 px-3 py-2.5 text-left text-sm"
+              data-rep-start="3.46"
+              type="button"
+            >
+              <span
+                class="font-medium"
+              >
+                Rep
+                3
+
+                <span
+                  class="font-normal text-zinc-500"
+                >
+                  0:03.5
+                </span>
+              </span>
+              <span
+                class="text-right"
+              >
+                <span
+                  class="text-emerald-700"
+                >
+                  Clean
+                </span>
+              </span>
+            </button>
+          </li>
+          <li
+            aria-label="Rep 4"
+          >
+            <button
+              class="flex w-full items-start justify-between gap-3 px-3 py-2.5 text-left text-sm"
+              data-rep-start="5.1899999999999995"
+              type="button"
+            >
+              <span
+                class="font-medium"
+              >
+                Rep
+                4
+
+                <span
+                  class="font-normal text-zinc-500"
+                >
+                  0:05.2
+                </span>
+              </span>
+              <span
+                class="text-right"
+              >
+                <span
+                  class="block text-red-700"
+                >
+                  Hips rise before your shoulders
+                </span>
+              </span>
+            </button>
+          </li>
+          <li
+            aria-label="Rep 5"
+          >
+            <button
+              class="flex w-full items-start justify-between gap-3 px-3 py-2.5 text-left text-sm"
+              data-rep-start="6.92"
+              type="button"
+            >
+              <span
+                class="font-medium"
+              >
+                Rep
+                5
+
+                <span
+                  class="font-normal text-zinc-500"
+                >
+                  0:06.9
+                </span>
+              </span>
+              <span
+                class="text-right"
+              >
+                <span
+                  class="block text-red-700"
+                >
+                  Hips rise before your shoulders
+                </span>
+              </span>
+            </button>
+          </li>
+        </ol>
+      </section>
+      <section
+        aria-labelledby="«rd»"
+        class="space-y-1"
+      >
+        <h2
+          class="text-lg font-semibold"
+          id="«rd»"
+        >
+          Not measured
+        </h2>
+        <p
+          class="text-sm text-zinc-600"
+        >
+          We don't guess. These checks couldn't be measured from this video:
+        </p>
+        <ul
+          class="list-disc space-y-1 pl-5 text-sm"
+        >
+          <li>
+            Knees cave inward: needs a front view
+          </li>
+        </ul>
+      </section>
+      <form
+        class="space-y-3 rounded-xl border border-zinc-200 p-4"
+      >
+        <fieldset
+          aria-label="How helpful was this feedback?"
+          role="radiogroup"
+        >
+          <legend
+            class="text-sm font-medium"
+          >
+            How helpful was this feedback?
+          </legend>
+          <div
+            class="mt-2 flex gap-2"
+          >
+            <label
+              class="flex items-center gap-1 text-sm"
+            >
+              <input
+                name="rating"
+                type="radio"
+                value="1"
+              />
+              1
+            </label>
+            <label
+              class="flex items-center gap-1 text-sm"
+            >
+              <input
+                name="rating"
+                type="radio"
+                value="2"
+              />
+              2
+            </label>
+            <label
+              class="flex items-center gap-1 text-sm"
+            >
+              <input
+                name="rating"
+                type="radio"
+                value="3"
+              />
+              3
+            </label>
+            <label
+              class="flex items-center gap-1 text-sm"
+            >
+              <input
+                name="rating"
+                type="radio"
+                value="4"
+              />
+              4
+            </label>
+            <label
+              class="flex items-center gap-1 text-sm"
+            >
+              <input
+                name="rating"
+                type="radio"
+                value="5"
+              />
+              5
+            </label>
+          </div>
+        </fieldset>
+        <fieldset
+          aria-label="Did you try the cue?"
+          role="radiogroup"
+        >
+          <legend
+            class="text-sm font-medium"
+          >
+            Did you try the cue?
+          </legend>
+          <div
+            class="mt-2 flex gap-3"
+          >
+            <label
+              class="flex items-center gap-1 text-sm"
+            >
+              <input
+                name="tried_cue"
+                type="radio"
+                value="yes"
+              />
+              Yes
+            </label>
+            <label
+              class="flex items-center gap-1 text-sm"
+            >
+              <input
+                name="tried_cue"
+                type="radio"
+                value="no"
+              />
+              No
+            </label>
+            <label
+              class="flex items-center gap-1 text-sm"
+            >
+              <input
+                name="tried_cue"
+                type="radio"
+                value="not_yet"
+              />
+              Not yet
+            </label>
+          </div>
+        </fieldset>
+        <button
+          class="rounded-lg bg-zinc-900 px-4 py-2 text-sm font-semibold text-white disabled:opacity-40"
+          disabled=""
+          type="submit"
+        >
+          Send feedback
+        </button>
+      </form>
+    </div>
+  </div>
+</body>
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/components/__tests__/us10-feedback-details.test.tsx:51:19
+     49|     Object.defineProperties(video, { videoWidth: { value: 640 }, video…
+     50|     fireEvent.loadedMetadata(video);
+     51|     expect(screen.getByRole("img", { name: "Pose skeleton overlay" }))…
+       |                   ^
+     52|     expect(screen.getByRole("checkbox", { name: "Show pose overlay" })…
+     53|     await userEvent.click(screen.getByRole("checkbox", { name: "Show p…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  4 failed (4)
+   Start at  11:40:59
+   Duration  12.43s (transform 276ms, setup 3.49s, collect 1.20s, tests 1.46s, environment 13.96s, prepare 547ms)

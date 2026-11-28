@@ -3,6 +3,7 @@
 from dataclasses import replace
 
 from app.measure import detect_lift, measure_set
+from app.testing.fakes import synthetic_image
 from app.pipeline import analyze_set
 from app.testing.synthetic import RepSpec, SetSpec, make_frames, squat, standing_still
 from app.validator import validate
@@ -15,7 +16,7 @@ def test_bench_selected_as_squat_is_rejected_before_coaching():
             raise AssertionError("mismatch must never reach coaching")
 
     frames = make_frames(SetSpec(lift="bench_press", reps=[RepSpec() for _ in range(3)]))
-    outcome = analyze_set(frames, "squat", None, UnexpectedCoach(), fps=30)
+    outcome = analyze_set(frames, "squat", None, UnexpectedCoach(), fps=30, frame_loader=synthetic_image)
     assert outcome.final_status == "unanalyzable"
     assert "selected exercise" in outcome.unanalyzable_reason
     assert outcome.correction is None
