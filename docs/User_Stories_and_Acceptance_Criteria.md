@@ -58,10 +58,10 @@ Labels: setup, area: infra
 Create the data model and deploy the Alpha so test users can reach it.
 
 #### Acceptance criteria
-- [ ] [integration] A checked-in migration creates tables for users, uploads, analyses, rep measurements, LLM attempts, validation results and feedback responses.
-- [ ] [integration] Row-level security: a user can read only their own uploads and analyses; an admin can read all.
-- [ ] [integration] Videos and annotated frames are saved to a private Supabase Storage bucket.
-- [ ] [e2e] The frontend (Vercel) and backend (Render) are deployed, and the deployed frontend reaches the backend `/health` endpoint.
+- [x] [integration] A checked-in migration creates tables for users, uploads, analyses, rep measurements, LLM attempts, validation results and feedback responses.
+- [x] [integration] Row-level security: a user can read only their own uploads and analyses; an admin can read all.
+- [x] [integration] Videos and annotated frames are saved to a private Supabase Storage bucket.
+- [x] [e2e] The frontend (Vercel) and backend (Render) are deployed, and the deployed frontend reaches the backend `/health` endpoint.
 
 ---
 
@@ -151,13 +151,13 @@ Labels: user story, role: gym goer, area: analysis
 As a **gym goer**, I want the app to measure my reps, joint angles, depth and bar path from my video, so that every piece of feedback is based on real numbers from my set.
 
 #### Acceptance criteria
-- [ ] [unit] Pose estimation (MediaPipe) returns x, y and confidence for each body landmark on every frame.
-- [ ] [unit] Joint angles (knee, hip, torso lean) are computed in degrees from three landmarks, within ±1° of a hand-calculated value on test data.
-- [ ] [unit] Rep counting splits the set into reps from the hip (squat, deadlift) or wrist (bench) height signal; the count matches the true count on the team's labeled test videos.
-- [ ] [unit] Squat depth is marked reached when the hip is below the knee at the bottom of a rep.
-- [ ] [unit] Bar path uses the wrist midpoint (bench, deadlift) or shoulder midpoint (squat), with forward/back drift divided by thigh length.
-- [ ] [unit] Camera angle is classified as side, front or angled from landmark positions.
-- [ ] [integration] Measurements are saved per rep and linked to the analysis.
+- [x] [unit] Pose estimation (MediaPipe) returns x, y and confidence for each body landmark on every frame.
+- [x] [unit] Joint angles (knee, hip, torso lean) are computed in degrees from three landmarks, within ±1° of a hand-calculated value on test data.
+- [x] [unit] Rep counting splits the set into reps from the hip (squat, deadlift) or wrist (bench) height signal; the count matches the true count on the team's labeled test videos.
+- [x] [unit] Squat depth is marked reached when the hip is below the knee at the bottom of a rep.
+- [x] [unit] Bar path uses the wrist midpoint (bench, deadlift) or shoulder midpoint (squat), with forward/back drift divided by thigh length.
+- [x] [unit] Camera angle is classified as side, front or angled from landmark positions.
+- [x] [integration] Measurements are saved per rep and linked to the analysis.
 
 ---
 
@@ -572,10 +572,10 @@ As an **admin**, I want an Admin link in the navigation when my account is an ad
 when it is a trainer), so that I can reach the admin and grading pages without typing their URLs.
 
 #### Acceptance criteria
-- [ ] [unit] When an admin is signed in, the navigation shows an Admin link to /admin, marked as the current page on any /admin page.
-- [ ] [unit] When a trainer is signed in, the navigation shows a Grading link to /grading.
-- [ ] [unit] Regular lifters and signed-out visitors see no Admin or Grading link, and no role lookup is made while signed out.
-- [ ] [unit] If the role lookup fails (for example an expired session), the normal links stay and no role link is shown; the admin and trainer pages still check access themselves.
+- [x] [unit] When an admin is signed in, the navigation shows an Admin link to /admin, marked as the current page on any /admin page.
+- [x] [unit] When a trainer is signed in, the navigation shows a Grading link to /grading.
+- [x] [unit] Regular lifters and signed-out visitors see no Admin or Grading link, and no role lookup is made while signed out.
+- [x] [unit] If the role lookup fails (for example an expired session), the normal links stay and no role link is shown; the admin and trainer pages still check access themselves.
 
 The role comes from the existing `GET /auth/me` endpoint (Supabase `app_metadata.role`), looked up once per
 session.
