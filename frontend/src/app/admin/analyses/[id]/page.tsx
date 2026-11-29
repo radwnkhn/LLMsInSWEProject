@@ -29,14 +29,14 @@ export default function AdminAnalysisPage() {
   return (
     <div className="space-y-6">
       <header>
-        <h1 className="text-2xl font-bold">{detail.analysis.lift_label}: {detail.analysis.final_status_label}</h1>
-        <p className="text-sm text-zinc-600">{detail.analysis.user_email} · {detail.analysis.attempt_count} attempts</p>
+        <h1 className="page-title">{detail.analysis.lift_label}: {detail.analysis.final_status_label}</h1>
+        <p className="muted">{detail.analysis.user_email} · {detail.analysis.attempt_count} attempts</p>
       </header>
-      {detail.video_url && <video src={detail.video_url} controls playsInline className="w-full rounded-xl bg-black" />}
+      {detail.video_url && <video src={detail.video_url} controls playsInline className="media" />}
       <section className="space-y-2">
-        <h2 className="text-lg font-semibold">Per-rep measurements</h2>
+        <h2 className="section-title">Per-rep measurements</h2>
         <div className="overflow-x-auto">
-          <table className="text-left text-xs">
+          <table className="data-table text-xs">
             <thead><tr><th className="pr-3">Rep</th>{metricNames.map((n) => <th key={n} className="pr-3">{n}</th>)}</tr></thead>
             <tbody>
               {detail.measurements.map((m) => (
@@ -46,8 +46,8 @@ export default function AdminAnalysisPage() {
           </table>
         </div>
       </section>
-      <section aria-label="AI usage" className="space-y-1 rounded-xl border border-zinc-200 p-3 text-sm">
-        <h2 className="text-lg font-semibold">AI usage</h2>
+      <section aria-label="AI usage" className="space-y-1 card p-4 text-sm">
+        <h2 className="section-title">AI usage</h2>
         <p>
           {formatTokens(detail.usage.input_tokens)} in / {formatTokens(detail.usage.output_tokens)} out tokens ·{" "}
           <span className="font-semibold">{formatCost(detail.usage.cost)}</span> in total
@@ -60,10 +60,10 @@ export default function AdminAnalysisPage() {
         )}
       </section>
       <section className="space-y-3">
-        <h2 className="text-lg font-semibold">LLM attempts</h2>
+        <h2 className="section-title">LLM attempts</h2>
         {detail.attempts.map((a) => (
           <article key={a.attempt_number} aria-labelledby={`attempt-${a.attempt_number}`}
-            className="space-y-2 rounded-xl border border-zinc-200 p-3 text-sm">
+            className="space-y-2 card p-4 text-sm">
             <h3 id={`attempt-${a.attempt_number}`} className="font-semibold">
               Attempt {a.attempt_number}: {a.passed ? "passed" : "failed"}
             </h3>
@@ -74,13 +74,13 @@ export default function AdminAnalysisPage() {
             {a.errors.length > 0 && (
               <ul className="list-disc pl-5 text-red-700">{a.errors.map((e, i) => <li key={i}><code>{e.code}</code> {e.message}</li>)}</ul>
             )}
-            <pre className="max-h-64 overflow-auto rounded bg-zinc-100 p-2 text-xs whitespace-pre-wrap">{a.output_text || "(no output)"}</pre>
+            <pre className="max-h-64 overflow-auto rounded-xl bg-ink p-3 font-mono text-xs text-zinc-200 whitespace-pre-wrap">{a.output_text || "(no output)"}</pre>
           </article>
         ))}
       </section>
       <section className="space-y-2">
-        <h2 className="text-lg font-semibold">What the user saw</h2>
-        <pre className="max-h-96 overflow-auto rounded bg-zinc-100 p-2 text-xs">{JSON.stringify(detail.result, null, 2)}</pre>
+        <h2 className="section-title">What the user saw</h2>
+        <pre className="max-h-96 overflow-auto rounded-xl bg-ink p-3 font-mono text-xs text-zinc-200">{JSON.stringify(detail.result, null, 2)}</pre>
       </section>
     </div>
   );

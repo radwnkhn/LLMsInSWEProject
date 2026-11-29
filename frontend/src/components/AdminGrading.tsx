@@ -9,8 +9,8 @@ import { LIFTS } from "@/lib/lifts";
 import type { AdminGradingAssignment, Trainer } from "@/lib/types";
 
 const MAX_SAMPLE = 50; // the API's limit (backend/app/grading.py)
-const input = "w-full rounded-lg border border-zinc-300 px-2 py-1";
-const button = "rounded-lg bg-zinc-900 px-3 py-1.5 text-sm font-medium text-white";
+const input = "w-full field py-1.5";
+const button = "btn btn-primary";
 
 function message(err: unknown): string {
   return err instanceof ApiError ? err.detail : "Something went wrong. Please try again.";
@@ -46,9 +46,9 @@ function AssignSample({ trainers, token, onAssigned }: { trainers: Trainer[]; to
   }
 
   return (
-    <section aria-label="Assign a sample" className="space-y-3 rounded-xl border border-zinc-200 p-4">
-      <h2 className="text-lg font-semibold">Assign a sample</h2>
-      <p className="text-sm text-zinc-600">
+    <section aria-label="Assign a sample" className="space-y-3 card p-5">
+      <h2 className="section-title">Assign a sample</h2>
+      <p className="muted">
         Picks finished analyses at random. Trainers record their own top fault before they see ours, and never see
         who the lifter is.
       </p>
@@ -84,17 +84,17 @@ function AssignSample({ trainers, token, onAssigned }: { trainers: Trainer[]; to
 function Assignments({ items }: { items: AdminGradingAssignment[] }) {
   return (
     <section aria-label="Assignments" className="space-y-2">
-      <h2 className="text-lg font-semibold">Assignments</h2>
-      {items.length === 0 ? <p className="text-sm text-zinc-600">No assignments yet.</p> : (
+      <h2 className="section-title">Assignments</h2>
+      {items.length === 0 ? <p className="muted">No assignments yet.</p> : (
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-sm">
+          <table className="data-table">
             <thead className="text-zinc-500">
               <tr><th className="py-1 pr-3">Set</th><th className="pr-3">Trainer&apos;s top fault</th>
                 <th className="pr-3">Our top fault</th><th>Grade</th></tr>
             </thead>
             <tbody>
               {items.map((a) => (
-                <tr key={a.assignment_id} className="border-t border-zinc-200 align-top">
+                <tr key={a.assignment_id} className="border-t border-black/[0.05] align-top">
                   <td className="py-2 pr-3">
                     <p className="font-medium">{a.lift_label} · {a.status_label}</p>
                     <p className="break-all text-xs text-zinc-500">{a.trainer_email ?? "Deleted account"}</p>
@@ -136,9 +136,9 @@ export function AdminGrading({ token, onForbidden }: { token: string | null; onF
 
   return (
     <div className="space-y-6">
-      {error && <p role="alert" className="text-red-700">{error}</p>}
+      {error && <p role="alert" className="alert-error">{error}</p>}
       {trainers && trainers.length === 0 && (
-        <p className="rounded-xl bg-zinc-100 p-4 text-sm">
+        <p className="panel p-4 text-sm">
           No trainer accounts yet. Set a user&apos;s app_metadata role to &quot;trainer&quot; in Supabase; they appear here
           after they sign in.
         </p>

@@ -16,8 +16,8 @@ export default function AdminMetricsPage() {
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h1 className="text-2xl font-bold">Hypothesis metrics</h1>
-        <Link href="/admin" className="text-sm underline">Analyses</Link>
+        <h1 className="page-title">Hypothesis metrics</h1>
+        <Link href="/admin" className="btn btn-secondary btn-sm">Analyses</Link>
       </div>
       {token !== undefined && <MetricsDashboard token={token} onForbidden={onForbidden} />}
     </div>

@@ -105,50 +105,50 @@ export function UploadForm({ upload, readDuration = getVideoDuration, onUploaded
   }
 
   return (
-    <form onSubmit={onSubmit} className="space-y-5">
+    <form onSubmit={onSubmit} className="space-y-6">
       <LiftPicker value={lift} onChange={chooseLift} />
       <button type="button" disabled={!lift} onClick={() => setGuideOpen(true)}
-        className="text-sm font-medium text-zinc-700 underline disabled:no-underline disabled:opacity-40">
+        className="btn btn-secondary btn-sm -mt-2">
         Filming tips
       </button>
       {guideOpen && lift && <FilmingGuide lift={lift} onClose={() => setGuideOpen(false)} />}
 
       <div>
         <label className="block">
-          <span className="text-sm font-medium">Video of your set</span>
+          <span className="eyebrow">Video of your set</span>
           <input type="file" disabled={uploading} accept={ACCEPT} aria-describedby={fileHintId} onChange={(e) => void chooseFile(e.target.files?.[0])}
-            className="mt-1 block w-full text-sm file:mr-3 file:rounded-lg file:border-0 file:bg-zinc-100 file:px-3 file:py-2" />
+            className="mt-3 block w-full cursor-pointer rounded-2xl border-2 border-dashed border-black/15 bg-white/70 p-4 text-sm text-zinc-600 transition hover:border-ink/40 hover:bg-white disabled:cursor-not-allowed disabled:opacity-50 file:mr-4 file:cursor-pointer file:rounded-xl file:border-0 file:bg-ink file:px-4 file:py-2.5 file:text-sm file:font-semibold file:text-white" />
         </label>
-        <p id={fileHintId} className="mt-1 text-xs text-zinc-500">MP4 or MOV, up to 60 seconds and 200 MB.</p>
+        <p id={fileHintId} className="mt-2 text-xs text-zinc-500">MP4 or MOV, up to 60 seconds and 200 MB.</p>
       </div>
-      {fileError && <p role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{fileError}</p>}
+      {fileError && <p role="alert" className="alert-error">{fileError}</p>}
 
       {file && <VideoTrimmer key={fileChoice.current} file={file} duration={duration} trim={trim} onChange={setTrim} disabled={uploading} />}
 
       <div>
         <label className="block">
-          <span className="text-sm font-medium">Anything we should know? (optional)</span>
+          <span className="field-label">Anything we should know? (optional)</span>
           <textarea maxLength={NOTE_LIMIT} rows={2} value={note} onChange={(e) => setNote(e.target.value)} aria-describedby={noteHintId}
-            placeholder="e.g. last two reps felt slow" className="mt-1 w-full rounded-lg border border-zinc-300 px-3 py-2 text-sm" />
+            placeholder="e.g. last two reps felt slow" className="field mt-1.5 w-full" />
         </label>
-        <p id={noteHintId} className="text-right text-xs text-zinc-500">{note.length}/{NOTE_LIMIT}</p>
+        <p id={noteHintId} className="mt-1 text-right text-xs text-zinc-400 tabular-nums">{note.length}/{NOTE_LIMIT}</p>
       </div>
 
       {uploading && (
-        <div className="space-y-1">
+        <div className="space-y-2">
           <AnalysisProgress stage="uploading" />
           <div role="progressbar" aria-label="Upload progress" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress}
-            className="h-2 overflow-hidden rounded-full bg-zinc-200">
-            <div className="h-full bg-zinc-900 transition-all" style={{ width: `${progress}%` }} />
+            className="h-2.5 overflow-hidden rounded-full bg-black/[0.06]">
+            <div className="h-full rounded-full bg-gradient-to-r from-ink to-volt-500 transition-all duration-300" style={{ width: `${progress}%` }} />
           </div>
-          <p className="text-sm">{progress}%</p>
+          <p className="text-right text-sm font-semibold tabular-nums">{progress}%</p>
         </div>
       )}
       {uploadError && (
-        <div role="alert" className="flex items-center justify-between gap-3 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">
+        <div role="alert" className="alert-error flex items-center justify-between gap-3">
           <span>{uploadError.message}</span>
           {uploadError.retryable && (
-            <button type="button" onClick={() => void start()} className="rounded-md bg-red-700 px-3 py-1 font-semibold text-white">
+            <button type="button" onClick={() => void start()} className="btn btn-danger btn-sm">
               Retry
             </button>
           )}
@@ -156,7 +156,7 @@ export function UploadForm({ upload, readDuration = getVideoDuration, onUploaded
       )}
 
       <button type="submit" disabled={!lift || !file || checking || uploading || !validTrim(trim, duration)}
-        className="w-full rounded-lg bg-zinc-900 px-4 py-3 font-semibold text-white disabled:opacity-40">
+        className="btn btn-primary btn-lg w-full">
         Upload
       </button>
     </form>

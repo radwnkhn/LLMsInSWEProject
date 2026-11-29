@@ -35,22 +35,22 @@ export function AuthForm({ mode, submit, onSuccess }: Props) {
   return (
     <form onSubmit={onSubmit} className="space-y-4">
       <label className="block">
-        <span className="text-sm font-medium">Email</span>
+        <span className="field-label">Email</span>
         <input type="email" required autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)}
-          className="mt-1 w-full rounded-lg border border-zinc-300 px-3 py-2" />
+          className="field mt-1.5 w-full" />
       </label>
       <div>
         <label className="block">
-          <span className="text-sm font-medium">Password</span>
+          <span className="field-label">Password</span>
           <input type="password" required minLength={signup ? 8 : undefined} aria-describedby={signup ? hintId : undefined}
             autoComplete={signup ? "new-password" : "current-password"} value={password}
-            onChange={(e) => setPassword(e.target.value)} className="mt-1 w-full rounded-lg border border-zinc-300 px-3 py-2" />
+            onChange={(e) => setPassword(e.target.value)} className="field mt-1.5 w-full" />
         </label>
         {signup && <p id={hintId} className="mt-1 text-xs text-zinc-500">At least 8 characters</p>}
       </div>
-      {error && <p role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{error}</p>}
+      {error && <p role="alert" className="alert-error">{error}</p>}
       <button type="submit" disabled={busy}
-        className="w-full rounded-lg bg-zinc-900 px-4 py-2.5 font-semibold text-white disabled:opacity-50">
+        className="btn btn-primary btn-lg w-full">
         {signup ? "Create account" : "Log in"}
       </button>
     </form>

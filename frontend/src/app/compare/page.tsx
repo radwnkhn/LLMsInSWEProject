@@ -36,11 +36,11 @@ function Compare() {
 
   const { data, error } = state.key === key ? state : { data: null, error: null };
   if (!first || !second || error) return (
-    <div className="space-y-3">
-      <p role="alert" className="rounded-xl bg-red-50 p-4 text-red-800">{error ?? "Choose two uploads from your history."}</p>
+    <div className="flex flex-wrap gap-3 [&>p]:w-full">
+      <p role="alert" className="rounded-2xl border border-red-200 bg-red-50 p-5 text-red-800">{error ?? "Choose two uploads from your history."}</p>
       {first && second && <button type="button" onClick={() => setReload((value) => value + 1)}
-        className="rounded-lg bg-zinc-900 px-4 py-2 text-sm font-semibold text-white">Retry</button>}
-      <Link href="/history" className="block text-sm underline">Back to history</Link>
+        className="btn btn-primary">Retry</button>}
+      <Link href="/history" className="btn btn-secondary">Back to history</Link>
     </div>
   );
   return data ? <ComparisonView comparison={data} /> : <p role="status">Loading comparison…</p>;

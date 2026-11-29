@@ -28,10 +28,10 @@ export default function AdminFaultsPage() {
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h1 className="text-2xl font-bold">Fault list</h1>
-        <Link href="/admin" className="text-sm underline">Analyses</Link>
+        <h1 className="page-title">Fault list</h1>
+        <Link href="/admin" className="btn btn-secondary btn-sm">Analyses</Link>
       </div>
-      {error && <p role="alert" className="text-red-700">{error}</p>}
+      {error && <p role="alert" className="alert-error">{error}</p>}
       {lifts && <AdminFaultList initial={lifts} token={token} />}
     </div>
   );

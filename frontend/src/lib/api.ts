@@ -57,6 +57,7 @@ export const api = {
   signup: (email: string, password: string) => request<Session>("/auth/signup", { method: "POST", body: { email, password } }),
   login: (email: string, password: string) => request<Session>("/auth/login", { method: "POST", body: { email, password } }),
   logout: (token: string) => request<void>("/auth/logout", { method: "POST", token }),
+  me: (token: string | null) => request<Session["user"]>("/auth/me", { token }),
   analysis: (id: string, token: string | null, signal?: AbortSignal) => request<AnalysisResult>(`/analyses/${encodeURIComponent(id)}`, { token, signal }),
   retryAnalysis: (id: string, token: string | null) => request<{ analysis_id: string; status: "queued" }>(
     `/analyses/${encodeURIComponent(id)}/retry`, { method: "POST", token }),

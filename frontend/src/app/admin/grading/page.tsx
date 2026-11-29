@@ -16,8 +16,8 @@ export default function AdminGradingPage() {
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h1 className="text-2xl font-bold">Trainer grading</h1>
-        <Link href="/admin" className="text-sm underline">Analyses</Link>
+        <h1 className="page-title">Trainer grading</h1>
+        <Link href="/admin" className="btn btn-secondary btn-sm">Analyses</Link>
       </div>
       {token !== undefined && <AdminGrading token={token} onForbidden={onForbidden} />}
     </div>

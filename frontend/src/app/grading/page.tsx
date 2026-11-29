@@ -20,19 +20,19 @@ export default function GradingPage() {
   if (status === 403) return <TrainerForbidden />;
   return (
     <div className="space-y-4">
-      <h1 className="text-2xl font-bold">Grading</h1>
-      <p className="text-sm text-zinc-600">
+      <h1 className="page-title">Grading</h1>
+      <p className="muted">
         Watch each set and record your own top fault first. Our feedback is shown after that, for you to grade.
       </p>
-      {status !== null && <p role="alert" className="text-red-700">Couldn&apos;t load your sets. Please refresh to try again.</p>}
+      {status !== null && <p role="alert" className="alert-error">Couldn&apos;t load your sets. Please refresh to try again.</p>}
       {items && items.length === 0 && <p className="text-zinc-600">Nothing to grade right now.</p>}
       {items && items.length > 0 && (
-        <ul className="divide-y divide-zinc-200 rounded-xl border border-zinc-200">
+        <ul className="card divide-y divide-black/[0.05] overflow-hidden">
           {items.map((a) => (
             <li key={a.assignment_id}>
-              <Link href={`/grading/${a.assignment_id}`} className="flex items-center justify-between gap-3 p-3">
+              <Link href={`/grading/${a.assignment_id}`} className="flex items-center justify-between gap-3 px-4 py-3.5 transition hover:bg-black/[0.03]">
                 <span className="font-medium">{a.lift_label}</span>
-                <span className="text-sm text-zinc-600">{a.status_label} · {formatDate(a.assigned_at)}</span>
+                <span className="muted">{a.status_label} · {formatDate(a.assigned_at)}</span>
               </Link>
             </li>
           ))}

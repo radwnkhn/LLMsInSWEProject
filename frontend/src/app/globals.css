@@ -1,13 +1,154 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #18181b;
+/* Alibi design tokens: warm neutral canvas, ink-black actions, electric-lime accent. */
+@theme {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-ink: #0b0b0f;
+  --color-canvas: #f7f7f4;
+  --color-volt-200: #ecffb0;
+  --color-volt-300: #dcff70;
+  --color-volt-400: #c8f53b;
+  --color-volt-500: #a9d81b;
+  --color-volt-700: #5a7a00;
+
+  --shadow-card: 0 1px 2px rgb(16 16 24 / 0.04), 0 8px 24px -12px rgb(16 16 24 / 0.10);
+  --shadow-lift: 0 2px 4px rgb(16 16 24 / 0.06), 0 16px 40px -16px rgb(16 16 24 / 0.22);
+  --shadow-glow: 0 0 0 1px rgb(200 245 59 / 0.6), 0 10px 30px -10px rgb(169 216 27 / 0.55);
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  overflow-x: hidden;
+:root {
+  --background: var(--color-canvas);
+  --foreground: #16161d;
+  color-scheme: light;
 }
+
+@layer base {
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+    min-height: 100dvh;
+    background-image:
+      radial-gradient(60rem 28rem at 110% -10%, rgb(200 245 59 / 0.18), transparent 60%),
+      radial-gradient(50rem 26rem at -20% -5%, rgb(124 108 255 / 0.10), transparent 60%);
+    background-attachment: fixed;
+    font-feature-settings: "ss01", "cv11";
+  }
+
+  ::selection { background: var(--color-volt-300); color: var(--color-ink); }
+
+  h1, h2, h3 { letter-spacing: -0.02em; text-wrap: balance; }
+
+  a { transition: color 150ms, opacity 150ms; }
+  .underline, a.underline, button.underline {
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 4px;
+    text-decoration-color: rgb(22 22 29 / 0.25);
+  }
+  .underline:hover { text-decoration-color: currentColor; }
+
+  button:not(:disabled), [role="button"]:not(:disabled), label:has(> input:not(:disabled)) { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+    border-radius: 0.5rem;
+  }
+
+  input[type="radio"], input[type="checkbox"], input[type="range"] { accent-color: var(--color-ink); }
+
+  table th { font-weight: 600; }
+}
+
+@layer components {
+  /* Typography */
+  .page-title { @apply text-[1.75rem] leading-tight font-semibold tracking-tight text-ink sm:text-3xl; }
+  .section-title { @apply text-lg font-semibold tracking-tight text-ink; }
+  .eyebrow { @apply text-[0.7rem] font-semibold tracking-[0.14em] text-zinc-500 uppercase; }
+  .muted { @apply text-sm text-zinc-500; }
+
+  /* Surfaces */
+  .card {
+    @apply rounded-2xl border border-black/[0.06] bg-white/85 backdrop-blur-sm;
+    box-shadow: var(--shadow-card);
+  }
+  .card-hover { @apply transition duration-200 hover:-translate-y-0.5 hover:border-black/10; }
+  .card-hover:hover { box-shadow: var(--shadow-lift); }
+  .panel { @apply rounded-2xl border border-black/[0.04] bg-zinc-100/80; }
+  .hero-card {
+    @apply relative overflow-hidden rounded-3xl bg-ink p-5 text-white sm:p-6;
+    box-shadow: var(--shadow-lift);
+  }
+  .hero-card::before {
+    content: "";
+    position: absolute;
+    inset: -40% -30% auto auto;
+    width: 18rem;
+    height: 18rem;
+    border-radius: 9999px;
+    background: radial-gradient(circle, rgb(200 245 59 / 0.35), transparent 65%);
+    pointer-events: none;
+  }
+
+  /* Buttons */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold
+      transition duration-150 select-none active:scale-[0.98]
+      disabled:pointer-events-none disabled:opacity-40;
+  }
+  .btn-lg { @apply rounded-2xl px-5 py-3.5 text-base; }
+  .btn-sm { @apply rounded-lg px-3 py-1.5 text-sm; }
+  .btn-primary {
+    @apply bg-ink text-white hover:bg-zinc-800;
+    box-shadow: 0 1px 0 rgb(255 255 255 / 0.12) inset, 0 8px 20px -10px rgb(11 11 15 / 0.6);
+  }
+  .btn-accent { @apply bg-volt-400 text-ink hover:bg-volt-300; box-shadow: var(--shadow-glow); }
+  .btn-secondary { @apply border border-black/10 bg-white text-ink shadow-sm hover:border-black/20 hover:bg-zinc-50; }
+  .btn-danger { @apply bg-red-600 text-white shadow-sm hover:bg-red-700; }
+  .btn-danger-ghost { @apply border border-red-200 bg-white text-red-700 hover:bg-red-50; }
+  .link { @apply font-medium text-ink underline; }
+
+  /* Form fields */
+  .field {
+    @apply rounded-xl border border-black/10 bg-white px-3 py-2 text-sm text-ink shadow-[0_1px_0_rgb(0_0_0/0.02)]
+      transition outline-none placeholder:text-zinc-400
+      focus:border-ink/40 focus:ring-4 focus:ring-volt-300/60;
+  }
+  .field-label { @apply text-sm font-medium text-zinc-800; }
+
+  /* Choice tiles (radio/checkbox wrapped in a label) */
+  .tile {
+    @apply flex items-center gap-2.5 rounded-xl border border-black/10 bg-white px-3.5 py-3 text-sm font-medium
+      transition hover:border-black/25;
+  }
+  .tile-active { @apply border-ink bg-ink text-white shadow-md; }
+  .tile-active input { accent-color: var(--color-volt-400); }
+
+  /* Status */
+  .badge { @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold; }
+  .alert-error { @apply rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-sm text-red-700; }
+  .alert-warn { @apply rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-2.5 text-sm text-amber-900; }
+  .alert-ok { @apply rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-sm text-emerald-800; }
+
+  /* Tables */
+  .data-table { @apply w-full text-left text-sm; }
+  .data-table thead { @apply text-xs tracking-wide text-zinc-500 uppercase; }
+  .data-table tbody tr { @apply transition-colors hover:bg-zinc-50/80; }
+
+  /* Video */
+  .media { @apply w-full rounded-2xl bg-black shadow-lg ring-1 ring-black/10; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+.animate-fade-up { animation: fade-up 400ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }

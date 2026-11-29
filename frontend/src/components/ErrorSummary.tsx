@@ -22,11 +22,11 @@ export function ErrorSummary({ counts }: { counts: Record<string, number> }) {
   const entries = Object.entries(counts).sort((a, b) => b[1] - a[1]);
   return (
     <section className="space-y-2">
-      <h2 className="text-lg font-semibold">Validator errors</h2>
+      <h2 className="section-title">Validator errors</h2>
       {entries.length === 0 ? (
-        <p className="text-sm text-zinc-600">No validator errors yet.</p>
+        <p className="muted">No validator errors yet.</p>
       ) : (
-        <ul className="divide-y divide-zinc-200 rounded-xl border border-zinc-200 text-sm">
+        <ul className="card divide-y divide-black/[0.05] overflow-hidden text-sm">
           {entries.map(([code, count]) => (
             <li key={code} className="flex justify-between px-3 py-2">
               <span>{LABELS[code] ?? code}</span>

@@ -1,6 +1,6 @@
 import type { Lift } from "@/lib/types";
 
-export type FilmingGuide = { tips: string[]; image: string; imageAlt: string };
+export type FilmingGuide = { tips: string[]; image: string; imageAlt: string; caption: string };
 
 export const FILMING_GUIDES: Record<Lift, FilmingGuide> = {
   squat: {
@@ -11,6 +11,7 @@ export const FILMING_GUIDES: Record<Lift, FilmingGuide> = {
       "Want knee-cave checks? Film another set from the front.",
     ],
     image: "/framing/squat.svg",
+    caption: "Side view · phone at hip height · whole body and bar in frame",
     imageAlt: "Example of correct framing for a squat",
   },
   deadlift: {
@@ -21,6 +22,7 @@ export const FILMING_GUIDES: Record<Lift, FilmingGuide> = {
       "Start recording before you set up so the first pull is in the video.",
     ],
     image: "/framing/deadlift.svg",
+    caption: "Side view · phone at hip height · plates and feet in frame",
     imageAlt: "Example of correct framing for a deadlift",
   },
   bench_press: {
@@ -31,6 +33,7 @@ export const FILMING_GUIDES: Record<Lift, FilmingGuide> = {
       "Want elbow-flare checks? Film another set from behind your head.",
     ],
     image: "/framing/bench_press.svg",
+    caption: "Side view · level with the bench · bar at lockout in frame",
     imageAlt: "Example of correct framing for a bench press",
   },
   overhead_press: {
@@ -41,6 +44,7 @@ export const FILMING_GUIDES: Record<Lift, FilmingGuide> = {
       "Stand side-on to the camera, not angled, so your lean and elbows can be measured.",
     ],
     image: "/framing/overhead_press.svg",
+    caption: "Side view · phone at hip height · bar at lockout in frame",
     imageAlt: "Example of correct framing for an overhead press",
   },
   romanian_deadlift: {
@@ -51,6 +55,7 @@ export const FILMING_GUIDES: Record<Lift, FilmingGuide> = {
       "Start standing tall with the bar, so every hinge is in the video.",
     ],
     image: "/framing/romanian_deadlift.svg",
+    caption: "Side view · phone at hip height · bar and feet in frame",
     imageAlt: "Example of correct framing for a Romanian deadlift",
   },
 };
