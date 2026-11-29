@@ -89,6 +89,25 @@ describe("US-04 upload a set video from my phone", () => {
     expect(onUploaded).toHaveBeenCalledWith("a1");
   });
 
+  it("us04_server_error_is_not_blamed_on_the_connection", async () => {
+    const upload = vi.fn().mockRejectedValue(new ApiError(500, "Internal Server Error"));
+    render(<UploadForm upload={upload} readDuration={async () => 10} />);
+    await chooseLiftAndFile();
+    await userEvent.click(screen.getByRole("button", { name: "Upload" }));
+    const alert = await screen.findByRole("alert");
+    expect(alert).toHaveTextContent("Upload failed. Something went wrong on our end. Please try again in a moment.");
+    expect(alert).not.toHaveTextContent("connection");
+    expect(screen.getByRole("button", { name: "Retry" })).toBeInTheDocument();
+  });
+
+  it("us04_network_error_asks_to_check_the_connection", async () => {
+    const upload = vi.fn().mockRejectedValue(new ApiError(0, "Network error"));
+    render(<UploadForm upload={upload} readDuration={async () => 10} />);
+    await chooseLiftAndFile();
+    await userEvent.click(screen.getByRole("button", { name: "Upload" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent("Upload failed. Check your connection and try again.");
+  });
+
   it("us04_server_rejection_message_is_shown", async () => {
     const upload = vi.fn().mockRejectedValue(new ApiError(422, "Videos must be 60 seconds or shorter"));
     render(<UploadForm upload={upload} readDuration={async () => 10} />);

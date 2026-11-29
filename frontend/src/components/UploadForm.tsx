@@ -26,6 +26,13 @@ function isRetryable(err: unknown) {
   return !(err instanceof ApiError) || err.status === 0 || err.status >= 500;
 }
 
+/** A 5xx is our fault, so don't ask the lifter to check their connection. */
+function retryMessage(err: unknown) {
+  return err instanceof ApiError && err.status >= 500
+    ? "Upload failed. Something went wrong on our end. Please try again in a moment."
+    : "Upload failed. Check your connection and try again.";
+}
+
 export function UploadForm({ upload, readDuration = getVideoDuration, onUploaded, initialLift = null, initialGuideOpen = false }: Props) {
   const [lift, setLift] = useState<Lift | null>(initialLift);
   const [guideOpen, setGuideOpen] = useState(Boolean(initialLift && initialGuideOpen));
@@ -91,7 +98,7 @@ export function UploadForm({ upload, readDuration = getVideoDuration, onUploaded
     } catch (err) {
       const retryable = isRetryable(err);
       setUploadError({
-        message: retryable ? "Upload failed. Check your connection and try again." : (err as ApiError).detail,
+        message: retryable ? retryMessage(err) : (err as ApiError).detail,
         retryable,
       });
     } finally {

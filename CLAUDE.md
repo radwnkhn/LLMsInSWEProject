@@ -36,6 +36,6 @@ Target users: beginner and intermediate college lifters who train without a coac
 - Reference the issue in commits and PRs (e.g. "Closes #12").
 
 ## Key files
-- `issues/issues.py` and `issues/create_issues.py`: source of truth for the GitHub issues
-  (run `python3 issues/create_issues.py radwnkhn/LLMsInSWEProject`).
+- `issues/create_github_issues/issues.py` and `issues/create_github_issues/create_issues.py`: source of truth for the GitHub issues
+  (run `python3 issues/create_github_issues/create_issues.py radwnkhn/LLMsInSWEProject`).
 - `docs/User_Stories_and_Acceptance_Criteria.md`: stories and criteria for the written report.

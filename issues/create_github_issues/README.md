@@ -1,6 +1,6 @@
 # Create the GitHub issues
 
-Creates 30 issues (20 Alpha, 10 Beta), plus their labels and milestones, on
+Creates 31 issues (20 Alpha, 11 Beta), plus their labels and milestones, on
 radwnkhn/LLMsInSWEProject. Safe to run twice: issues that already exist are skipped.
 
 1. Install the GitHub CLI if you don't have it: `brew install gh`
