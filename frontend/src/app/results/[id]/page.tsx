@@ -56,20 +56,20 @@ export default function ResultsPage() {
 
   const { result, error, removed } = state.id === id ? state : { result: null, error: null, removed: undefined };
   if (removed) return (
-    <div className="space-y-3 rounded-xl bg-zinc-100 p-4">
-      <h1 className="text-lg font-semibold">This upload was removed by a moderator</h1>
-      <p className="text-zinc-700">{removed.replace(/^This upload was removed by a moderator\.?\s*/, "")}</p>
-      <Link href="/history" className="inline-block underline">Back to history</Link>
+    <div className="card space-y-3 p-5">
+      <h1 className="section-title">This upload was removed by a moderator</h1>
+      <p className="muted">{removed.replace(/^This upload was removed by a moderator\.?\s*/, "")}</p>
+      <Link href="/history" className="btn btn-secondary">Back to history</Link>
     </div>
   );
   if (error) return (
-    <div role="alert" className="space-y-3 rounded-xl bg-red-50 p-4 text-red-800">
+    <div role="alert" className="space-y-3 rounded-2xl border border-red-200 bg-red-50 p-5 text-red-800">
       <p>{error}</p>
       <button type="button" onClick={() => setReload((value) => value + 1)}
-        className="rounded-lg bg-red-800 px-4 py-2 font-semibold text-white">Retry</button>
+        className="btn btn-danger">Retry</button>
     </div>
   );
-  if (!result) return <p role="status" className="text-zinc-600">Loading…</p>;
+  if (!result) return <p role="status" className="card animate-pulse p-5 text-sm text-zinc-500">Loading…</p>;
   return (
     <ResultsView
       key={id}

@@ -25,7 +25,7 @@ export default function GradeAssignmentPage() {
   if (!assignment) return <p role="status">Loading…</p>;
   return (
     <div className="space-y-4">
-      <Link href="/grading" className="text-sm underline">All sets</Link>
+      <Link href="/grading" className="btn btn-secondary btn-sm">All sets</Link>
       <GradeAssignment initial={assignment} token={token} />
     </div>
   );

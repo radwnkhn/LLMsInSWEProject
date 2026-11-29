@@ -47,32 +47,32 @@ export function CostSummary({ token }: { token: string | null }) {
   }
 
   return (
-    <section aria-label="AI cost" className="space-y-3 rounded-xl border border-zinc-200 p-4">
-      <h2 className="text-lg font-semibold">AI cost</h2>
+    <section aria-label="AI cost" className="space-y-3 card p-5">
+      <h2 className="section-title">AI cost</h2>
       <form onSubmit={show} className="flex flex-wrap items-end gap-3 text-sm">
         <div>
           <label htmlFor={fromId} className="block">From</label>
           <input id={fromId} type="date" value={start} onChange={(e) => setStart(e.target.value)}
-            className="rounded-lg border border-zinc-300 px-2 py-1" />
+            className="field py-1.5" />
         </div>
         <div>
           <label htmlFor={toId} className="block">To</label>
           <input id={toId} type="date" value={end} onChange={(e) => setEnd(e.target.value)}
-            className="rounded-lg border border-zinc-300 px-2 py-1" />
+            className="field py-1.5" />
         </div>
-        <button type="submit" className="rounded-lg border border-zinc-300 px-3 py-1 font-medium">Show</button>
+        <button type="submit" className="btn btn-secondary btn-sm">Show</button>
       </form>
       {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
       {summary && summary.analysis_count === 0 && (
-        <p className="text-sm text-zinc-600">No analyses with AI attempts in this range.</p>
+        <p className="muted">No analyses with AI attempts in this range.</p>
       )}
       {summary && summary.analysis_count > 0 && (
         <>
           <dl className="grid grid-cols-2 gap-3 text-sm sm:grid-cols-4">
-            <div><dt className="text-zinc-500">Total cost</dt><dd className="text-lg font-semibold">{formatCost(summary.total_cost)}</dd></div>
-            <div><dt className="text-zinc-500">Analyses</dt><dd className="text-lg font-semibold">{summary.analysis_count}</dd></div>
-            <div><dt className="text-zinc-500">Average per analysis</dt><dd className="text-lg font-semibold">{formatCost(summary.average_cost)}</dd></div>
-            <div><dt className="text-zinc-500">Spent on correction retries</dt><dd className="text-lg font-semibold">
+            <div><dt className="text-zinc-500">Total cost</dt><dd className="section-title">{formatCost(summary.total_cost)}</dd></div>
+            <div><dt className="text-zinc-500">Analyses</dt><dd className="section-title">{summary.analysis_count}</dd></div>
+            <div><dt className="text-zinc-500">Average per analysis</dt><dd className="section-title">{formatCost(summary.average_cost)}</dd></div>
+            <div><dt className="text-zinc-500">Spent on correction retries</dt><dd className="section-title">
               {percent(summary.retry_share)}</dd></div>
           </dl>
           <p className="text-xs text-zinc-500">

@@ -11,7 +11,7 @@ const VERDICTS: { value: Verdict; label: string }[] = [
   { value: "wrong", label: "Wrong" },
 ];
 const NO_FAULT = "none"; // the radio value for "No major issue" (sent as fault_id null)
-const button = "rounded-lg bg-zinc-900 px-3 py-1.5 text-sm font-medium text-white";
+const button = "btn btn-primary";
 
 function message(err: unknown): string {
   return err instanceof ApiError ? err.detail : "Something went wrong. Please try again.";
@@ -39,9 +39,9 @@ function OwnAnswer({ assignment, token, onSaved }: {
   }
 
   return (
-    <section aria-label="Your top fault" className="space-y-3 rounded-xl border border-zinc-200 p-4">
-      <h2 className="text-lg font-semibold">1. Your top fault</h2>
-      <p className="text-sm text-zinc-600">
+    <section aria-label="Your top fault" className="space-y-3 card p-5">
+      <h2 className="section-title">1. Your top fault</h2>
+      <p className="muted">
         What is the one thing this lifter should fix first? Our feedback is shown after you save, and your answer
         can&apos;t be changed then.
       </p>
@@ -67,8 +67,8 @@ function OwnAnswer({ assignment, token, onSaved }: {
 
 function Feedback({ ours }: { ours: OurFeedback }) {
   return (
-    <section aria-label="Our feedback" className="space-y-2 rounded-xl bg-zinc-100 p-4">
-      <h2 className="text-lg font-semibold">2. Our feedback</h2>
+    <section aria-label="Our feedback" className="space-y-2 panel p-4">
+      <h2 className="section-title">2. Our feedback</h2>
       {ours.top_fix ? (
         <>
           <p className="font-medium">Top fix: {ours.top_fix.title} (reps {ours.top_fix.reps.join(", ")})</p>
@@ -114,9 +114,9 @@ function Grade({ assignment, token, onSaved }: {
   }
 
   return (
-    <section aria-label="Your grade" className="space-y-3 rounded-xl border border-zinc-200 p-4">
-      <h2 className="text-lg font-semibold">3. Your grade</h2>
-      <p className="text-sm text-zinc-600">Is our feedback right for this set?</p>
+    <section aria-label="Your grade" className="space-y-3 card p-5">
+      <h2 className="section-title">3. Your grade</h2>
+      <p className="muted">Is our feedback right for this set?</p>
       <form onSubmit={(e) => void save(e)} className="space-y-2" noValidate>
         <fieldset className="space-y-1">
           <legend className="sr-only">Grade</legend>
@@ -141,10 +141,10 @@ export function GradeAssignment({ initial, token }: { initial: TrainerAssignment
   return (
     <div className="space-y-6">
       <header>
-        <h1 className="text-2xl font-bold">Grade this set: {assignment.lift_label}</h1>
-        <p className="text-sm text-zinc-600">{assignment.status_label}</p>
+        <h1 className="page-title">Grade this set: {assignment.lift_label}</h1>
+        <p className="muted">{assignment.status_label}</p>
       </header>
-      <video src={assignment.video_url} controls playsInline preload="metadata" className="w-full rounded-xl bg-black" />
+      <video src={assignment.video_url} controls playsInline preload="metadata" className="media" />
       {assignment.trainer_answer === null ? (
         <OwnAnswer assignment={assignment} token={token} onSaved={setAssignment} />
       ) : (

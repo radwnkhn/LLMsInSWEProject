@@ -13,26 +13,26 @@ const HITS: Record<MetricKey, string> = {
 };
 
 const STATUS_STYLE: Record<MetricStatus, string> = {
-  on_target: "bg-green-100 text-green-800",
-  below_target: "bg-amber-100 text-amber-900",
-  failing: "bg-red-100 text-red-800",
-  no_data: "bg-zinc-200 text-zinc-700",
+  on_target: "bg-green-100 text-green-800 ring-1 ring-green-600/20",
+  below_target: "bg-amber-100 text-amber-900 ring-1 ring-amber-600/20",
+  failing: "bg-red-100 text-red-800 ring-1 ring-red-600/20",
+  no_data: "bg-black/[0.05] text-zinc-600",
 };
 
 function MetricCard({ metric, pendingReturns }: { metric: HypothesisMetric; pendingReturns: number }) {
   const titleId = useId();
   const empty = metric.value === null;
   return (
-    <section aria-labelledby={titleId} className="space-y-2 rounded-xl border border-zinc-200 p-4">
+    <section aria-labelledby={titleId} className="space-y-2 card p-5">
       <div className="flex items-start justify-between gap-2">
         <h2 id={titleId} className="font-semibold">{metric.label}</h2>
-        <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${STATUS_STYLE[metric.status]}`}>
+        <span className={`badge shrink-0 ${STATUS_STYLE[metric.status]}`}>
           {metric.status_label}
         </span>
       </div>
-      <p className="text-3xl font-bold">{empty ? "—" : percent(metric.value as number)}</p>
-      <p className="text-sm text-zinc-600">Target: {percent(metric.target)} or more · Fails below {percent(metric.fail_below)}</p>
-      <p className="text-sm text-zinc-600">
+      <p className="text-4xl font-semibold tracking-tight tabular-nums">{empty ? "—" : percent(metric.value as number)}</p>
+      <p className="muted">Target: {percent(metric.target)} or more · Fails below {percent(metric.fail_below)}</p>
+      <p className="muted">
         {empty ? "No data yet" : `Based on ${metric.basis} (${metric.hits} ${HITS[metric.key]})`}
       </p>
       {metric.key === "seven_day_return" && pendingReturns > 0 && (
@@ -80,14 +80,14 @@ export function MetricsDashboard({ token, onForbidden }: { token: string | null;
         <div>
           <label htmlFor={fromId} className="block">From</label>
           <input id={fromId} type="date" value={start} onChange={(e) => setStart(e.target.value)}
-            className="rounded-lg border border-zinc-300 px-2 py-1" />
+            className="field py-1.5" />
         </div>
         <div>
           <label htmlFor={toId} className="block">To</label>
           <input id={toId} type="date" value={end} onChange={(e) => setEnd(e.target.value)}
-            className="rounded-lg border border-zinc-300 px-2 py-1" />
+            className="field py-1.5" />
         </div>
-        <button type="submit" className="rounded-lg border border-zinc-300 px-3 py-1 font-medium">Show</button>
+        <button type="submit" className="btn btn-secondary btn-sm">Show</button>
       </form>
       {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
       {report && (

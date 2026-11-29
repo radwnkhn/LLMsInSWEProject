@@ -98,8 +98,18 @@ For real video analysis:
 
 1. Copy [`backend/.env.example`](backend/.env.example) to `backend/.env` and configure Supabase,
    the database connection, and your LLM provider and key. Keep the real file out of Git.
-2. Apply [`supabase/migrations/`](supabase/migrations/) in filename order. The Alpha signup flow
-   expects email confirmation to be disabled in Supabase Auth.
+2. Apply the database migrations in [`supabase/migrations/`](supabase/migrations/) with the migration runner,
+   which uses `DATABASE_URL` from `backend/.env` and records each applied file in `public.schema_migrations`:
+
+   ```bash
+   cd backend && set -a && . ./.env && set +a
+   .venv/bin/python -m app.migrations status   # applied and pending files; exits 1 if any are pending
+   .venv/bin/python -m app.migrations apply    # runs pending files in order, one transaction each
+   ```
+
+   For a database whose migrations were applied by hand before this tracking existed, check its schema and
+   then run `baseline` once to record them without running them again. Run `status` after every pull that adds
+   a migration. The Alpha signup flow expects email confirmation to be disabled in Supabase Auth.
 3. Stop the test-mode API, then build and start the backend with its model and native libraries:
 
    ```bash
@@ -149,7 +159,7 @@ are recorded before implementation, and coverage is reported in CI. See the
 | --- | --- | --- |
 | Frontend | Vercel | Use `frontend/` as the project root and set `NEXT_PUBLIC_API_URL` to the API URL. |
 | Backend | Render | Use [`render.yaml`](render.yaml) and [`backend/Dockerfile`](backend/Dockerfile); set backend environment variables in Render. |
-| Accounts, data, and media | Supabase | Apply the migrations and configure Auth and the private storage bucket. |
+| Accounts, data, and media | Supabase | Run `python -m app.migrations apply` (then `status`) and configure Auth and the private storage bucket. |
 | AI feedback | Configured LLM provider | Set `LLM_PROVIDER`, `LLM_API_KEY`, and optionally `LLM_MODEL` on the backend. |
 | AI cost estimates | Backend config | Prices per model are in [`backend/app/llm_prices.json`](backend/app/llm_prices.json) (dollars per million tokens). Check them against current provider pricing; point `LLM_PRICES_FILE` at another file to override. |
 

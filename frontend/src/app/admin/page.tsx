@@ -25,12 +25,12 @@ export default function AdminPage() {
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h1 className="text-2xl font-bold">Analyses</h1>
-        <div className="flex gap-3 text-sm">
-          <Link href="/admin/moderation" className="underline">Usage and moderation</Link>
-          <Link href="/admin/faults" className="underline">Fault list</Link>
-          <Link href="/admin/grading" className="underline">Trainer grading</Link>
-          <Link href="/admin/metrics" className="underline">Hypothesis metrics</Link>
+        <h1 className="page-title">Analyses</h1>
+        <div className="flex flex-wrap gap-2 text-sm">
+          <Link href="/admin/moderation" className="btn btn-secondary btn-sm">Usage and moderation</Link>
+          <Link href="/admin/faults" className="btn btn-secondary btn-sm">Fault list</Link>
+          <Link href="/admin/grading" className="btn btn-secondary btn-sm">Trainer grading</Link>
+          <Link href="/admin/metrics" className="btn btn-secondary btn-sm">Hypothesis metrics</Link>
         </div>
       </div>
       {rows && <CostSummary token={getToken()} />}

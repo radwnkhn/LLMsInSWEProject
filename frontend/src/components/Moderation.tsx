@@ -10,7 +10,7 @@ import type { AdminUpload, ModerationEntry, RemovalReason, UsageReport } from "@
 
 const REASONS: [RemovalReason, string][] = [["off_topic", "Off-topic"], ["inappropriate", "Inappropriate"], ["other", "Other"]];
 const MAX_NOTE = 200;
-const field = "rounded-lg border border-zinc-300 px-2 py-1";
+const field = "field py-1.5";
 
 /** US-27: sign-ups and uploads per day for the chosen range. */
 export function UsageSection({ usage, start, end, onRange }: {
@@ -34,8 +34,8 @@ export function UsageSection({ usage, start, end, onRange }: {
   }
 
   return (
-    <section aria-label="Sign-ups and uploads" className="space-y-3 rounded-xl border border-zinc-200 p-4">
-      <h2 className="text-lg font-semibold">Sign-ups and uploads</h2>
+    <section aria-label="Sign-ups and uploads" className="space-y-3 card p-5">
+      <h2 className="section-title">Sign-ups and uploads</h2>
       <form onSubmit={show} className="flex flex-wrap items-end gap-3 text-sm">
         <div>
           <label htmlFor={fromId} className="block">From</label>
@@ -45,20 +45,20 @@ export function UsageSection({ usage, start, end, onRange }: {
           <label htmlFor={toId} className="block">To</label>
           <input id={toId} type="date" value={to} onChange={(e) => setTo(e.target.value)} className={field} />
         </div>
-        <button type="submit" className="rounded-lg border border-zinc-300 px-3 py-1 font-medium">Show</button>
+        <button type="submit" className="btn btn-secondary btn-sm">Show</button>
       </form>
       {usage && (
         <>
           <dl className="grid grid-cols-2 gap-3 text-sm">
-            <div><dt className="text-zinc-500">Total sign-ups</dt><dd className="text-lg font-semibold">{usage.totals.signups}</dd></div>
-            <div><dt className="text-zinc-500">Total uploads</dt><dd className="text-lg font-semibold">{usage.totals.uploads}</dd></div>
+            <div><dt className="text-zinc-500">Total sign-ups</dt><dd className="section-title">{usage.totals.signups}</dd></div>
+            <div><dt className="text-zinc-500">Total uploads</dt><dd className="section-title">{usage.totals.uploads}</dd></div>
           </dl>
           <p className="text-xs text-zinc-500">
             {usage.removals === 1 ? "1 upload" : `${usage.removals} uploads`} removed by moderators in this range.
             Days are in UTC.
           </p>
           <div className="max-h-80 overflow-y-auto">
-            <table className="w-full text-left text-sm">
+            <table className="data-table">
               <thead className="text-zinc-500"><tr><th className="py-1 pr-3">Day</th><th className="pr-3">Sign-ups</th><th>Uploads</th></tr></thead>
               <tbody>
                 {[...usage.days].reverse().map((d) => ( // newest day first
@@ -117,7 +117,7 @@ export function UploadsSection({ uploads, lift, onLift, onRemove }: {
   return (
     <section aria-label="Uploads" className="space-y-3">
       <div className="flex flex-wrap items-end justify-between gap-3">
-        <h2 className="text-lg font-semibold">Uploads</h2>
+        <h2 className="section-title">Uploads</h2>
         <div className="text-sm">
           <label htmlFor={liftId} className="mr-2">Lift</label>
           <select id={liftId} value={lift} onChange={(e) => onLift(e.target.value)} className={field}>
@@ -126,13 +126,13 @@ export function UploadsSection({ uploads, lift, onLift, onRemove }: {
           </select>
         </div>
       </div>
-      {uploads && uploads.length === 0 && <p className="text-sm text-zinc-600">No uploads in this range.</p>}
+      {uploads && uploads.length === 0 && <p className="muted">No uploads in this range.</p>}
       {uploads && uploads.length > 0 && (
-        <table className="w-full text-left text-sm">
+        <table className="data-table">
           <thead className="text-zinc-500"><tr><th className="py-1 pr-3">Upload</th><th className="pr-3">Owner</th><th /></tr></thead>
           <tbody>
             {uploads.map((u) => (
-              <tr key={u.upload_id} className="border-t border-zinc-200 align-top">
+              <tr key={u.upload_id} className="border-t border-black/[0.05] align-top">
                 <td className="py-2 pr-3">
                   <p className="font-medium">{u.lift_label}</p>
                   <p className="text-xs text-zinc-500">{formatDate(u.created_at)} · {u.status_label}</p>
@@ -141,7 +141,7 @@ export function UploadsSection({ uploads, lift, onLift, onRemove }: {
                 <td className="space-y-1 py-2 text-right">
                   {u.analysis_id && <Link href={`/admin/analyses/${u.analysis_id}`} className="block underline">Analysis</Link>}
                   <button type="button" onClick={() => setRemoving(u)}
-                    className="rounded-lg border border-red-300 px-2 py-1 font-medium text-red-800">Remove</button>
+                    className="btn btn-danger-ghost btn-sm">Remove</button>
                 </td>
               </tr>
             ))}
@@ -160,12 +160,12 @@ export function UploadsSection({ uploads, lift, onLift, onRemove }: {
 export function ModerationLog({ entries }: { entries: ModerationEntry[] | null }) {
   return (
     <section aria-label="Moderation log" className="space-y-2">
-      <h2 className="text-lg font-semibold">Moderation log</h2>
-      {entries && entries.length === 0 && <p className="text-sm text-zinc-600">No uploads have been removed.</p>}
+      <h2 className="section-title">Moderation log</h2>
+      {entries && entries.length === 0 && <p className="muted">No uploads have been removed.</p>}
       {entries && entries.length > 0 && (
         <ul className="space-y-2 text-sm">
           {entries.map((m) => (
-            <li key={m.id} className="rounded-lg border border-zinc-200 p-2">
+            <li key={m.id} className="rounded-xl border border-black/[0.06] bg-white p-3">
               <p className="font-medium">
                 {m.reason_label}{m.note ? `: ${m.note}` : ""}
               </p>

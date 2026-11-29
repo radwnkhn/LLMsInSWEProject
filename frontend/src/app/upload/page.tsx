@@ -13,8 +13,11 @@ function Upload() {
   const params = useSearchParams();
   const lift = params.get("lift");
   return (
-    <div className="space-y-6">
-      <h1 className="text-2xl font-bold">Check your form</h1>
+    <div className="space-y-7">
+      <header className="space-y-2">
+        <h1 className="page-title">Check your form</h1>
+        <p className="muted">Film a set, pick the lift, and get one measured fix with a cue for your next set.</p>
+      </header>
       <UploadForm
         initialLift={isLift(lift) ? lift : null}
         initialGuideOpen={params.get("guide") === "1"}

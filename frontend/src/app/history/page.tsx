@@ -14,9 +14,9 @@ export default function HistoryPage() {
     api.history(getToken()).then((r) => setItems(r.items)).catch(() => setError(true));
   }, []);
   return (
-    <div className="space-y-4">
-      <h1 className="text-2xl font-bold">Your uploads</h1>
-      {error && <p role="alert">Couldn&apos;t load your history.</p>}
+    <div className="space-y-6">
+      <h1 className="page-title">Your uploads</h1>
+      {error && <p role="alert" className="alert-error">Couldn&apos;t load your history.</p>}
       {items && <HistoryList items={items} onDelete={async (uploadId) => {
         await api.deleteUpload(uploadId, getToken());
         setItems((previous) => previous?.filter((item) => item.upload_id !== uploadId) ?? []);

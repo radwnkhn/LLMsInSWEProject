@@ -329,3 +329,12 @@ story("gym goer", "More lifts",
      "[integration] [e2e] An overhead press and a Romanian deadlift upload are analyzed end to end with a top fix, a cue, an annotated frame and a rep breakdown.",
      "[unit] [integration] Squat, deadlift and bench press behave exactly as before: the same measurements, faults, thresholds and results."],
     "analysis", milestone=BETA)
+story("admin", "Admin and trainer navigation",
+    "an Admin link in the navigation when my account is an admin (and a Grading link when it is a trainer)",
+    "I can reach the admin and grading pages without typing their URLs",
+    ["[unit] When an admin is signed in, the navigation shows an Admin link to /admin, marked as the current page on any /admin page.",
+     "[unit] When a trainer is signed in, the navigation shows a Grading link to /grading.",
+     "[unit] Regular lifters and signed-out visitors see no Admin or Grading link, and no role lookup is made while signed out.",
+     "[unit] If the role lookup fails (for example an expired session), the normal links stay and no role link is shown; the admin and trainer pages still check access themselves."],
+    "admin", milestone=BETA,
+    notes="The role comes from the existing GET /auth/me endpoint (Supabase app_metadata.role), looked up once per session.")

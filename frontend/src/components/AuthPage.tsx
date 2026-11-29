@@ -20,11 +20,20 @@ export function AuthPage({ mode }: { mode: "login" | "signup" }) {
   }
 
   return (
-    <div className="space-y-6">
-      <h1 className="text-2xl font-bold">{mode === "signup" ? "Create your account" : "Log in"}</h1>
-      {mode === "login" && params.get("deleted") === "1" && <p role="status" className="rounded-lg bg-emerald-50 p-3 text-sm text-emerald-800">Your account was deleted.</p>}
-      <AuthForm mode={mode} submit={mode === "signup" ? api.signup : api.login} onSuccess={done} />
-      <p className="text-sm text-zinc-600">
+    <div className="mx-auto max-w-sm space-y-6 pt-4 sm:pt-10">
+      <div className="space-y-3 text-center">
+        <span className="badge bg-ink text-volt-400">
+          <span aria-hidden="true" className="size-1.5 rounded-full bg-volt-400" />
+          AI form coach
+        </span>
+        <h1 className="page-title">{mode === "signup" ? "Create your account" : "Log in"}</h1>
+        <p className="muted">One fix and one cue per set, backed by measurements from your video.</p>
+      </div>
+      {mode === "login" && params.get("deleted") === "1" && <p role="status" className="alert-ok">Your account was deleted.</p>}
+      <div className="card p-5 sm:p-6">
+        <AuthForm mode={mode} submit={mode === "signup" ? api.signup : api.login} onSuccess={done} />
+      </div>
+      <p className="muted text-center">
         {mode === "signup"
           ? <>Already have an account? <Link href="/login" className="underline">Log in</Link></>
           : <>New here? <Link href="/signup" className="underline">Create an account</Link></>}

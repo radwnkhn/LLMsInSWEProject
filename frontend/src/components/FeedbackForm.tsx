@@ -32,12 +32,12 @@ export function FeedbackForm({ initial, onSubmit, showCueQuestion = true }: Prop
   }
 
   return (
-    <form onSubmit={submit} className="space-y-3 rounded-xl border border-zinc-200 p-4">
+    <form onSubmit={submit} className="card space-y-5 p-5">
       <fieldset role="radiogroup" aria-label="How helpful was this feedback?">
-        <legend className="text-sm font-medium">How helpful was this feedback?</legend>
-        <div className="mt-2 flex gap-2">
+        <legend className="field-label">How helpful was this feedback?</legend>
+        <div className="mt-2.5 grid grid-cols-5 gap-2">
           {[1, 2, 3, 4, 5].map((n) => (
-            <label key={n} className="flex items-center gap-1 text-sm">
+            <label key={n} className="tile justify-center px-2 py-2.5 tabular-nums has-[:checked]:border-ink has-[:checked]:bg-ink has-[:checked]:text-white">
               <input type="radio" name="rating" value={String(n)} checked={rating === n} onChange={() => setRating(n)} />
               {n}
             </label>
@@ -46,10 +46,10 @@ export function FeedbackForm({ initial, onSubmit, showCueQuestion = true }: Prop
       </fieldset>
       {showCueQuestion && (
         <fieldset role="radiogroup" aria-label="Did you try the cue?">
-          <legend className="text-sm font-medium">Did you try the cue?</legend>
-          <div className="mt-2 flex gap-3">
+          <legend className="field-label">Did you try the cue?</legend>
+          <div className="mt-2.5 flex flex-wrap gap-2">
             {TRIED.map((t) => (
-              <label key={t.value} className="flex items-center gap-1 text-sm">
+              <label key={t.value} className="tile px-3 py-2 has-[:checked]:border-ink has-[:checked]:bg-ink has-[:checked]:text-white">
                 <input type="radio" name="tried_cue" value={t.value} checked={tried === t.value} onChange={() => setTried(t.value)} />
                 {t.label}
               </label>
@@ -58,11 +58,11 @@ export function FeedbackForm({ initial, onSubmit, showCueQuestion = true }: Prop
         </fieldset>
       )}
       <button type="submit" disabled={rating === null && (!showCueQuestion || tried === null)}
-        className="rounded-lg bg-zinc-900 px-4 py-2 text-sm font-semibold text-white disabled:opacity-40">
+        className="btn btn-primary">
         {initial ? "Update feedback" : "Send feedback"}
       </button>
-      {sent && <p className="text-sm text-emerald-700">Thanks for the feedback!</p>}
-      {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
+      {sent && <p className="alert-ok">Thanks for the feedback!</p>}
+      {error && <p role="alert" className="alert-error">{error}</p>}
     </form>
   );
 }

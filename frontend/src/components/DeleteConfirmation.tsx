@@ -59,24 +59,24 @@ export function DeleteConfirmation({ kind, onConfirm, onClose, title, descriptio
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink/50 p-4 backdrop-blur-sm">
       <div role="dialog" aria-modal="true" aria-labelledby={titleId} aria-describedby={descriptionId}
-        onKeyDown={onKeyDown} className="w-full max-w-md space-y-4 rounded-xl bg-white p-5 shadow-xl">
-        <h2 id={titleId} className="text-xl font-bold">
+        onKeyDown={onKeyDown} className="w-full max-w-md space-y-4 rounded-3xl bg-white p-6 shadow-2xl ring-1 ring-black/5">
+        <h2 id={titleId} className="text-xl font-semibold tracking-tight">
           {title ?? (kind === "account" ? "Delete your account?" : "Delete this upload?")}
         </h2>
-        <p id={descriptionId} className="text-sm text-zinc-700">
+        <p id={descriptionId} className="text-sm leading-relaxed text-zinc-600">
           {description ?? (kind === "account"
             ? "This permanently removes your account and all your uploads, videos, frames, measurements and AI feedback. This cannot be undone."
             : "This permanently removes this video, frames, measurements and AI feedback, including any retried analyses. This cannot be undone.")}
         </p>
         {children}
-        {error && <p role="alert" className="rounded-lg bg-red-50 p-3 text-sm text-red-800">{error}</p>}
-        <div className="flex flex-wrap justify-end gap-3">
+        {error && <p role="alert" className="alert-error">{error}</p>}
+        <div className="flex flex-wrap justify-end gap-2.5 pt-1">
           <button ref={cancel} type="button" disabled={pending} onClick={onClose}
-            className="rounded-lg border border-zinc-300 px-4 py-2 text-sm font-semibold disabled:opacity-40">Cancel</button>
+            className="btn btn-secondary">Cancel</button>
           <button type="button" disabled={pending || confirmDisabled} onClick={() => void confirm()}
-            className="rounded-lg bg-red-700 px-4 py-2 text-sm font-semibold text-white disabled:opacity-40">
+            className="btn btn-danger">
             {pending ? (pendingLabel ?? "Deleting…") : (confirmLabel ?? (kind === "account" ? "Delete account" : "Delete upload"))}
           </button>
         </div>

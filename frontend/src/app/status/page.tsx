@@ -11,9 +11,9 @@ export default function StatusPage() {
     api.health().then((r) => setState(r.status)).catch(() => setState("unreachable"));
   }, []);
   return (
-    <div className="space-y-2">
-      <h1 className="text-2xl font-bold">Status</h1>
-      <p role="status">Backend: {state}</p>
+    <div className="space-y-4">
+      <h1 className="page-title">Status</h1>
+      <p role="status" className="card p-5 text-sm font-medium">Backend: {state}</p>
     </div>
   );
 }

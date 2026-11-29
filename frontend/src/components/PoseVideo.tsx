@@ -68,19 +68,19 @@ export function PoseVideo({ src, overlay, videoRef, startTime }: {
   }, [overlay, showOverlay, src, videoRef]);
 
   return (
-    <section aria-label="Your video" className="space-y-2">
-      {available && <label className="flex w-fit items-center gap-2 text-sm font-medium">
+    <section aria-label="Your video" className="space-y-2.5">
+      {available && <label className="tile w-fit py-2">
         <input type="checkbox" checked={showOverlay} onChange={(event) => setShowOverlay(event.target.checked)}
-          className="accent-zinc-900" />
+          />
         Show pose overlay
       </label>}
-      <div className="relative overflow-hidden rounded-xl bg-black">
+      <div className="relative overflow-hidden rounded-2xl bg-black shadow-lg ring-1 ring-black/10">
         <video ref={videoRef} src={src} controls playsInline preload="metadata" className="block h-auto w-full object-contain"
           onLoadedMetadata={(event) => { if (startTime !== undefined) event.currentTarget.currentTime = startTime; }} />
         {available && showOverlay && <canvas ref={canvasRef} role="img" aria-label="Pose skeleton overlay"
           className="pointer-events-none absolute inset-0 h-full w-full" />}
       </div>
-      {available && <p className="text-xs text-zinc-600">Points mark visible joints; lines connect them as the video plays.</p>}
+      {available && <p className="text-xs text-zinc-500">Points mark visible joints; lines connect them as the video plays.</p>}
     </section>
   );
 }

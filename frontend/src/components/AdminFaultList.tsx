@@ -38,7 +38,7 @@ function thresholdError(fault: AdminFault, value: string): string | null {
   return null;
 }
 
-const input = "w-full rounded-lg border border-zinc-300 px-2 py-1";
+const input = "w-full field py-1.5";
 
 /** A label tied to its control by id, so the control's accessible name is just the label. */
 function Field({ label, className = "text-sm", children }: {
@@ -52,7 +52,7 @@ function Field({ label, className = "text-sm", children }: {
     </div>
   );
 }
-const button = "rounded-lg border border-zinc-300 px-2 py-1 text-sm font-medium";
+const button = "btn btn-secondary btn-sm";
 
 function EditFault({ fault, token, onSaved, onCancel }: {
   fault: AdminFault; token: string | null; onSaved: (f: AdminFault, thresholdChanged: boolean) => void; onCancel: () => void;
@@ -102,7 +102,7 @@ function EditFault({ fault, token, onSaved, onCancel }: {
       )}</Field>
       {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
       <div className="flex gap-2">
-        <button type="submit" disabled={saving} className={`${button} bg-zinc-900 text-white`}>Save</button>
+        <button type="submit" disabled={saving} className="btn btn-primary btn-sm">Save</button>
         <button type="button" onClick={onCancel} className={button}>Cancel</button>
       </div>
     </form>
@@ -129,7 +129,7 @@ function FaultRow({ fault, token, onChange }: {
   }
 
   return (
-    <tr className={`border-t border-zinc-200 align-top ${fault.enabled ? "" : "text-zinc-500"}`}>
+    <tr className={`border-t border-black/[0.05] align-top ${fault.enabled ? "" : "text-zinc-500"}`}>
       <td className="space-y-2 py-2 pr-3">
         {editing ? (
           <EditFault fault={fault} token={token} onCancel={() => setEditing(false)}
@@ -141,8 +141,8 @@ function FaultRow({ fault, token, onChange }: {
           </div>
         )}
         <div className="flex flex-wrap items-center gap-2">
-          <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${fault.enabled
-            ? "bg-green-100 text-green-800" : "bg-zinc-200 text-zinc-700"}`}>{fault.enabled ? "Enabled" : "Disabled"}</span>
+          <span className={`badge ${fault.enabled
+            ? "bg-volt-200 text-volt-700" : "bg-black/[0.05] text-zinc-600"}`}>{fault.enabled ? "Enabled" : "Disabled"}</span>
           {!editing && <button type="button" onClick={() => setEditing(true)} className={button}>Edit</button>}
           <button type="button" onClick={() => void toggle()} disabled={busy} className={button}>
             {fault.enabled ? "Disable" : "Enable"}
@@ -167,9 +167,9 @@ function LiftFaults({ group, token, onChange }: {
 }) {
   return (
     <section aria-label={`${group.lift_label} faults`} className="space-y-2">
-      <h2 className="text-lg font-semibold">{group.lift_label}</h2>
+      <h2 className="section-title">{group.lift_label}</h2>
       <div className="overflow-x-auto">
-        <table className="w-full text-left text-sm">
+        <table className="data-table">
           <thead className="text-zinc-500">
             <tr><th className="py-1 pr-3">Fault</th><th className="pr-3">Category</th><th>Measurement</th></tr>
           </thead>
@@ -224,9 +224,9 @@ function AddFault({ lifts, token, onAdded }: { lifts: AdminFaultLift[]; token: s
   }
 
   return (
-    <section aria-label="Add a fault" className="space-y-3 rounded-xl border border-zinc-200 p-4">
-      <h2 className="text-lg font-semibold">Add a fault</h2>
-      <p className="text-sm text-zinc-600">
+    <section aria-label="Add a fault" className="space-y-3 card p-5">
+      <h2 className="section-title">Add a fault</h2>
+      <p className="muted">
         New faults must use a measurement the app already computes, so every fault the AI reports can be checked.
       </p>
       <form onSubmit={(e) => void add(e)} className="grid gap-3 sm:grid-cols-2" noValidate>
@@ -267,7 +267,7 @@ function AddFault({ lifts, token, onAdded }: { lifts: AdminFaultLift[]; token: s
         )}</Field>
         {error && <p role="alert" className="text-sm text-red-700 sm:col-span-2">{error}</p>}
         <div className="sm:col-span-2">
-          <button type="submit" disabled={saving} className={`${button} bg-zinc-900 text-white`}>Add fault</button>
+          <button type="submit" disabled={saving} className="btn btn-primary btn-sm">Add fault</button>
         </div>
       </form>
     </section>
@@ -288,18 +288,18 @@ function ThresholdLog({ token, version }: { token: string | null; version: numbe
 
   return (
     <section aria-label="Threshold changes" className="space-y-2">
-      <h2 className="text-lg font-semibold">Threshold changes</h2>
+      <h2 className="section-title">Threshold changes</h2>
       {failed && <p className="text-sm text-red-700">Couldn&apos;t load the threshold changes. Please refresh to try again.</p>}
-      {items && items.length === 0 && <p className="text-sm text-zinc-600">No threshold changes yet.</p>}
+      {items && items.length === 0 && <p className="muted">No threshold changes yet.</p>}
       {items && items.length > 0 && (
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-sm">
+          <table className="data-table">
             <thead className="text-zinc-500">
               <tr><th className="py-1 pr-3">Fault</th><th className="pr-3">Change</th><th>Who and when</th></tr>
             </thead>
             <tbody>
               {items.map((c, i) => (
-                <tr key={`${c.changed_at}-${i}`} className="border-t border-zinc-200 align-top">
+                <tr key={`${c.changed_at}-${i}`} className="border-t border-black/[0.05] align-top">
                   <td className="py-2 pr-3">
                     <p className="font-medium">{c.fault_name}</p>
                     <p className="text-xs text-zinc-500">{c.lift_label}</p>
@@ -337,7 +337,7 @@ export function AdminFaultList({ initial, token }: { initial: AdminFaultLift[]; 
 
   return (
     <div className="space-y-6">
-      <p className="text-sm text-zinc-600">
+      <p className="muted">
         Disabled faults are no longer offered to the AI, and replies that cite them are sent back for correction.
         Changes, including new thresholds, apply to new analyses; earlier results keep the faults they reported.
       </p>

@@ -38,12 +38,12 @@ function FailedAnalysis({ onRetry }: { onRetry?: () => Promise<void> }) {
   }
 
   return (
-    <div role="alert" className="space-y-2 rounded-xl bg-red-50 p-4 text-red-800">
+    <div role="alert" className="space-y-3 rounded-2xl border border-red-200 bg-red-50 p-5 text-red-800">
       <p>Something went wrong analyzing this video.</p>
       {error && <p>{error}</p>}
       {onRetry ? (
         <button type="button" disabled={retrying} onClick={() => void retry()}
-          className="rounded-lg bg-red-800 px-4 py-2 font-semibold text-white disabled:opacity-40">
+          className="btn btn-danger">
           {retrying ? "Retrying…" : "Retry"}
         </button>
       ) : <Link href="/upload" className="font-semibold underline">Upload again</Link>}
@@ -52,35 +52,35 @@ function FailedAnalysis({ onRetry }: { onRetry?: () => Promise<void> }) {
 }
 
 function SafetyLabel() {
-  return <span className="rounded-full bg-red-100 px-2 py-0.5 text-xs font-semibold text-red-800">Safety issue</span>;
+  return <span className="badge bg-red-500 text-white shadow-sm">Safety issue</span>;
 }
 
 function TopFix({ fix, cue }: { fix: FaultView; cue: string | null }) {
   const titleId = useId();
   return (
-    <section aria-labelledby={titleId} className="space-y-2 rounded-xl border-2 border-zinc-900 p-4">
-      <div className="flex items-center gap-2">
-        <h2 id={titleId} aria-label="Top fix" className="text-sm font-semibold uppercase tracking-wide text-zinc-500">Top correction</h2>
+    <section aria-labelledby={titleId} className="hero-card space-y-4">
+      <div className="relative flex items-center gap-2">
+        <h2 id={titleId} aria-label="Top fix" className="eyebrow text-volt-400">Top correction</h2>
         {fix.safety && <SafetyLabel />}
       </div>
-      <p className="text-xl font-bold">{fix.title}</p>
-      {fix.observation && <section aria-label="Set feedback">
-        <h3 className="text-sm font-semibold">What we observed</h3>
-        <p className="text-sm text-zinc-700">{fix.observation}</p>
-        <p className="text-sm text-zinc-600">Affected reps {fix.reps.join(", ")}</p>
+      <p className="relative text-2xl leading-tight font-semibold tracking-tight">{fix.title}</p>
+      {fix.observation && <section aria-label="Set feedback" className="relative space-y-1.5 text-zinc-300">
+        <h3 className="eyebrow text-zinc-400">What we observed</h3>
+        <p className="text-[0.95rem] leading-relaxed text-zinc-100">{fix.observation}</p>
+        <p className="flex flex-wrap items-center gap-1.5 text-xs text-zinc-400">Affected reps {fix.reps.map((rep) => <span key={rep} className="badge bg-white/10 text-white tabular-nums">{rep}</span>)}</p>
         <FaultEvidence evidence={fix.evidence} />
       </section>}
-      {!!fix.corrections?.length && <div>
-        <h3 className="text-sm font-semibold">What to change</h3>
-        {fix.corrections.map((item) => <p key={item} className="text-sm text-zinc-700">{item}</p>)}
+      {!!fix.corrections?.length && <div className="relative space-y-1.5">
+        <h3 className="eyebrow text-zinc-400">What to change</h3>
+        {fix.corrections.map((item) => <p key={item} className="flex gap-2.5 text-sm leading-relaxed text-zinc-200"><span aria-hidden="true" className="mt-2 size-1.5 shrink-0 rounded-full bg-volt-400" />{item}</p>)}
       </div>}
       {cue && (
-        <div className="rounded-lg bg-zinc-900 px-3 py-2 text-white">
-          <h3 className="text-sm font-semibold">Next-set cue</h3>
-          <p className="font-medium" aria-label="Cue for your next set">{cue}</p>
+        <div className="relative rounded-2xl bg-volt-400 px-4 py-3 text-ink shadow-[0_10px_30px_-12px_rgb(200_245_59/0.8)]">
+          <h3 className="eyebrow text-ink/60">Next-set cue</h3>
+          <p className="mt-0.5 text-base font-semibold" aria-label="Cue for your next set">{cue}</p>
         </div>
       )}
-      {!fix.observation && <FaultEvidence evidence={fix.evidence} />}
+      {!fix.observation && <div className="relative text-zinc-300"><FaultEvidence evidence={fix.evidence} /></div>}
     </section>
   );
 }
@@ -106,29 +106,29 @@ export function ResultsView({ result, onFeedback, onPreviousCueAnswer, onRetry }
   const unanalyzable = result.final_status === "unanalyzable";
   return (
     <div className="space-y-6">
-      <header>
-        <h1 className="text-2xl font-bold">{result.lift_label}</h1>
-        {!unanalyzable && result.rep_count !== null && <p className="text-sm text-zinc-600">{result.rep_count} reps</p>}
+      <header className="space-y-1.5">
+        <h1 className="page-title">{result.lift_label}</h1>
+        {!unanalyzable && result.rep_count !== null && <p className="badge bg-ink text-white tabular-nums">{result.rep_count} reps</p>}
         {!unanalyzable && result.measurement_quality && <p className="text-xs text-zinc-500">Rep count and form measurements are estimates from video pose tracking.</p>}
-        {!unanalyzable && result.measurement_quality?.notes.map((note) => <p key={note} className="text-sm text-amber-800">{note}</p>)}
+        {!unanalyzable && result.measurement_quality?.notes.map((note) => <p key={note} className="alert-warn">{note}</p>)}
       </header>
 
       {result.professional_message && (
-        <aside role="note" aria-label="See a professional" className="rounded-xl bg-amber-50 p-4 text-sm text-amber-900">
+        <aside role="note" aria-label="See a professional" className="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
           {result.professional_message}
         </aside>
       )}
 
       {unanalyzable && (
-        <section className="space-y-3 rounded-xl bg-zinc-100 p-4">
-          <h2 className="text-lg font-semibold">{result.unanalyzable_reason}</h2>
-          <p className="text-sm text-zinc-700">Check the filming tips and record the set again.</p>
+        <section className="card space-y-3 p-5">
+          <h2 className="section-title">{result.unanalyzable_reason}</h2>
+          <p className="muted">Check the filming tips and record the set again.</p>
           <Link href={`/upload?lift=${result.lift}&guide=1`}
-            className="inline-block rounded-lg bg-zinc-900 px-4 py-2 font-semibold text-white">Refilm</Link>
+            className="btn btn-primary">Refilm</Link>
         </section>
       )}
 
-      {result.fallback_note && <p className="rounded-xl bg-zinc-100 p-4 text-sm">{result.fallback_note}</p>}
+      {result.fallback_note && <p className="panel p-4 text-sm">{result.fallback_note}</p>}
 
       {result.previous_cue_prompt && (
         <PreviousCuePrompt prompt={result.previous_cue_prompt} onAnswer={onPreviousCueAnswer ?? (async () => {})} />
@@ -136,11 +136,11 @@ export function ResultsView({ result, onFeedback, onPreviousCueAnswer, onRetry }
 
       {result.top_fix && <TopFix fix={result.top_fix} cue={result.cue} />}
       {result.no_major_issues && (
-        <div className="rounded-xl bg-emerald-50 p-4 text-emerald-800">
-          <p className="font-semibold">No major issues found</p>
-          <p className="text-sm">The checks this video supported found no faults.</p>
+        <div className="rounded-2xl border border-volt-400/60 bg-volt-200/50 p-5 text-ink">
+          <p className="text-lg font-semibold tracking-tight">No major issues found</p>
+          <p className="text-sm text-zinc-700">The checks this video supported found no faults.</p>
           {result.not_measured.length > 0 && (
-            <p className="mt-1 text-sm">
+            <p className="mt-1 text-sm text-zinc-700">
               {result.not_measured.length === 1
                 ? "1 check couldn't be run from this video, so it isn't covered."
                 : `${result.not_measured.length} checks couldn't be run from this video, so they aren't covered.`}
@@ -151,7 +151,7 @@ export function ResultsView({ result, onFeedback, onPreviousCueAnswer, onRetry }
       )}
       {result.video_url && !unanalyzable && (
         <div className="space-y-2">
-          {result.analysis_range && <p className="text-sm text-zinc-600">Analyzed {result.analysis_range.start_time.toFixed(1)}–{result.analysis_range.end_time.toFixed(1)}s. Feedback times refer to your full video.</p>}
+          {result.analysis_range && <p className="muted">Analyzed {result.analysis_range.start_time.toFixed(1)}–{result.analysis_range.end_time.toFixed(1)}s. Feedback times refer to your full video.</p>}
           <PoseVideo videoRef={videoRef} src={result.video_url} overlay={result.pose_overlay}
             startTime={result.analysis_range?.start_time} />
         </div>
@@ -160,7 +160,7 @@ export function ResultsView({ result, onFeedback, onPreviousCueAnswer, onRetry }
       {result.annotated_frame && <AnnotatedFrame frame={result.annotated_frame} onPlayFrom={(t) => seek(t, true)} />}
       {result.rep_breakdown && <RepBreakdown breakdown={result.rep_breakdown} onSeek={(t) => seek(t, false)} />}
       <NotMeasured items={result.not_measured} />
-      {!unanalyzable && <Link href="/history" className="inline-block text-sm font-medium underline">Compare with a past upload (optional)</Link>}
+      {!unanalyzable && <Link href="/history" className="btn btn-secondary btn-sm">Compare with a past upload (optional)</Link>}
 
       <FeedbackForm initial={result.feedback} onSubmit={onFeedback} showCueQuestion={Boolean(result.cue)} />
     </div>
