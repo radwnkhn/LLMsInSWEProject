@@ -224,7 +224,8 @@ As a **gym goer**, I want to see the single most important thing to fix and one 
 #### Acceptance criteria
 - [ ] [unit] The results screen shows exactly one Top Fix, in plain language (e.g. "Hips rise before your shoulders").
 - [ ] [unit] Exactly one cue is shown with the top fix, 12 words or fewer.
-- [ ] [unit] Other validated faults appear only under a collapsed "See more" section.
+- [ ] [unit] Other validated faults are visible in a separate "Other feedback" section, with the main fix and cue still prioritized.
+- [ ] [unit] The validated explanation is shown even if there is no top fault; available per-rep measurements use plain labels and identify missing values.
 - [ ] [unit] If no faults pass validation, the screen says "No major issues found".
 - [ ] [integration] The top fix and cue shown are exactly the ones in the validated output.
 
@@ -242,6 +243,8 @@ As a **gym goer**, I want to see the exact rep and frame where the problem happe
 - [ ] [unit] The tracked skeleton and the measurement label (e.g. "Torso +14°") are drawn on the frame.
 - [ ] [unit] The rep number, timestamp and measurement on the frame equal the stored values.
 - [ ] [e2e] Tapping the frame plays the video from the start of that rep.
+- [ ] [unit] [integration] [e2e] New analyses save visible joint points and connections so a skeleton can be shown over the video during playback and seeking, with an on/off control.
+- [ ] [unit] Uncertain or missing landmarks do not draw misleading body parts, and the overlay clears through missing-person frames and outside its measured timeline.
 
 ---
 
@@ -255,7 +258,7 @@ As a **gym goer**, I want a rep-by-rep breakdown of my set, so that I can see wh
 #### Acceptance criteria
 - [ ] [unit] One row is shown per measured rep, in order, and the row count equals the measured rep count.
 - [ ] [unit] Each row shows "Clean" or the validated fault(s) on that rep.
-- [ ] [unit] If faults appear only in the last third of the reps, a note says form broke down late in the set, likely from fatigue.
+- [ ] [unit] If findings appear only in the last third of the reps, a note identifies where they occurred.
 - [ ] [e2e] Tapping a rep row jumps the video to that rep.
 
 ---
@@ -332,6 +335,7 @@ As a **gym goer**, I want to see my past uploads and their feedback, so that I c
 - [ ] [unit] History can be filtered by lift.
 - [ ] [unit] Unanalyzable and fallback results appear in history with their status.
 - [ ] [e2e] Tapping an entry opens its full results.
+- [ ] [unit] [e2e] A single upload has a clear "View feedback" action and opens its own feedback without another upload. Comparison controls appear only after choosing "Compare uploads".
 
 ---
 

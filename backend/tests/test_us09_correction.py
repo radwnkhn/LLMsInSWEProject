@@ -1,7 +1,6 @@
 """US-09: Automatic correction and safe fallback. (Fallback note on screen: frontend/e2e/us09-fallback.spec.ts.)"""
 import json
 
-import numpy as np
 from fastapi.testclient import TestClient
 
 from app.correction import MAX_ATTEMPTS, run_correction_loop
@@ -10,7 +9,7 @@ from app.main import create_app
 from app.pipeline import analyze_set
 from app.results import FALLBACK_NOTE, build_result_view
 from app.services import build_test_services
-from app.testing.fakes import FailingLLM, ScriptedLLM, SequenceLLM
+from app.testing.fakes import FailingLLM, ScriptedLLM, SequenceLLM, synthetic_image
 from app.testing.synthetic import squat
 from tests.helpers import coach_output, context_for, signup, upload_ok
 
@@ -119,7 +118,7 @@ def test_us09_pass_on_second_attempt_stops_there():
 def test_us09_fallback_result_has_measurements_but_no_ai_text():
     llm = ScriptedLLM(["not json"] * 3)
     outcome = analyze_set(squat(5, torso_bump={4: 25, 5: 25}), "squat", note=None, llm=llm, fps=30,
-                          frame_loader=lambda i: np.zeros((360, 640, 3), np.uint8))
+                          frame_loader=synthetic_image)
     assert outcome.final_status == "fallback"
     view = build_result_view(outcome, note=None)
     assert view["fallback_note"] == FALLBACK_NOTE

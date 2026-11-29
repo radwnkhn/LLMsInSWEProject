@@ -14,7 +14,7 @@ video does not support a reliable assessment, Alibi explains what could not be m
   video with guidance on camera placement.
 - Follow analysis progress, view results, and retry a failed analysis using the saved video.
 - Preview an upload and optionally choose a start and end time for analysis while keeping the full video.
-- Review measured reps, annotated frames, and coaching feedback.
+- Review coaching explanations, measured reps, annotated frames, and a pose skeleton over your video.
 - Browse your history and compare completed sets of the same lift.
 - Rate feedback and delete individual uploads or your account.
 - As an admin, review analyses and validation attempts and manage the lift fault catalog.
@@ -127,6 +127,16 @@ docker run --rm alibi-api python scripts/check_pose_runtime.py
 Automated application tests mock the LLM; CI does not call a real provider. Database migration
 and access-policy tests require `TEST_DATABASE_URL` pointing to a disposable Postgres database.
 The container check runs real pose inference without application credentials.
+
+Before a release, run the local real-video regression from `backend/` with the backend virtual
+environment active. It writes a pass/fail report using the private originals and human-reviewed labels.
+
+```bash
+python -m tests.real_video_regression
+```
+
+See the [fixture instructions](backend/tests/fixtures/labeled_videos/README.md) for label review,
+report locations, and the optional live coaching check.
 
 Development follows test-driven development: acceptance criteria map to tests, failing tests
 are recorded before implementation, and coverage is reported in CI. See the

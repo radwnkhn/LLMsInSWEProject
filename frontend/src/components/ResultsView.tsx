@@ -6,8 +6,10 @@ import { useId, useRef, useState } from "react";
 import { AnnotatedFrame } from "@/components/AnnotatedFrame";
 import { AnalysisProgress } from "@/components/AnalysisProgress";
 import { FeedbackForm } from "@/components/FeedbackForm";
+import { FeedbackDetails, FaultEvidence } from "@/components/FeedbackDetails";
 import { NotMeasured } from "@/components/NotMeasured";
 import { PreviousCuePrompt } from "@/components/PreviousCuePrompt";
+import { PoseVideo } from "@/components/PoseVideo";
 import { RepBreakdown } from "@/components/RepBreakdown";
 import type { AnalysisResult, FaultView, FeedbackAnswer, TriedCue } from "@/lib/types";
 
@@ -53,42 +55,33 @@ function SafetyLabel() {
   return <span className="rounded-full bg-red-100 px-2 py-0.5 text-xs font-semibold text-red-800">Safety issue</span>;
 }
 
-function TopFix({ fix, cue, explanation }: { fix: FaultView; cue: string | null; explanation: string | null }) {
+function TopFix({ fix, cue }: { fix: FaultView; cue: string | null }) {
   const titleId = useId();
   return (
     <section aria-labelledby={titleId} className="space-y-2 rounded-xl border-2 border-zinc-900 p-4">
       <div className="flex items-center gap-2">
-        <h2 id={titleId} className="text-sm font-semibold uppercase tracking-wide text-zinc-500">Top fix</h2>
+        <h2 id={titleId} aria-label="Top fix" className="text-sm font-semibold uppercase tracking-wide text-zinc-500">Top correction</h2>
         {fix.safety && <SafetyLabel />}
       </div>
       <p className="text-xl font-bold">{fix.title}</p>
+      {fix.observation && <section aria-label="Set feedback">
+        <h3 className="text-sm font-semibold">What we observed</h3>
+        <p className="text-sm text-zinc-700">{fix.observation}</p>
+        <p className="text-sm text-zinc-600">Affected reps {fix.reps.join(", ")}</p>
+        <FaultEvidence evidence={fix.evidence} />
+      </section>}
+      {!!fix.corrections?.length && <div>
+        <h3 className="text-sm font-semibold">What to change</h3>
+        {fix.corrections.map((item) => <p key={item} className="text-sm text-zinc-700">{item}</p>)}
+      </div>}
       {cue && (
-        <p className="rounded-lg bg-zinc-900 px-3 py-2 font-medium text-white" aria-label="Cue for your next set">{cue}</p>
+        <div className="rounded-lg bg-zinc-900 px-3 py-2 text-white">
+          <h3 className="text-sm font-semibold">Next-set cue</h3>
+          <p className="font-medium" aria-label="Cue for your next set">{cue}</p>
+        </div>
       )}
-      {explanation && <p className="text-sm text-zinc-700">{explanation}</p>}
+      {!fix.observation && <FaultEvidence evidence={fix.evidence} />}
     </section>
-  );
-}
-
-function SeeMore({ faults }: { faults: FaultView[] }) {
-  const [open, setOpen] = useState(false);
-  const listId = useId();
-  return (
-    <div>
-      <button type="button" aria-expanded={open} aria-controls={listId} onClick={() => setOpen(!open)}
-        className="text-sm font-medium underline">See more</button>
-      {open && (
-        <ul id={listId} className="mt-2 space-y-1 text-sm">
-          {faults.map((f) => (
-            <li key={f.fault_id} className="flex items-center gap-2">
-              <span>{f.title}</span>
-              <span className="text-zinc-500">reps {f.reps.join(", ")}</span>
-              {f.safety && <SafetyLabel />}
-            </li>
-          ))}
-        </ul>
-      )}
-    </div>
   );
 }
 
@@ -119,7 +112,6 @@ export function ResultsView({ result, onFeedback, onPreviousCueAnswer, onRetry }
         {!unanalyzable && result.measurement_quality && <p className="text-xs text-zinc-500">Rep count and form measurements are estimates from video pose tracking.</p>}
         {!unanalyzable && result.measurement_quality?.notes.map((note) => <p key={note} className="text-sm text-amber-800">{note}</p>)}
       </header>
-      {!unanalyzable && <Link href="/history" className="inline-block text-sm font-medium underline">Compare with a past upload</Link>}
 
       {result.professional_message && (
         <aside role="note" aria-label="See a professional" className="rounded-xl bg-amber-50 p-4 text-sm text-amber-900">
@@ -142,10 +134,11 @@ export function ResultsView({ result, onFeedback, onPreviousCueAnswer, onRetry }
         <PreviousCuePrompt prompt={result.previous_cue_prompt} onAnswer={onPreviousCueAnswer ?? (async () => {})} />
       )}
 
-      {result.top_fix && <TopFix fix={result.top_fix} cue={result.cue} explanation={result.explanation} />}
+      {result.top_fix && <TopFix fix={result.top_fix} cue={result.cue} />}
       {result.no_major_issues && (
         <div className="rounded-xl bg-emerald-50 p-4 text-emerald-800">
           <p className="font-semibold">No major issues found</p>
+          <p className="text-sm">The checks this video supported found no faults.</p>
           {result.not_measured.length > 0 && (
             <p className="mt-1 text-sm">
               {result.not_measured.length === 1
@@ -156,18 +149,18 @@ export function ResultsView({ result, onFeedback, onPreviousCueAnswer, onRetry }
           )}
         </div>
       )}
-      {result.other_faults.length > 0 && <SeeMore faults={result.other_faults} />}
-
       {result.video_url && !unanalyzable && (
         <div className="space-y-2">
           {result.analysis_range && <p className="text-sm text-zinc-600">Analyzed {result.analysis_range.start_time.toFixed(1)}–{result.analysis_range.end_time.toFixed(1)}s. Feedback times refer to your full video.</p>}
-          <video ref={videoRef} src={result.video_url} controls playsInline preload="metadata" className="w-full rounded-xl bg-black"
-            onLoadedMetadata={() => { if (videoRef.current && result.analysis_range) videoRef.current.currentTime = result.analysis_range.start_time; }} />
+          <PoseVideo videoRef={videoRef} src={result.video_url} overlay={result.pose_overlay}
+            startTime={result.analysis_range?.start_time} />
         </div>
       )}
+      <FeedbackDetails result={result} />
       {result.annotated_frame && <AnnotatedFrame frame={result.annotated_frame} onPlayFrom={(t) => seek(t, true)} />}
       {result.rep_breakdown && <RepBreakdown breakdown={result.rep_breakdown} onSeek={(t) => seek(t, false)} />}
       <NotMeasured items={result.not_measured} />
+      {!unanalyzable && <Link href="/history" className="inline-block text-sm font-medium underline">Compare with a past upload (optional)</Link>}
 
       <FeedbackForm initial={result.feedback} onSubmit={onFeedback} showCueQuestion={Boolean(result.cue)} />
     </div>

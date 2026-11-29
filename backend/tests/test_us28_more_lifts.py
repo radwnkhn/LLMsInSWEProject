@@ -360,7 +360,9 @@ def test_us28_new_lifts_get_a_top_fix_cue_annotated_frame_and_rep_breakdown(clie
     assert result["annotated_frame"]["label"] == label and result["annotated_frame"]["image_url"]
     rows = result["rep_breakdown"]["rows"]
     assert len(rows) == 5 and [r["rep"] for r in rows if not r["clean"]] == reps
-    assert result["camera_angle"] == "side" and result["not_measured"] == []
+    assert result["camera_angle"] == "side"
+    unavailable = "excessive_back_arch" if lift == OHP else "rounded_back"
+    assert [check["check"] for check in result["not_measured"]] == [unavailable]
 
 
 # ---- 7. [unit] [integration] squat, deadlift and bench press are unchanged ----

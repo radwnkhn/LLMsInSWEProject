@@ -1,7 +1,5 @@
 """US-06: Measure my reps, angles, depth and bar path."""
-import json
 import math
-from pathlib import Path
 from types import SimpleNamespace
 
 import numpy as np
@@ -12,8 +10,6 @@ from app.measure import (bar_drift_ratio, bar_path_x, classify_camera_angle, cou
 from app.pose import LANDMARK_NAMES, MediaPipePoseEstimator
 from app.testing.synthetic import RepSpec, SetSpec, make_frames, squat
 from tests.helpers import signup, upload_ok
-
-LABELED = Path(__file__).parent / "fixtures" / "labeled_videos"
 
 
 # ---- [unit] MediaPipe returns x, y and confidence for every landmark on every frame ----
@@ -214,24 +210,6 @@ def test_us06_count_reps_tolerates_missing_frames():
     signal = 0.5 + 0.1 * np.cos(t)
     signal[50:55] = np.nan
     assert len(count_reps(signal, rest="high")) == 2
-
-
-def _labeled():
-    labels = LABELED / "labels.json"
-    return json.loads(labels.read_text()) if labels.exists() else []
-
-
-@pytest.mark.parametrize("item", _labeled() or [None], ids=lambda i: i["file"] if i else "none")
-def test_us06_rep_count_matches_labeled_test_videos(item):
-    if item is None:
-        pytest.skip("add the team's labeled videos to tests/fixtures/labeled_videos/labels.json")
-    from app.video import OpenCVMediaPipeBackend
-
-    backend = OpenCVMediaPipeBackend()
-    path = str(LABELED / item["file"])
-    info = backend.probe(path)
-    frames = backend.poses(path, info, item["file"])
-    assert measure_set(frames, item["lift"], fps=info.fps).rep_count == item["reps"]
 
 
 # ---- [unit] squat depth: hip below the knee at the bottom ----

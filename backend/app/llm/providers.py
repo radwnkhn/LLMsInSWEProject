@@ -46,10 +46,14 @@ class ClaudeClient(_HTTPClient):
                 content = [{"type": "image", "source": {"type": "base64", "media_type": "image/jpeg", "data": _b64(f.jpeg)}}
                            for f in request.images] + content
             messages.append({"role": m.role, "content": content})
+        body = {"model": self.model, "max_tokens": request.max_output_tokens or 2048,
+                "system": request.system, "messages": messages}
+        if request.response_schema is not None:
+            body["output_config"] = {"format": {"type": "json_schema", "schema": request.response_schema}}
         data = self._post(
             "https://api.anthropic.com/v1/messages",
             {"x-api-key": self.api_key, "anthropic-version": "2023-06-01"},
-            {"model": self.model, "max_tokens": 2048, "system": request.system, "messages": messages},
+            body,
         )
         text = "".join(b.get("text", "") for b in data.get("content", []) if b.get("type") == "text")
         usage = data.get("usage") or {}

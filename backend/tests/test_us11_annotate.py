@@ -6,15 +6,12 @@ from app.annotate import draw_annotation, measurement_label, select_annotation_f
 from app.faults import get_fault
 from app.measure import measure_set, torso_lean_deg
 from app.pipeline import analyze_set
-from app.testing.fakes import RuleFollowingLLM
+from app.testing.fakes import RuleFollowingLLM, synthetic_image
 from app.testing.synthetic import squat
 from tests.helpers import signup, upload_ok
 
 H, W = 360, 640
 
-
-def blank(_i):
-    return np.zeros((H, W, 3), np.uint8)
 
 
 def _mid(lm, name):
@@ -59,6 +56,7 @@ def test_us11_skeleton_and_label_are_drawn():
     ("squat", "knee_cave", 12.6, "Valgus 13°"),
     ("deadlift", "incomplete_lockout", 158.0, "Hip 158°"),
     ("squat", "bar_path_drift", 0.314, "Bar drift 0.31"),
+    ("bench_press", "uneven_press", 0.20, "Wrist height gap 0.20"),
 ])
 def test_us11_measurement_label(lift, fault_id, value, label):
     assert measurement_label(get_fault(lift, fault_id), value) == label
@@ -68,7 +66,7 @@ def test_us11_measurement_label(lift, fault_id, value, label):
 
 def test_us11_annotation_matches_stored_measurements():
     frames = squat(5, torso_bump={4: 25, 5: 25})
-    outcome = analyze_set(frames, "squat", note=None, llm=RuleFollowingLLM(), fps=30, frame_loader=blank)
+    outcome = analyze_set(frames, "squat", note=None, llm=RuleFollowingLLM(), fps=30, frame_loader=synthetic_image)
     meta = outcome.annotation
     cited = outcome.output.supporting_measurement
     assert meta.rep == cited.rep
@@ -82,7 +80,7 @@ def test_us11_annotation_matches_stored_measurements():
 
 
 def test_us11_no_annotation_without_a_top_fault():
-    outcome = analyze_set(squat(3), "squat", note=None, llm=RuleFollowingLLM(), fps=30, frame_loader=blank)
+    outcome = analyze_set(squat(3), "squat", note=None, llm=RuleFollowingLLM(), fps=30, frame_loader=synthetic_image)
     assert outcome.annotation is None and outcome.annotated_png is None
 
 

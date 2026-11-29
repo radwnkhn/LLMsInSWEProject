@@ -1,0 +1,86 @@
+"use client";
+
+import { useEffect, useRef, useState, type RefObject } from "react";
+
+import { drawPose } from "@/lib/pose-overlay";
+import type { PoseOverlay } from "@/lib/types";
+
+export function PoseVideo({ src, overlay, videoRef, startTime }: {
+  src: string; overlay?: PoseOverlay | null; videoRef: RefObject<HTMLVideoElement | null>; startTime?: number;
+}) {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const [showOverlay, setShowOverlay] = useState(true);
+  const available = Boolean(overlay?.frames.length);
+
+  useEffect(() => {
+    const videoElement = videoRef.current, canvasElement = canvasRef.current;
+    if (!overlay || !showOverlay || !videoElement || !canvasElement) return;
+    const context = canvasElement.getContext("2d");
+    if (!context) return;
+    const video = videoElement, canvas = canvasElement, ctx = context, data = overlay;
+    let videoFrame: number | undefined, animationFrame: number | undefined;
+    function paint(time = video.currentTime) {
+      if (!video.videoWidth || !video.videoHeight) return;
+      const width = canvas.clientWidth || video.videoWidth, height = canvas.clientHeight || video.videoHeight;
+      if (canvas.width !== width) canvas.width = width;
+      if (canvas.height !== height) canvas.height = height;
+      drawPose(ctx, data, video.seeking ? NaN : time, width, height, video.videoWidth, video.videoHeight);
+    }
+    function cancel() {
+      if (videoFrame !== undefined) video.cancelVideoFrameCallback(videoFrame);
+      if (animationFrame !== undefined) cancelAnimationFrame(animationFrame);
+      videoFrame = animationFrame = undefined;
+    }
+    function schedule() {
+      if (video.paused || video.ended || videoFrame !== undefined || animationFrame !== undefined) return;
+      if (typeof video.requestVideoFrameCallback === "function") {
+        videoFrame = video.requestVideoFrameCallback((_now, metadata) => {
+          videoFrame = undefined;
+          paint(metadata.mediaTime);
+          schedule();
+        });
+      } else {
+        animationFrame = requestAnimationFrame(() => {
+          animationFrame = undefined;
+          paint();
+          schedule();
+        });
+      }
+    }
+    const refresh = () => paint();
+    const play = () => { paint(); schedule(); };
+    const pause = () => { cancel(); paint(); };
+    const observer = typeof ResizeObserver === "undefined" ? undefined : new ResizeObserver(refresh);
+    observer?.observe(video);
+    const events = ["loadedmetadata", "loadeddata", "seeking", "seeked", "resize"];
+    for (const event of events) video.addEventListener(event, refresh);
+    video.addEventListener("play", play);
+    video.addEventListener("pause", pause);
+    paint();
+    schedule();
+    return () => {
+      cancel();
+      observer?.disconnect();
+      for (const event of events) video.removeEventListener(event, refresh);
+      video.removeEventListener("play", play);
+      video.removeEventListener("pause", pause);
+    };
+  }, [overlay, showOverlay, src, videoRef]);
+
+  return (
+    <section aria-label="Your video" className="space-y-2">
+      {available && <label className="flex w-fit items-center gap-2 text-sm font-medium">
+        <input type="checkbox" checked={showOverlay} onChange={(event) => setShowOverlay(event.target.checked)}
+          className="accent-zinc-900" />
+        Show pose overlay
+      </label>}
+      <div className="relative overflow-hidden rounded-xl bg-black">
+        <video ref={videoRef} src={src} controls playsInline preload="metadata" className="block h-auto w-full object-contain"
+          onLoadedMetadata={(event) => { if (startTime !== undefined) event.currentTarget.currentTime = startTime; }} />
+        {available && showOverlay && <canvas ref={canvasRef} role="img" aria-label="Pose skeleton overlay"
+          className="pointer-events-none absolute inset-0 h-full w-full" />}
+      </div>
+      {available && <p className="text-xs text-zinc-600">Points mark visible joints; lines connect them as the video plays.</p>}
+    </section>
+  );
+}

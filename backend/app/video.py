@@ -1,14 +1,14 @@
 """Reading uploaded videos with OpenCV and running pose estimation on them."""
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 import math
 from typing import Iterator, Protocol
 
 import cv2
 import numpy as np
 
-from app.pose import MediaPipePoseEstimator, PoseFrame
+from app.pose import FrameReference, MediaPipePoseEstimator, PoseFrame
 
 TARGET_FPS = 30          # pose estimation runs on at most ~30 frames per second
 MAX_POSE_WIDTH = 640     # frames are downscaled before pose estimation
@@ -34,8 +34,14 @@ class VideoBackend(Protocol):
     def frame(self, path: str, index: int) -> np.ndarray: ...
 
 
-def probe_video(path: str) -> VideoInfo:
+def _capture(path: str):
     cap = cv2.VideoCapture(path)
+    cap.set(cv2.CAP_PROP_ORIENTATION_AUTO, 1)
+    return cap
+
+
+def probe_video(path: str) -> VideoInfo:
+    cap = _capture(path)
     try:
         if not cap.isOpened():
             raise VideoUnreadable(path)
@@ -63,7 +69,7 @@ class OpenCVMediaPipeBackend:
         return probe_video(path)
 
     def _frames(self, path: str, stride: int) -> Iterator[tuple[int, np.ndarray, float]]:
-        cap = cv2.VideoCapture(path)
+        cap = _capture(path)
         try:
             i = 0
             while True:
@@ -81,6 +87,7 @@ class OpenCVMediaPipeBackend:
         stride = max(1, math.ceil(info.fps / TARGET_FPS))
         indices = []
         timestamps = []
+        sources = []
 
         def selected_images():
             # Stream decoded images: don't retain an entire full-resolution clip in memory.
@@ -97,6 +104,7 @@ class OpenCVMediaPipeBackend:
                         continue
                     indices.append(idx)
                     timestamps.append(timestamp)
+                    sources.append(FrameReference.from_image(image))
                     yield _resize(image)
 
         # A fresh landmarker per video: VIDEO mode needs increasing timestamps.
@@ -107,14 +115,16 @@ class OpenCVMediaPipeBackend:
         if len(indices) != len(poses):
             raise VideoUnreadable("Pose extraction returned a different number of frames")
         # Report original frame numbers and times so frames can be looked up again later.
-        return [PoseFrame(index=idx, timestamp=t, landmarks=p.landmarks) for idx, t, p in zip(indices, timestamps, poses)]
+        return [replace(pose, index=index, timestamp=time, source=source)
+                for index, time, source, pose in zip(indices, timestamps, sources, poses)]
 
     def frame(self, path: str, index: int) -> np.ndarray:
-        cap = cv2.VideoCapture(path)
+        cap = _capture(path)
         try:
-            cap.set(cv2.CAP_PROP_POS_FRAMES, index)
+            if index < 0 or not cap.set(cv2.CAP_PROP_POS_FRAMES, index):
+                raise VideoUnreadable(f"frame {index}")
             ok, image = cap.read()
-            if not ok:
+            if not ok or image is None or cap.get(cv2.CAP_PROP_POS_FRAMES) != index + 1:
                 raise VideoUnreadable(f"frame {index}")
             return image
         finally:

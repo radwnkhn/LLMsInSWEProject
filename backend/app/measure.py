@@ -11,7 +11,7 @@ from typing import Sequence
 import numpy as np
 
 from app.pose import Landmark, PoseFrame
-from app.segmentation import SquatSegmentation, segment_squats
+from app.segmentation import SquatSegmentation, segment_squats, segment_squats_without_shins
 
 CONFIDENCE_THRESHOLD = 0.5
 HANDS_AT_SHOULDERS = 0.5  # hands_at_shoulders, in torso lengths (a bar on the back measures about 0.1-0.3)
@@ -34,6 +34,9 @@ REST_POSITION = {"squat": "high", "deadlift": "low", "bench_press": "high", "ove
 OVERHEAD_WRISTS = -1.5      # detect_lift: wrists this many torso lengths above the hips (0.5 above the shoulders)
 OVERHEAD_SHARE = 0.10       # ... on at least this share of frames reads as pressing overhead
 RDL_MIN_HINGE_DEG = 20.0    # count_reps: a Romanian deadlift rep must hinge at least this much at the hip
+DEADLIFT_MIN_TORSO_SWING_DEG = 20.0
+BENCH_MIN_ELBOW_SWING_DEG = 20.0
+BENCH_MIN_HIP_ANGLE = 110.0  # a horizontal torso with sharply folded hips is a hinge, not a bench setup
 
 Point = tuple[float, float]
 
@@ -88,6 +91,7 @@ class SetMeasurements:
 
     segmentation_reliable: bool = True
     segmentation_notes: list[str] = field(default_factory=list)
+    rep_count_only: bool = False
 
     @property
     def rep_count(self) -> int:
@@ -304,6 +308,26 @@ def count_reps(signal: Sequence[float], rest: str = "high", min_amplitude: float
     return reps
 
 
+def _bench_has_elbow_cycle(rep: RepSegment, elbow: np.ndarray, times: np.ndarray) -> bool:
+    """Veto a wrist reversal if visible elbows do not bend and extend around it."""
+    start, bottom, end = times[[rep.start, rep.turn, rep.end]]
+    descent, ascent = bottom - start, end - bottom
+    # The wrist and elbow can reverse a little apart. Sample near the reversal and
+    # near the two lockout positions, keeping the three windows separated.
+    phases = (
+        (start - 0.35, start + 0.15 * descent, 75),
+        (max(start + 0.25 * descent, bottom - 0.5), min(end - 0.25 * ascent, bottom + 0.5), 25),
+        (end - 0.15 * ascent, end + 0.35, 75),
+    )
+    angles = []
+    for lo, hi, percentile in phases:
+        observed = elbow[(times >= lo) & (times <= hi) & np.isfinite(elbow)]
+        if observed.size < 3:
+            return True  # Missing elbow evidence is not a contradictory observation.
+        angles.append(float(np.percentile(observed, percentile)))
+    return min(angles[0], angles[2]) - angles[1] >= BENCH_MIN_ELBOW_SWING_DEG
+
+
 # ---------------------------------------------------------------- camera and lift
 
 def classify_camera_angle(frames: Sequence[PoseFrame]) -> str:
@@ -342,23 +366,33 @@ def hands_at_shoulders(frames: Sequence[PoseFrame]) -> bool:
     return seen == 0 or near > seen / 2
 
 
+def _bench_posture(shoulder, hip, knee) -> bool:
+    if not 60 < torso_lean_deg(shoulder, hip) < 120:
+        return False
+    hip_angle = joint_angle(shoulder, hip, knee)
+    return not math.isfinite(hip_angle) or hip_angle >= BENCH_MIN_HIP_ANGLE
+
+
 def detect_lift(frames: Sequence[PoseFrame]) -> str | None:
     """Which lift the movement looks like: lying down -> bench; wrists locked out overhead -> overhead press;
     bar at the shoulders -> squat; else deadlift (Romanian or conventional: pose alone can't tell them apart)."""
-    leans, wrist_pos = [], []
+    bench_frames, wrist_pos = [], []
     for f in frames:
         if not f.landmarks:
             continue
         shoulder, hip, wrist = _mid(f, "shoulders"), _mid(f, "hips"), _mid(f, "wrists")
         torso = math.dist(shoulder, hip)
-        if torso < 1e-6:
+        if not math.isfinite(torso) or torso < 1e-6:
             continue
-        leans.append(torso_lean_deg(shoulder, hip))
-        wrist_pos.append((wrist[1] - hip[1]) / torso)
-    if not leans:
+        bench_frames.append(_bench_posture(shoulder, hip, _mid(f, "knees")))
+        if math.isfinite(wrist[1]):
+            wrist_pos.append((wrist[1] - hip[1]) / torso)
+    if not bench_frames:
         return None
-    if np.median(leans) > 60:
+    if sum(bench_frames) > len(bench_frames) / 2:
         return "bench_press"
+    if not wrist_pos:
+        return None
     if np.mean(np.asarray(wrist_pos) < OVERHEAD_WRISTS) >= OVERHEAD_SHARE:
         return "overhead_press"
     return "squat" if np.median(wrist_pos) < -0.5 else "deadlift"
@@ -420,6 +454,7 @@ def _r(v) -> float | None:
 def measure_set(frames: Sequence[PoseFrame], lift: str, fps: float) -> SetMeasurements:
     frames = list(frames)
     camera = classify_camera_angle(frames)
+    detected = detect_lift(frames)
     side = _visible_side(frames)
 
     def pt(joint):
@@ -441,31 +476,57 @@ def measure_set(frames: Sequence[PoseFrame], lift: str, fps: float) -> SetMeasur
     wrist_diff = _series(frames, _wrist_diff) if front else None
 
     segmentation = SquatSegmentation()
+    rep_count_only = False
     if lift == "squat":
         torso = _series(frames, lambda f: math.dist(pt("shoulder")(f), pt("hip")(f)))
         relative_height = _series(frames, lambda f: pt("ankle")(f)[1] - pt("hip")(f)[1])
         shin = _series(frames, lambda f: pt("ankle")(f)[1] - pt("knee")(f)[1])
+        times = np.array([f.timestamp for f in frames])
         with np.errstate(invalid="ignore", divide="ignore"):
-            segmentation = segment_squats(relative_height / torso, knee, hip, torso, shin / torso,
-                                          [f.timestamp for f in frames], front=front)
+            segmentation = segment_squats(relative_height / torso, knee, hip, torso, shin / torso, times, front=front)
+        if not segmentation.segments and not front and (camera == "angled" or np.isfinite(knee).sum() <= len(frames) / 2):
+            hip_y = _series(frames, lambda f: pt("hip")(f)[1])
+            thigh_angle = _series(frames, lambda f: torso_lean_deg(pt("hip")(f), pt("knee")(f)))
+            if bounds := segment_squats_without_shins(hip_y, thigh_angle, hip, torso, times):
+                segmentation = SquatSegmentation(segments=bounds)
+                rep_count_only = True
         segments = [RepSegment(*bounds) for bounds in segmentation.segments]
         # Keep diagnostic candidates for out-of-shot legacy measurements, but never coach them.
         # Confidence gates below suppress unavailable metrics; pipeline rejects this entire set.
-        if not np.isfinite(knee).any():
+        if not rep_count_only and not np.isfinite(knee).any():
             segments = count_reps(height_signal(frames, lift), min_amplitude=max(0.02, 0.25 * (thigh or 0)))
             segmentation.reject("The knees or ankles could not be tracked to verify squat phases.")
     elif lift == "romanian_deadlift":
         # US-28: the hips move back, not down, so reps come from the hinge (shoulder-hip-knee angle).
         segments = count_reps(hip, rest=REST_POSITION[lift], min_amplitude=RDL_MIN_HINGE_DEG)
     else:
-        segments = count_reps(height_signal(frames, lift), rest=REST_POSITION[lift],
-                              min_amplitude=max(0.02, 0.25 * (thigh or 0)))
+        signal = height_signal(frames, lift)
+        if lift == "bench_press" and detected == lift:
+            # Standing up after the set can exceed the whole range of wrist travel during a press.
+            on_bench = [_bench_posture(_mid(f, "shoulders"), _mid(f, "hips"), _mid(f, "knees")) for f in frames]
+            signal[~np.asarray(on_bench, dtype=bool)] = np.nan
+        segments = count_reps(signal, rest=REST_POSITION[lift], min_amplitude=max(0.02, 0.25 * (thigh or 0)))
+        if lift == "deadlift" and camera == "side":
+            # Hip height at the floor drifts with knee bend and stance. A side view
+            # can directly show the trunk rise and return. Keep the existing height
+            # count if the angle cannot supply complete, observed cycles.
+            trunk_segments = count_reps(-lean, rest="low", min_amplitude=DEADLIFT_MIN_TORSO_SWING_DEG)
+            if trunk_segments and all(np.isfinite(lean[rep.start:rep.end + 1]).all() for rep in trunk_segments):
+                segments = trunk_segments
+        elif lift == "bench_press" and segments:
+            times = np.array([frame.timestamp for frame in frames])
+            segments = [rep for rep in segments if _bench_has_elbow_cycle(rep, elbow, times)]
     lean_back = _lean_back_series(frames) if lift == "overhead_press" else None
     reps = []
     for n, seg in enumerate(segments, start=1):
+        rep = RepMeasurement(rep=n, start_frame=frames[seg.start].index, turn_frame=frames[seg.turn].index,
+                             end_frame=frames[seg.end].index, start_time=round(frames[seg.start].timestamp, 3),
+                             end_time=round(frames[seg.end].timestamp, 3))
+        reps.append(rep)
+        if rep_count_only:
+            continue
         span = np.arange(seg.start, seg.end + 1)
-        metrics: dict[str, float | None] = {}
-        worst: dict[str, int] = {}
+        metrics, worst = rep.metrics, rep.worst_frames
 
         def extreme(name, series, rng, mode):
             vals = series[rng]
@@ -525,18 +586,12 @@ def measure_set(frames: Sequence[PoseFrame], lift: str, fps: float) -> SetMeasur
             else:
                 metrics["elbow_flare_deg"] = metrics["wrist_height_diff_ratio"] = None
 
-        depth_reached = None
         if lift == "squat" and metrics["depth_margin"] is not None:
             f = frames[seg.turn]
-            depth_reached = squat_depth_reached(_mid(f, "hips"), _mid(f, "knees"))
-        reps.append(RepMeasurement(
-            rep=n, start_frame=frames[seg.start].index, turn_frame=frames[seg.turn].index,
-            end_frame=frames[seg.end].index, start_time=round(frames[seg.start].timestamp, 3),
-            end_time=round(frames[seg.end].timestamp, 3), metrics=metrics, worst_frames=worst,
-            depth_reached=depth_reached,
-        ))
+            rep.depth_reached = squat_depth_reached(_mid(f, "hips"), _mid(f, "knees"))
 
-    return SetMeasurements(lift=lift, detected_lift=detect_lift(frames), camera_angle=camera, fps=fps, reps=reps,
+    return SetMeasurements(lift=lift, detected_lift=detected, camera_angle=camera, fps=fps, reps=reps,
                            low_confidence_groups=low_confidence_groups(frames), frame_count=len(frames),
                            thigh_length=thigh, holds_bar=lift != "squat" or hands_at_shoulders(frames),
-                           segmentation_reliable=segmentation.reliable, segmentation_notes=segmentation.notes)
+                           segmentation_reliable=segmentation.reliable, segmentation_notes=segmentation.notes,
+                           rep_count_only=rep_count_only)

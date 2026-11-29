@@ -134,10 +134,8 @@ Parametrized cases count as separate tests.
 
 ## Still open
 
-- **US-06 labeled videos:** rep counts are checked on synthetic pose data. Add the team's labeled videos
-  to `backend/tests/fixtures/labeled_videos/` with a `labels.json` (`[{"file": "...", "lift": "squat",
-  "reps": 5}]`) to run the real-video test. It also needs the pose model
-  (`backend/scripts/download_pose_model.sh`).
+- **US-06 labeled videos:** see the [manual real-video regression](real-video-regression.md) for the
+  updated evaluator, tests, and independent label review status.
 - **SETUP-02 deployment:** nothing is deployed yet. Create the Supabase project, Render service
   (`render.yaml`) and Vercel project, then run `DEPLOYED_FRONTEND_URL=... npx playwright test setup02`.
 - **Fault thresholds** (for example 10° of knee valgus, 10° of torso lean increase) are first guesses

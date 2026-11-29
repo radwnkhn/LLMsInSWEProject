@@ -1,0 +1,151 @@
+FFFFFFFFF                                                                [100%]
+================================== FAILURES ===================================
+____ test_us11_overlay_contains_joint_points_connected_by_named_body_parts ____
+
+    def test_us11_overlay_contains_joint_points_connected_by_named_body_parts():
+>       result = overlay([PoseFrame(0, 0, marks())])
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_us11_video_overlay.py:19:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+frames = [PoseFrame(index=0, timestamp=0, landmarks={'left_shoulder': Landmark(x=0.1234567, y=0.25, confidence=0.95), 'right_shoulder': Landmark(x=0.7, y=0.25, confidence=0.9), 'left_hip': Landmark(x=0.3, y=0.6, confidence=0.9)})]
+
+    def overlay(frames):
+>       from app.overlay import build_pose_overlay
+E       ModuleNotFoundError: No module named 'app.overlay'
+
+tests\test_us11_video_overlay.py:9: ModuleNotFoundError
+_ test_us11_overlay_is_sampled_at_ten_fps_and_bounded_for_a_sixty_second_clip _
+
+    def test_us11_overlay_is_sampled_at_ten_fps_and_bounded_for_a_sixty_second_clip():
+        frames = [PoseFrame(i, i / 30, marks()) for i in range(1800)]
+>       result = overlay(frames)
+                 ^^^^^^^^^^^^^^^
+
+tests\test_us11_video_overlay.py:29:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+frames = [PoseFrame(index=0, timestamp=0.0, landmarks={'left_shoulder': Landmark(x=0.1234567, y=0.25, confidence=0.95), 'right_..., 'right_shoulder': Landmark(x=0.7, y=0.25, confidence=0.9), 'left_hip': Landmark(x=0.3, y=0.6, confidence=0.9)}), ...]
+
+    def overlay(frames):
+>       from app.overlay import build_pose_overlay
+E       ModuleNotFoundError: No module named 'app.overlay'
+
+tests\test_us11_video_overlay.py:9: ModuleNotFoundError
+__ test_us11_overlay_does_not_draw_uncertain_invalid_or_out_of_frame_joints ___
+
+    def test_us11_overlay_does_not_draw_uncertain_invalid_or_out_of_frame_joints():
+        points = {**marks(), "left_elbow": Landmark(0.2, 0.3, 0.1),
+                  "left_wrist": Landmark(math.nan, 0.3, 0.99), "right_wrist": Landmark(1.2, 0.5, 0.99)}
+>       result = overlay([PoseFrame(0, 0, points)])
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_us11_video_overlay.py:39:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+frames = [PoseFrame(index=0, timestamp=0, landmarks={'left_shoulder': Landmark(x=0.1234567, y=0.25, confidence=0.95), 'right_sh...=0.1), 'left_wrist': Landmark(x=nan, y=0.3, confidence=0.99), 'right_wrist': Landmark(x=1.2, y=0.5, confidence=0.99)})]
+
+    def overlay(frames):
+>       from app.overlay import build_pose_overlay
+E       ModuleNotFoundError: No module named 'app.overlay'
+
+tests\test_us11_video_overlay.py:9: ModuleNotFoundError
+___ test_us11_missing_person_frames_are_kept_to_clear_the_previous_skeleton ___
+
+    def test_us11_missing_person_frames_are_kept_to_clear_the_previous_skeleton():
+>       result = overlay([PoseFrame(0, 0, marks()), PoseFrame(3, 0.1, None), PoseFrame(6, 0.2, marks())])
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_us11_video_overlay.py:45:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+frames = [PoseFrame(index=0, timestamp=0, landmarks={'left_shoulder': Landmark(x=0.1234567, y=0.25, confidence=0.95), 'right_sh...0.95), 'right_shoulder': Landmark(x=0.7, y=0.25, confidence=0.9), 'left_hip': Landmark(x=0.3, y=0.6, confidence=0.9)})]
+
+    def overlay(frames):
+>       from app.overlay import build_pose_overlay
+E       ModuleNotFoundError: No module named 'app.overlay'
+
+tests\test_us11_video_overlay.py:9: ModuleNotFoundError
+_________________ test_us11_no_detected_pose_means_no_overlay _________________
+
+    def test_us11_no_detected_pose_means_no_overlay():
+>       assert overlay([PoseFrame(0, 0, None)]) is None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_us11_video_overlay.py:51:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+frames = [PoseFrame(index=0, timestamp=0, landmarks=None)]
+
+    def overlay(frames):
+>       from app.overlay import build_pose_overlay
+E       ModuleNotFoundError: No module named 'app.overlay'
+
+tests\test_us11_video_overlay.py:9: ModuleNotFoundError
+___ test_us11_one_upload_saves_its_overlay_and_reopens_with_the_same_points ___
+
+client = <starlette.testclient.TestClient object at 0x000001D6338FA900>
+services = Services(auth=<app.auth.InMemoryAuth object at 0x000001D6338FB230>, repo=<app.repository.InMemoryRepository object at ...715200, compressor=None, test_mode=True, cors_origins=(), prices=<app.pricing.PriceTable object at 0x000001D633907250>)
+
+    def test_us11_one_upload_saves_its_overlay_and_reopens_with_the_same_points(client, services):
+        headers, _ = signup(client)
+        aid = upload_ok(client, headers)
+        result = client.get(f"/analyses/{aid}", headers=headers).json()
+>       assert result["pose_overlay"]["frames"]
+               ^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'pose_overlay'
+
+tests\test_us11_video_overlay.py:59: KeyError
+____________ test_us11_overlay_remains_private_to_the_video_owner _____________
+
+client = <starlette.testclient.TestClient object at 0x000001D633AAD090>
+
+    def test_us11_overlay_remains_private_to_the_video_owner(client):
+        owner, _ = signup(client, "overlay-owner@virginia.edu")
+        other, _ = signup(client, "overlay-other@virginia.edu")
+        aid = upload_ok(client, owner)
+        assert client.get(f"/analyses/{aid}", headers=other).status_code == 404
+>       assert client.get(f"/analyses/{aid}", headers=owner).json()["pose_overlay"]["frames"]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'pose_overlay'
+
+tests\test_us11_video_overlay.py:70: KeyError
+__ test_us10_fault_details_show_the_validated_rep_value_and_saved_threshold ___
+
+client = <starlette.testclient.TestClient object at 0x000001D633D7CA50>
+
+    def test_us10_fault_details_show_the_validated_rep_value_and_saved_threshold(client):
+        headers, _ = signup(client)
+        aid = upload_ok(client, headers)
+        result = client.get(f"/analyses/{aid}", headers=headers).json()
+        fix = result["top_fix"]
+>       evidence = fix["evidence"]
+                   ^^^^^^^^^^^^^^^
+E       KeyError: 'evidence'
+
+tests\test_us10_feedback_details.py:10: KeyError
+_ test_us10_rep_measurement_columns_have_plain_labels_and_exclude_unmeasurable_checks _
+
+client = <starlette.testclient.TestClient object at 0x000001D633B9EEA0>
+
+    def test_us10_rep_measurement_columns_have_plain_labels_and_exclude_unmeasurable_checks(client):
+        headers, _ = signup(client)
+        aid = upload_ok(client, headers)
+        result = client.get(f"/analyses/{aid}", headers=headers).json()
+>       columns = {column["metric"]: column for column in result["measurement_columns"]}
+                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'measurement_columns'
+
+tests\test_us10_feedback_details.py:21: KeyError
+=========================== short test summary info ===========================
+FAILED tests/test_us11_video_overlay.py::test_us11_overlay_contains_joint_points_connected_by_named_body_parts
+FAILED tests/test_us11_video_overlay.py::test_us11_overlay_is_sampled_at_ten_fps_and_bounded_for_a_sixty_second_clip
+FAILED tests/test_us11_video_overlay.py::test_us11_overlay_does_not_draw_uncertain_invalid_or_out_of_frame_joints
+FAILED tests/test_us11_video_overlay.py::test_us11_missing_person_frames_are_kept_to_clear_the_previous_skeleton
+FAILED tests/test_us11_video_overlay.py::test_us11_no_detected_pose_means_no_overlay
+FAILED tests/test_us11_video_overlay.py::test_us11_one_upload_saves_its_overlay_and_reopens_with_the_same_points
+FAILED tests/test_us11_video_overlay.py::test_us11_overlay_remains_private_to_the_video_owner
+FAILED tests/test_us10_feedback_details.py::test_us10_fault_details_show_the_validated_rep_value_and_saved_threshold
+FAILED tests/test_us10_feedback_details.py::test_us10_rep_measurement_columns_have_plain_labels_and_exclude_unmeasurable_checks
+9 failed in 2.37s

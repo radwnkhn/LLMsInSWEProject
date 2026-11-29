@@ -1,13 +1,12 @@
 """US-13: Say what couldn't be measured. (Section rendering: frontend/src/components/__tests__/us13-*.test.tsx.)"""
 import dataclasses
 
-import numpy as np
 
 from app.measure import measure_set
 from app.pipeline import analyze_set
 from app.results import build_result_view
 from app.rules import confirm_faults, not_measured_checks
-from app.testing.fakes import RuleFollowingLLM
+from app.testing.fakes import RuleFollowingLLM, synthetic_image
 from app.testing.synthetic import RepSpec, SetSpec, make_frames, squat
 
 
@@ -63,7 +62,7 @@ def test_us13_result_view_drops_faults_that_were_not_measured():
     from app.llm.schema import FaultCitation, SupportingMeasurement
 
     outcome = analyze_set(squat(5, torso_bump={4: 25, 5: 25}), "squat", note=None, llm=RuleFollowingLLM(), fps=30,
-                          frame_loader=lambda i: np.zeros((360, 640, 3), np.uint8))
+                          frame_loader=synthetic_image)
     # Defense in depth: even if an unmeasurable fault slipped into the output, it must not be shown.
     sneaky = outcome.output.model_copy(update={"other_faults": [FaultCitation(
         fault_id="knee_cave", reps=[2], supporting_measurement=SupportingMeasurement(metric="knee_valgus_deg", rep=2, value=15.0))]})
@@ -76,11 +75,15 @@ def test_us13_result_view_drops_faults_that_were_not_measured():
 # ---- [unit] the section is empty (hidden) when everything was measured ----
 
 def test_us13_nothing_listed_when_everything_could_be_measured():
+    from app.faults import FaultCatalog, faults_for
+
+    catalog = FaultCatalog(fault for fault in faults_for("deadlift")
+                           if fault.id in {"hips_rise_early", "bar_path_drift"})
     frames = make_frames(SetSpec(lift="deadlift", reps=[RepSpec()] * 3))
     m = measure_set(frames, "deadlift", fps=30)
-    assert not_measured_checks(m) == []
+    assert not_measured_checks(m, catalog) == []
     outcome = analyze_set(frames, "deadlift", note=None, llm=RuleFollowingLLM(), fps=30,
-                          frame_loader=lambda i: np.zeros((360, 640, 3), np.uint8))
+                          frame_loader=synthetic_image, catalog=catalog)
     assert build_result_view(outcome, note=None)["not_measured"] == []
 
 

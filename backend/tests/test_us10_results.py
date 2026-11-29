@@ -1,11 +1,10 @@
 """US-10: Show one top fix and one cue. (Screen rendering: frontend/src/components/__tests__/us10-*.test.tsx.)"""
 import json
 
-import numpy as np
 
 from app.pipeline import analyze_set
 from app.results import build_result_view
-from app.testing.fakes import RuleFollowingLLM
+from app.testing.fakes import RuleFollowingLLM, synthetic_image
 from app.testing.synthetic import squat
 from app.validator import validate
 from tests.helpers import coach_output, context_for, signup, upload_ok
@@ -13,7 +12,7 @@ from tests.helpers import coach_output, context_for, signup, upload_ok
 
 def _view(frames, note=None):
     outcome = analyze_set(frames, "squat", note=note, llm=RuleFollowingLLM(), fps=30,
-                          frame_loader=lambda i: np.zeros((360, 640, 3), np.uint8))
+                          frame_loader=synthetic_image)
     return build_result_view(outcome, note=note)
 
 
