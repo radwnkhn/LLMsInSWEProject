@@ -46,7 +46,7 @@ test("us19_failed_analysis_retries_the_saved_video", async ({ page }) => {
     if (request.method() === "POST" && new URL(request.url()).pathname === "/uploads") uploads++;
   });
   // Test mode simulates one transient worker failure for this filename, then succeeds.
-  await uploadSet(page, { filename: `fail_once-us19-${Date.now()}.mp4` });
+  await uploadSet(page, { filename: `fail_once-us19-${Date.now()}.mp4`, blurFaces: false });
   const failedUrl = page.url();
   await expect(page.getByRole("main").getByRole("alert")).toContainText("Something went wrong analyzing this video");
   await expect(page.getByRole("status")).toHaveCount(0);

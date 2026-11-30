@@ -9,3 +9,4 @@ mediapipe==1.2.2  # also installs OpenCV (cv2)
 psycopg[binary]==3.3.7
 psycopg-pool==3.3.3
 imageio-ffmpeg==0.8.1  # bundled ffmpeg for compressing uploads (no system ffmpeg needed)
+av==19.0.2  # preserves frame timestamps during the optional face blurring pass

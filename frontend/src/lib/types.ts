@@ -87,6 +87,7 @@ export type AnalysisResult = {
   previous_cue_prompt: PreviousCuePromptData | null;
   feedback: FeedbackAnswer | null;
   error: string | null;
+  requires_reupload?: boolean;
 };
 
 export type HistoryItem = {

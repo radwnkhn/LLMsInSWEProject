@@ -11,7 +11,9 @@ import { FILMING_GUIDES } from "@/lib/filming";
 import type { Lift } from "@/lib/types";
 import { ACCEPT, getVideoDuration, validateVideoFile } from "@/lib/videoFile";
 
-export type UploadArgs = { file: File; lift: Lift; note: string; trim?: TrimRange; onProgress: (percent: number) => void };
+export type UploadArgs = {
+  file: File; lift: Lift; note: string; trim?: TrimRange; blurFaces: boolean; onProgress: (percent: number) => void;
+};
 
 type Props = {
   upload: (args: UploadArgs) => Promise<{ analysis_id: string }>;
@@ -48,6 +50,7 @@ export function UploadForm({ upload, readDuration = getVideoDuration, onUploaded
   const [fileError, setFileError] = useState<string | null>(null);
   const [checking, setChecking] = useState(false);
   const [note, setNote] = useState("");
+  const [blurFaces, setBlurFaces] = useState(true);
   const [uploading, setUploading] = useState(false);
   const [progress, setProgress] = useState(0);
   const [uploadError, setUploadError] = useState<{ message: string; retryable: boolean } | null>(null);
@@ -55,6 +58,7 @@ export function UploadForm({ upload, readDuration = getVideoDuration, onUploaded
   const fileLabelId = useId();
   const fileStatusId = useId();
   const noteHintId = useId();
+  const blurHintId = useId();
 
   function chooseLift(next: Lift) {
     setLift(next);
@@ -99,7 +103,7 @@ export function UploadForm({ upload, readDuration = getVideoDuration, onUploaded
     setUploadError(null);
     setProgress(0);
     try {
-      const res = await upload({ file, lift, note, ...(trim ? { trim } : {}), onProgress: setProgress });
+      const res = await upload({ file, lift, note, blurFaces, ...(trim ? { trim } : {}), onProgress: setProgress });
       onUploaded?.(res.analysis_id);
     } catch (err) {
       const retryable = isRetryable(err);
@@ -180,6 +184,18 @@ export function UploadForm({ upload, readDuration = getVideoDuration, onUploaded
         {fileError && <p role="alert" className="alert-error">{fileError}</p>}
 
         {file && <VideoTrimmer key={fileChoice.current} file={file} duration={duration} trim={trim} onChange={setTrim} disabled={uploading} />}
+
+        <div>
+          <label className="flex items-center gap-2 text-sm font-semibold">
+            <input type="checkbox" checked={blurFaces} disabled={uploading} aria-describedby={blurHintId}
+              onChange={(event) => setBlurFaces(event.target.checked)} />
+            Blur faces
+          </label>
+          <p id={blurHintId} className="mt-1 text-xs text-zinc-600">
+            When enabled, we blur detected faces before saving the video or sending frames for AI coaching.
+            Automatic blurring may miss faces.
+          </p>
+        </div>
 
         <div>
           <label className="block">

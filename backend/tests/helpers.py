@@ -28,10 +28,12 @@ def make_trainer(client, services, email="trainer@virginia.edu"):
 
 
 def upload(client, headers, lift="squat", filename="set.mp4", note=None,
-           content=b"fake video bytes", content_type="video/mp4"):
+           content=b"fake video bytes", content_type="video/mp4", blur_faces=None):
     data = {"lift": lift}
     if note is not None:
         data["note"] = note
+    if blur_faces is not None:
+        data["blur_faces"] = str(blur_faces).lower()
     return client.post("/uploads", headers=headers, data=data,
                        files={"file": (filename, content, content_type)})
 

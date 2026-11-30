@@ -72,7 +72,7 @@ def test_us04_retry_preserves_selection_and_original_video():
     client = TestClient(create_app(services))
     headers, _ = signup(client)
     start, end = len(squat(1)) / 30, len(squat(1)) * 2 / 30
-    body = send(client, headers, trim_start=start, trim_end=end).json()
+    body = send(client, headers, trim_start=start, trim_end=end, blur_faces="false").json()
     assert services.repo.get_analysis(body['analysis_id']).status == 'failed'
     video.fail_on_poses = False
     retry = client.post('/analyses/' + body['analysis_id'] + '/retry', headers=headers).json()

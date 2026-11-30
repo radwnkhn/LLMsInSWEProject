@@ -65,7 +65,9 @@ export const FILMING_GUIDES: Record<Lift, FilmingGuide> = {
       "Start with your arm down and include the full lowering phase. The count follows one visible arm.",
       "Rep counting and form feedback are still being validated.",
     ],
+    image: "/framing/bicep_curl.svg",
     caption: "Side view · hips and camera-facing arm in frame",
+    imageAlt: "Example of correct framing for a bicep curl",
   },
   push_up: {
     tips: [
@@ -73,7 +75,9 @@ export const FILMING_GUIDES: Record<Lift, FilmingGuide> = {
       "Keep your whole body in frame with the near shoulder, elbow, wrist, hip and ankle visible.",
       "Start in a high plank on your toes and finish at the top after the last rep.",
     ],
+    image: "/framing/push_up.svg",
     caption: "Side view · phone near floor level · whole body in frame",
+    imageAlt: "Example of correct framing for a push-up",
   },
   lateral_raise: {
     tips: [
@@ -82,6 +86,8 @@ export const FILMING_GUIDES: Record<Lift, FilmingGuide> = {
       "Start and end with both arms down, and raise both arms together.",
       "Rep counting and form feedback are still being validated.",
     ],
+    image: "/framing/lateral_raise.svg",
     caption: "Front view · hips and both arms in frame",
+    imageAlt: "Example of correct framing for a lateral raise",
   },
 };

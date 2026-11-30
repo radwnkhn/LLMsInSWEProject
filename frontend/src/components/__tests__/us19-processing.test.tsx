@@ -94,6 +94,15 @@ describe("US-19 live processing status", () => {
     expect(screen.getByRole("button", { name: "Retry" })).toBeEnabled();
   });
 
+  it("links back to upload when retrying needs the original video", async () => {
+    const error = "Upload the original video again to retry this blurred analysis.";
+    vi.mocked(api.analysis).mockResolvedValue(passedResult({ status: "failed", error, requires_reupload: true }));
+    render(<ResultsPage />);
+    expect(await screen.findByRole("alert")).toHaveTextContent(error);
+    expect(screen.getByRole("link", { name: "Upload again" })).toHaveAttribute("href", "/upload");
+    expect(screen.queryByRole("button", { name: "Retry" })).not.toBeInTheDocument();
+  });
+
   it("us19_disables_retry_while_the_request_is_pending", async () => {
     vi.mocked(api.analysis).mockResolvedValue(passedResult({ status: "failed" }));
     vi.mocked(api.retryAnalysis).mockReturnValue(new Promise(() => {}));

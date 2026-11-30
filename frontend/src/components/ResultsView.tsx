@@ -21,7 +21,7 @@ type Props = {
   onRetry?: () => Promise<void>;
 };
 
-function FailedAnalysis({ onRetry }: { onRetry?: () => Promise<void> }) {
+function FailedAnalysis({ message, onRetry }: { message?: string | null; onRetry?: () => Promise<void> }) {
   const [retrying, setRetrying] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -40,7 +40,7 @@ function FailedAnalysis({ onRetry }: { onRetry?: () => Promise<void> }) {
 
   return (
     <div role="alert" className="alert-error space-y-3 p-5">
-      <p>Something went wrong analyzing this video.</p>
+      <p>{message ?? "Something went wrong analyzing this video."}</p>
       {error && <p>{error}</p>}
       {onRetry ? (
         <button type="button" disabled={retrying} onClick={() => void retry()}
@@ -95,7 +95,7 @@ export function ResultsView({ result, onFeedback, onPreviousCueAnswer, onRetry }
     return <div className="training-page mx-auto max-w-3xl pt-8"><AnalysisProgress stage={result.processing_stage} /></div>;
   }
   if (result.status === "failed") {
-    return <FailedAnalysis onRetry={onRetry} />;
+    return result.requires_reupload ? <FailedAnalysis message={result.error} /> : <FailedAnalysis onRetry={onRetry} />;
   }
 
   function updateActiveRep(seconds: number) {

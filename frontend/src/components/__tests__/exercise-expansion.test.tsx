@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import userEvent from "@testing-library/user-event";
 
@@ -17,9 +17,15 @@ describe("Exercise expansion", () => {
     render(<UploadForm upload={vi.fn()} readDuration={async () => 10} />);
     expect(isLift(id)).toBe(true);
     expect(liftLabel(id as Lift)).toBe(name);
-    await userEvent.click(screen.getByRole("radio", { name }));
-    expect(screen.getByRole("radio", { name })).toBeChecked();
+    const option = screen.getByRole("radio", { name });
+    const thumbnail = option.closest("label")?.querySelector("img");
+    expect(thumbnail).toHaveAttribute("src", `/framing/${id}.svg`);
+    expect(thumbnail).toHaveAttribute("alt", "");
+    await userEvent.click(option);
+    expect(option).toBeChecked();
     const guide = screen.getByRole("dialog", { name: `Filming tips: ${name}` });
+    expect(within(guide).getByRole("img", { name: `Example of correct framing for a ${name.toLowerCase()}` }))
+      .toHaveAttribute("src", `/framing/${id}.svg`);
     expect(guide).toHaveTextContent(view);
     expect(guide).toHaveTextContent(framing);
     const validation = /rep counting and form feedback are still being validated/i;

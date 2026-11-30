@@ -197,6 +197,10 @@
   .upload-lifts { @apply min-w-0 space-y-5; }
   .lift-grid { @apply grid gap-2.5; grid-template-columns: repeat(auto-fill, minmax(min(100%, 8.5rem), 1fr)); }
   .lift-tile { @apply relative flex min-h-28 min-w-0 flex-col justify-end overflow-hidden rounded-xl bg-[var(--lift-tint)] px-3 pb-3 text-sm font-bold text-forest ring-1 ring-forest/10 ring-inset transition sm:min-h-32 sm:text-base; }
+  .lift-tile[data-lift="overhead_press"] { --lift-tint: #e6dcf2; }
+  .lift-tile[data-lift="bicep_curl"] { --lift-tint: #f0dbe5; }
+  .lift-tile[data-lift="push_up"] { --lift-tint: #cce9e4; }
+  .lift-tile[data-lift="lateral_raise"] { --lift-tint: #f5e8b8; }
   .lift-tile:hover { @apply -translate-y-0.5 ring-forest/45; }
   .lift-tile:has(input:checked) { @apply bg-volt-300 ring-2 ring-forest; }
   .lift-tile:has(input:focus-visible) { outline: 2px solid var(--color-forest); outline-offset: 3px; }

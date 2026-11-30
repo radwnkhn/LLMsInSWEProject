@@ -13,6 +13,32 @@ async function chooseLiftAndFile(file = videoFile()) {
 }
 
 describe("US-04 upload a set video from my phone", () => {
+  it("blurs faces by default and lets a lifter opt out", async () => {
+    const upload = vi.fn().mockResolvedValue({ analysis_id: "a1" });
+    render(<UploadForm upload={upload} readDuration={async () => 10} />);
+    const checkbox = screen.getByRole("checkbox", { name: "Blur faces" });
+    expect(checkbox).toBeChecked();
+    expect(checkbox).toHaveAccessibleDescription(
+      "When enabled, we blur detected faces before saving the video or sending frames for AI coaching. Automatic blurring may miss faces.",
+    );
+    await chooseLiftAndFile();
+    await userEvent.click(screen.getByRole("button", { name: "Upload" }));
+    expect(upload).toHaveBeenLastCalledWith(expect.objectContaining({ blurFaces: true }));
+    await userEvent.click(checkbox);
+    await userEvent.click(screen.getByRole("button", { name: "Upload" }));
+    expect(upload).toHaveBeenLastCalledWith(expect.objectContaining({ blurFaces: false }));
+  });
+
+  it("shows the face blurring failure without switching the option off", async () => {
+    const message = "We couldn't blur faces in this video. Your video wasn't saved. Please try again.";
+    const upload = vi.fn().mockRejectedValue(new ApiError(422, message));
+    render(<UploadForm upload={upload} readDuration={async () => 10} />);
+    await chooseLiftAndFile();
+    await userEvent.click(screen.getByRole("button", { name: "Upload" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent(message);
+    expect(screen.getByRole("checkbox", { name: "Blur faces" })).toBeChecked();
+  });
+
   it("us04_file_input_accepts_videos_from_camera_or_library", () => {
     render(<UploadForm upload={vi.fn()} readDuration={async () => 10} />);
     const input = screen.getByLabelText("Video of your set");

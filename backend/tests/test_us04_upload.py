@@ -112,6 +112,6 @@ def test_us04_unreadable_video_rejected():
 def test_us04_processing_error_marks_analysis_failed_instead_of_crashing():
     client, services = _client_with(fail_on_poses=True)
     headers, _ = signup(client)
-    analysis_id = upload_ok(client, headers)
+    analysis_id = upload_ok(client, headers, blur_faces=False)
     assert services.repo.get_analysis(analysis_id).status == "failed"
     assert client.get(f"/analyses/{analysis_id}", headers=headers).json()["status"] == "failed"
