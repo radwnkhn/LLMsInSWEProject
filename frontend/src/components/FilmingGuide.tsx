@@ -15,8 +15,10 @@ export function FilmingGuide({ lift, onClose }: { lift: Lift; onClose: () => voi
       <div className="max-h-[92vh] w-full max-w-md overflow-y-auto rounded-3xl bg-white p-6 text-zinc-900 shadow-2xl ring-1 ring-black/5">
         <h2 id={titleId} className="section-title">Filming tips: {liftLabel(lift)}</h2>
         <figure className="mt-4 space-y-3">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={guide.image} alt={guide.imageAlt} className="h-auto w-full rounded-2xl border border-black/[0.06]" />
+          {guide.image && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={guide.image} alt={guide.imageAlt ?? ""} className="h-auto w-full rounded-2xl border border-black/[0.06]" />
+          )}
           <figcaption className="flex flex-wrap justify-center gap-1.5">
             {guide.caption.split(" · ").map((part) => (
               <span key={part} className="badge bg-zinc-100 font-medium text-zinc-600">{part.charAt(0).toUpperCase() + part.slice(1)}</span>

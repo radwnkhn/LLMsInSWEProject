@@ -2,7 +2,7 @@ import json
 
 import pytest
 
-from app.lifts import LIFTS
+from app.lifts import ORIGINAL_LIFTS
 from tests.coaching_audit import load_held_out_cases
 
 
@@ -10,7 +10,7 @@ from tests.coaching_audit import load_held_out_cases
 def labels(tmp_path):
     rows = [{"file": f"{lift}-{i}.mov", "sha256": f"{index * 2 + i + 1:064x}", "actual_exercise": lift,
              "selected_exercise": lift, "reviewed_rep_count": 4, "reviewed": True}
-            for index, lift in enumerate(LIFTS) for i in range(2)]
+            for index, lift in enumerate(ORIGINAL_LIFTS) for i in range(2)]
     return tmp_path / "labels.json", rows
 
 

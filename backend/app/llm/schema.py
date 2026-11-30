@@ -9,7 +9,7 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from app.faults import FaultCatalog, fault_ids
-from app.lifts import LIFTS, Lift
+from app.lifts import ORIGINAL_LIFTS, UPPER_BODY_LIFTS, OriginalLift, UpperBodyLift
 
 COACH_OUTPUT_FIELDS = ("lift", "camera_angle", "rep_count", "top_fault_id", "fault_reps",
                        "supporting_measurement", "other_faults", "cue", "explanation")
@@ -41,7 +41,7 @@ class FaultCitation(_Strict):
 
 
 class CoachOutput(_Strict):
-    lift: Lift
+    lift: OriginalLift
     camera_angle: Literal["side", "front", "angled"]
     rep_count: int = Field(ge=0)
     top_fault_id: str | None
@@ -51,6 +51,10 @@ class CoachOutput(_Strict):
     cue: str
     explanation: str
     professional_recommendation: str | None = None
+
+
+class UpperBodyCoachOutput(CoachOutput):
+    lift: UpperBodyLift
 
 
 def coach_output_json_schema(lift: str, catalog: FaultCatalog | None = None) -> dict:
@@ -66,7 +70,7 @@ def coach_output_json_schema(lift: str, catalog: FaultCatalog | None = None) -> 
         "additionalProperties": False,
         "required": list(COACH_OUTPUT_FIELDS),
         "properties": {
-            "lift": {"enum": list(LIFTS)},
+            "lift": {"enum": [lift] if lift in UPPER_BODY_LIFTS else list(ORIGINAL_LIFTS)},
             "camera_angle": {"enum": ["side", "front", "angled"]},
             "rep_count": {"type": "integer", "minimum": 0},
             "top_fault_id": {"anyOf": [{"enum": ids}, {"type": "null"}]},
@@ -92,16 +96,17 @@ def _schema_issue(err: ValidationError) -> ValidationIssue:
     return ValidationIssue("schema", "reply doesn't match the JSON schema: " + "; ".join(parts))
 
 
-def validate_output_dict(data) -> tuple[CoachOutput | None, list[ValidationIssue]]:
+def validate_output_dict(data, *, lift: str | None = None) -> tuple[CoachOutput | None, list[ValidationIssue]]:
     if not isinstance(data, dict):
         return None, [ValidationIssue("schema", "reply must be a single JSON object")]
     try:
-        return CoachOutput.model_validate(data), []
+        schema = UpperBodyCoachOutput if lift in UPPER_BODY_LIFTS else CoachOutput
+        return schema.model_validate(data), []
     except ValidationError as err:
         return None, [_schema_issue(err)]
 
 
-def parse_coach_output(text: str) -> tuple[CoachOutput | None, list[ValidationIssue]]:
+def parse_coach_output(text: str, *, lift: str | None = None) -> tuple[CoachOutput | None, list[ValidationIssue]]:
     """Parses a raw LLM reply. Never raises: bad replies come back as issues."""
     m = _FENCE.match(text or "")
     body = m.group(1) if m else (text or "")
@@ -109,4 +114,4 @@ def parse_coach_output(text: str) -> tuple[CoachOutput | None, list[ValidationIs
         data = json.loads(body)
     except json.JSONDecodeError as err:
         return None, [ValidationIssue("invalid_json", f"reply was not valid JSON ({err.msg}); reply with JSON only")]
-    return validate_output_dict(data)
+    return validate_output_dict(data, lift=lift)

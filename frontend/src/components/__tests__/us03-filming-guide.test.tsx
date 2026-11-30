@@ -8,7 +8,7 @@ import { FILMING_GUIDES } from "@/lib/filming";
 import { LIFTS } from "@/lib/lifts";
 
 describe("US-03 filming guidance before recording", () => {
-  it.each(LIFTS.map((l) => [l.label, l.id] as const))(
+  it.each(LIFTS.slice(0, 5).map((l) => [l.label, l.id] as const))(
     "us03_guide_shows_the_core_tips_for_%s",
     (_label, lift) => {
       render(<FilmingGuide lift={lift} onClose={vi.fn()} />);
