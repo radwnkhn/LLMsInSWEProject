@@ -10,6 +10,7 @@ from typing import Sequence
 
 import numpy as np
 
+from app.lifts import UPPER_BODY_LIFTS
 from app.pose import Landmark, PoseFrame
 from app.segmentation import SquatSegmentation, segment_squats, segment_squats_without_shins
 
@@ -452,6 +453,10 @@ def _r(v) -> float | None:
 
 
 def measure_set(frames: Sequence[PoseFrame], lift: str, fps: float) -> SetMeasurements:
+    if lift in UPPER_BODY_LIFTS:
+        from app.upper_body_exercises import measure_upper_body
+
+        return measure_upper_body(frames, lift, fps)
     frames = list(frames)
     camera = classify_camera_angle(frames)
     detected = detect_lift(frames)

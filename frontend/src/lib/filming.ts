@@ -1,6 +1,6 @@
 import type { Lift } from "@/lib/types";
 
-export type FilmingGuide = { tips: string[]; image: string; imageAlt: string; caption: string };
+export type FilmingGuide = { tips: string[]; image?: string; imageAlt?: string; caption: string };
 
 export const FILMING_GUIDES: Record<Lift, FilmingGuide> = {
   squat: {
@@ -57,5 +57,31 @@ export const FILMING_GUIDES: Record<Lift, FilmingGuide> = {
     image: "/framing/romanian_deadlift.svg",
     caption: "Side view · phone at hip height · bar and feet in frame",
     imageAlt: "Example of correct framing for a Romanian deadlift",
+  },
+  bicep_curl: {
+    tips: [
+      "Film a standing curl from a side view with the camera level at about waist height.",
+      "Keep your hip and the shoulder, elbow and wrist on the camera-facing side visible throughout the set.",
+      "Start with your arm down and include the full lowering phase. The count follows one visible arm.",
+      "Rep counting and form feedback are still being validated.",
+    ],
+    caption: "Side view · hips and camera-facing arm in frame",
+  },
+  push_up: {
+    tips: [
+      "Film a standard floor push-up from a side view. Put the phone near body height.",
+      "Keep your whole body in frame with the near shoulder, elbow, wrist, hip and ankle visible.",
+      "Start in a high plank on your toes and finish at the top after the last rep.",
+    ],
+    caption: "Side view · phone near floor level · whole body in frame",
+  },
+  lateral_raise: {
+    tips: [
+      "Film a standing two-arm lateral raise from a front view with the camera level at about waist height.",
+      "Keep your hips, shoulders and both arms in frame. Leave room for both wrists at the top of the raise.",
+      "Start and end with both arms down, and raise both arms together.",
+      "Rep counting and form feedback are still being validated.",
+    ],
+    caption: "Front view · hips and both arms in frame",
   },
 };

@@ -1,6 +1,7 @@
 """US-28: the database accepts the new lifts everywhere a lift is stored, and seeds their faults
 (memory and Supabase Postgres; the Postgres variant runs when TEST_DATABASE_URL is set)."""
 from app.faults import FAULTS
+from app.lifts import ORIGINAL_LIFTS
 from tests.test_setup02_repository import _analysis, _user, repo  # noqa: F401  (shared memory/postgres fixture)
 
 
@@ -17,6 +18,6 @@ def test_us28_repo_stores_uploads_analyses_and_removals_of_the_new_lifts(repo):
 
 def test_us28_repo_seeds_the_new_faults_after_the_existing_ones(repo):
     faults = repo.list_faults()
-    assert [f.lift for f in faults][-6:] == ["overhead_press"] * 3 + ["romanian_deadlift"] * 3
+    assert [f.lift for f in faults if f.lift in ORIGINAL_LIFTS][-6:] == ["overhead_press"] * 3 + ["romanian_deadlift"] * 3
     assert [f for f in faults if f.lift == "romanian_deadlift"] == list(FAULTS["romanian_deadlift"])
     assert [f for f in faults if f.lift == "overhead_press"] == list(FAULTS["overhead_press"])

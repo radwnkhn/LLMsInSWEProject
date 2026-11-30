@@ -31,7 +31,7 @@ def measurement_comparison(older: AnalysisRecord, newer: AnalysisRecord, older_r
     if older.lift in ("squat", "deadlift", "romanian_deadlift"):
         definitions.update(knee_angle_min_deg=("Knee angle", "°", "Minimum"),
                            hip_angle_min_deg=("Hip angle", "°", "Minimum"))
-    else:
+    elif older.lift in ("bench_press", "overhead_press"):
         definitions["elbow_angle_min_deg"] = ("Elbow angle", "°", "Minimum")
     for fault in catalog.all_for(older.lift):
         definitions[fault.metric] = (fault.metric_label, fault.unit or "thigh lengths",

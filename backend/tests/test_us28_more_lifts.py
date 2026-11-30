@@ -62,7 +62,7 @@ def codes(result):
 # ---- 1. [unit] [integration] the two lifts exist and are accepted ----
 
 def test_us28_backend_knows_the_two_new_lifts_after_the_existing_three():
-    assert LIFTS == ("squat", "deadlift", "bench_press", OHP, RDL)
+    assert LIFTS[:5] == ("squat", "deadlift", "bench_press", OHP, RDL)
     assert (LIFT_LABELS[OHP], LIFT_LABELS[RDL]) == ("Overhead Press", "Romanian Deadlift")
     assert (LIFT_NOUNS[OHP], LIFT_NOUNS[RDL]) == ("overhead press", "Romanian deadlift")
 

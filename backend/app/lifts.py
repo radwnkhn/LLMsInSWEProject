@@ -1,14 +1,19 @@
 """The lifts the app analyzes."""
-from typing import Literal
+from typing import Literal, get_args
 
-Lift = Literal["squat", "deadlift", "bench_press", "overhead_press", "romanian_deadlift"]
-# US-28 added the overhead press and the Romanian deadlift after the original three.
-LIFTS: tuple[str, ...] = ("squat", "deadlift", "bench_press", "overhead_press", "romanian_deadlift")
+OriginalLift = Literal["squat", "deadlift", "bench_press", "overhead_press", "romanian_deadlift"]
+UpperBodyLift = Literal["bicep_curl", "push_up", "lateral_raise"]
+Lift = OriginalLift | UpperBodyLift
+ORIGINAL_LIFTS: tuple[str, ...] = get_args(OriginalLift)
+UPPER_BODY_LIFTS: tuple[str, ...] = get_args(UpperBodyLift)
+LIFTS = (*ORIGINAL_LIFTS, *UPPER_BODY_LIFTS)
 LIFT_LABELS = {"squat": "Squat", "deadlift": "Deadlift", "bench_press": "Bench Press",
-               "overhead_press": "Overhead Press", "romanian_deadlift": "Romanian Deadlift"}
+               "overhead_press": "Overhead Press", "romanian_deadlift": "Romanian Deadlift",
+               "bicep_curl": "Bicep Curl", "push_up": "Push-up", "lateral_raise": "Lateral Raise"}
 # Used in sentences: "the video shows a bench press".
 LIFT_NOUNS = {"squat": "squat", "deadlift": "deadlift", "bench_press": "bench press",
-              "overhead_press": "overhead press", "romanian_deadlift": "Romanian deadlift"}
+              "overhead_press": "overhead press", "romanian_deadlift": "Romanian deadlift",
+              "bicep_curl": "bicep curl", "push_up": "push-up", "lateral_raise": "lateral raise"}
 
 
 def with_article(noun: str) -> str:

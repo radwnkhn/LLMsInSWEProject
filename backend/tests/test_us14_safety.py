@@ -2,7 +2,7 @@
 import pytest
 
 from app.faults import faults_for
-from app.lifts import LIFTS
+from app.lifts import LIFTS, ORIGINAL_LIFTS
 from app.pipeline import analyze_set
 from app.results import build_result_view
 from app.testing.fakes import RuleFollowingLLM, synthetic_image
@@ -18,7 +18,11 @@ def test_us14_every_fault_is_tagged_safety_or_technique(lift):
     faults = faults_for(lift)
     assert faults
     assert all(f.category in ("safety", "technique") for f in faults)
-    assert any(f.category == "safety" for f in faults), f"{lift} needs at least one safety fault"
+
+
+@pytest.mark.parametrize("lift", ORIGINAL_LIFTS)
+def test_us14_original_lifts_keep_their_safety_faults(lift):
+    assert any(f.category == "safety" for f in faults_for(lift))
 
 
 def test_us14_known_safety_faults():

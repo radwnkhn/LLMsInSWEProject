@@ -6,6 +6,9 @@ export const LIFTS: { id: Lift; label: string; noun: string }[] = [
   { id: "bench_press", label: "Bench Press", noun: "bench press" },
   { id: "overhead_press", label: "Overhead Press", noun: "overhead press" },
   { id: "romanian_deadlift", label: "Romanian Deadlift", noun: "Romanian deadlift" },
+  { id: "bicep_curl", label: "Bicep Curl", noun: "bicep curl" },
+  { id: "push_up", label: "Push-up", noun: "push-up" },
+  { id: "lateral_raise", label: "Lateral Raise", noun: "lateral raise" },
 ];
 
 export function liftLabel(id: Lift): string {

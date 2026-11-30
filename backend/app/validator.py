@@ -87,7 +87,8 @@ def measurement_issues(m: SetMeasurements, *, include_form: bool = True) -> list
 
 
 def validate(raw: str | dict, ctx: ValidationContext) -> ValidationResult:
-    out, issues = parse_coach_output(raw) if isinstance(raw, str) else validate_output_dict(raw)
+    parse = parse_coach_output if isinstance(raw, str) else validate_output_dict
+    out, issues = parse(raw, lift=ctx.lift)
     if out is None:
         return ValidationResult(issues=issues)
     issues = []
