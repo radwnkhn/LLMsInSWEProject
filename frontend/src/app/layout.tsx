@@ -20,7 +20,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
       <body className="antialiased">
         <NavBar />
-        <main className="animate-fade-up mx-auto w-full max-w-xl px-4 pt-8 pb-16 sm:px-5">{children}</main>
+        <main className="app-main">{children}</main>
       </body>
     </html>
   );

@@ -37,9 +37,9 @@ function Compare() {
   const { data, error } = state.key === key ? state : { data: null, error: null };
   if (!first || !second || error) return (
     <div className="flex flex-wrap gap-3 [&>p]:w-full">
-      <p role="alert" className="rounded-2xl border border-red-200 bg-red-50 p-5 text-red-800">{error ?? "Choose two uploads from your history."}</p>
+      <p role="alert" className={`${error ? "alert-error" : "alert-limited"} p-5`}>{error ?? "Choose two uploads from your history."}</p>
       {first && second && <button type="button" onClick={() => setReload((value) => value + 1)}
-        className="btn btn-primary">Retry</button>}
+        className="btn btn-danger">Retry</button>}
       <Link href="/history" className="btn btn-secondary">Back to history</Link>
     </div>
   );

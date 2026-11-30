@@ -14,31 +14,49 @@ export function FaultEvidence({ evidence }: { evidence: FaultView["evidence"] })
   </p>;
 }
 
-export function FeedbackDetails({ result }: { result: AnalysisResult }) {
+export function FeedbackDetails({ result, activeRep, onWatchRep }: {
+  result: AnalysisResult;
+  activeRep?: number | null;
+  onWatchRep?: (rep: number) => void;
+}) {
   const columns = result.measurement_columns ?? [];
   return (
-    <div className="space-y-5">
-      {result.explanation && !result.top_fix?.observation && <section aria-label="Set feedback" className="card space-y-2 p-5">
+    <div className="space-y-7 empty:hidden">
+      {result.explanation && !result.top_fix?.observation && <section aria-label="Set feedback" className="space-y-2 rounded-xl bg-sage p-5">
         <h2 className="section-title">Set feedback</h2>
         <p className="text-sm leading-relaxed text-zinc-700">{result.explanation}</p>
       </section>}
       {result.other_faults.length > 0 && <section aria-label="Other feedback" className="space-y-3">
         <h2 className="section-title">Other feedback</h2>
-        <p className="muted">Review these findings after addressing your top fix.</p>
-        <ul className="space-y-3">
-          {result.other_faults.map((fault) => <li key={fault.fault_id} className="card space-y-1.5 p-4 text-zinc-700">
-            <p className="font-semibold tracking-tight text-ink">{fault.title}</p>
-            {fault.safety && <span className="badge bg-red-500 text-white">Safety issue</span>}
-            <p className="text-xs text-zinc-500 tabular-nums">Reps {fault.reps.join(", ")}</p>
-            {fault.observation && <p className="text-sm">{fault.observation}</p>}
-            <FaultEvidence evidence={fault.evidence} />
-            {fault.corrections?.map((item) => <p key={item} className="text-sm">{item}</p>)}
-          </li>)}
+        <ul className="border-t border-forest/15">
+          {result.other_faults.map((fault) => {
+            const rep = fault.evidence?.rep ?? fault.reps[0];
+            const canWatch = onWatchRep && result.rep_breakdown?.rows.some((row) => row.rep === rep);
+            return (
+              <li key={fault.fault_id}>
+                <details className="coach-insight" data-active={activeRep != null && fault.reps.includes(activeRep)}>
+                  <summary>
+                    <span>{fault.title}</span>
+                    <span className="text-xs font-medium text-zinc-600">Reps {fault.reps.join(", ")}</span>
+                    {fault.safety && <span className="badge status-safety">Safety issue</span>}
+                  </summary>
+                  <div className="space-y-2 px-4 pb-4 text-sm">
+                    {fault.observation && <p>{fault.observation}</p>}
+                    <FaultEvidence evidence={fault.evidence} />
+                    {fault.corrections?.map((item) => <p key={item}>{item}</p>)}
+                    {canWatch && <button type="button" className="btn btn-secondary btn-sm" onClick={() => onWatchRep(rep)}>
+                      Watch rep {rep}
+                    </button>}
+                  </div>
+                </details>
+              </li>
+            );
+          })}
         </ul>
       </section>}
       {columns.length > 0 && result.measurements.length > 0 && <section aria-label="Measured movement" className="space-y-3">
         <h2 className="section-title">Rep measurements</h2>
-        <div className="card overflow-x-auto">
+        <div className="measurement-scroll" tabIndex={0} role="region" aria-label="Scrollable rep measurements">
           <table aria-label="Rep measurements" className="data-table">
             <thead className="border-b border-black/[0.06] bg-zinc-50/80"><tr>
               <th scope="col" className="px-4 py-2.5">Rep</th>
@@ -46,7 +64,7 @@ export function FeedbackDetails({ result }: { result: AnalysisResult }) {
                 {column.label}{column.unit && ` (${column.unit})`}
               </th>)}
             </tr></thead>
-            <tbody className="divide-y divide-black/[0.05]">{result.measurements.map((rep) => <tr key={rep.rep}>
+            <tbody className="divide-y divide-black/[0.08]">{result.measurements.map((rep) => <tr key={rep.rep} data-active={activeRep === rep.rep}>
               <th scope="row" className="px-4 py-2.5 tabular-nums">{rep.rep}</th>
               {columns.map((column) => <td key={column.metric} className="px-3 py-2.5 tabular-nums">
                 {measurement(rep.metrics[column.metric], column.unit)}

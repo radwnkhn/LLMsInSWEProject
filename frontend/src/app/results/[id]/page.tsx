@@ -63,7 +63,7 @@ export default function ResultsPage() {
     </div>
   );
   if (error) return (
-    <div role="alert" className="space-y-3 rounded-2xl border border-red-200 bg-red-50 p-5 text-red-800">
+    <div role="alert" className="alert-error space-y-3 p-5">
       <p>{error}</p>
       <button type="button" onClick={() => setReload((value) => value + 1)}
         className="btn btn-danger">Retry</button>

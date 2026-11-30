@@ -13,6 +13,19 @@ function isComparable(item: HistoryItem) {
   return item.status === "done" && Boolean(item.final_status) && item.final_status !== "unanalyzable";
 }
 
+const ANALYSIS_STATUS_STYLE = {
+  passed_first_try: "status-success",
+  passed_after_retry: "status-success",
+  fallback: "status-limited",
+  unanalyzable: "status-limited",
+} satisfies Record<NonNullable<HistoryItem["final_status"]>, string>;
+
+function statusStyle(item: HistoryItem) {
+  if (item.status === "done" && item.final_status) return ANALYSIS_STATUS_STYLE[item.final_status];
+  if (item.status === "failed") return "status-error";
+  return "border-transparent bg-black/[0.05] text-zinc-700";
+}
+
 export function HistoryList({ items, onDelete }: { items: HistoryItem[]; onDelete?: (uploadId: string) => Promise<void> }) {
   const [lift, setLift] = useState("all");
   const [comparing, setComparing] = useState(false);
@@ -42,25 +55,31 @@ export function HistoryList({ items, onDelete }: { items: HistoryItem[]; onDelet
         </button>
       )}
       </div>
-      {items.length > 0 && <p className="muted">Open an upload to view its feedback. Comparing sets is optional.</p>}
       {comparing && <p className="muted">Select two completed uploads of the same lift to compare.</p>}
       {shown.length === 0 && <p className="muted">{items.length ? "No uploads yet for this lift." : "No uploads yet."}</p>}
-      <ul className="space-y-3 empty:hidden">
+      <ul className="history-feed empty:hidden">
         {shown.map((i) => (
-          <li key={i.analysis_id} className="card card-hover overflow-hidden">
-            <Link href={`/results/${i.analysis_id}`} className="block space-y-1 px-4 pt-4 pb-3">
-              <span className="flex items-center justify-between gap-2 text-xs text-zinc-500">
-                <span>{formatDate(i.created_at)}</span>
-                <span className="badge bg-black/[0.05] text-zinc-700">{i.status_label}</span>
+          <li key={i.analysis_id} data-lift={i.lift} className="history-entry">
+            <Link href={`/results/${encodeURIComponent(i.analysis_id)}`} className="history-entry-link">
+              <span className="grid min-w-0 gap-1">
+                <span className="flex flex-wrap items-center gap-2 text-xs text-zinc-600">
+                  <span>{formatDate(i.created_at)}</span>
+                  <span className={`badge ${statusStyle(i)}`}>{i.status_label}</span>
+                </span>
+                <strong className="text-xl tracking-tight text-ink sm:text-2xl">{i.lift_label}</strong>
+                {i.top_fix_title && <span className="text-sm text-zinc-700">{i.top_fix_title}</span>}
+                <span className="mt-1 inline-flex items-center gap-1 text-sm font-semibold text-forest">
+                  {i.status === "queued" || i.status === "processing" ? "View progress" : i.status === "failed" ? "View analysis" : "View feedback"}
+                  <span aria-hidden="true">↗</span>
+                </span>
               </span>
-              <span className="block text-base font-semibold tracking-tight text-ink">{`${i.lift_label} · ${i.rep_count ?? "–"} reps`}</span>
-              {i.top_fix_title && <span className="block text-sm text-zinc-600">{i.top_fix_title}</span>}
-              <span className="mt-1.5 inline-flex items-center gap-1 text-sm font-semibold text-ink">
-                {i.status === "queued" || i.status === "processing" ? "View progress" : i.status === "failed" ? "View analysis" : "View feedback"}
-                <span aria-hidden="true">→</span>
-              </span>
+              {i.rep_count !== null && isComparable(i) && (
+                <span className="flex items-baseline gap-1 rounded-lg bg-[var(--lift-tint)] px-2.5 py-2 text-xs font-semibold text-forest">
+                  <strong className="text-2xl leading-none tracking-tight tabular-nums">{i.rep_count}</strong>{" "}reps
+                </span>
+              )}
             </Link>
-            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-black/[0.05] bg-zinc-50/60 px-4 py-2 empty:hidden">
+            <div className="flex flex-wrap items-center justify-between gap-2 px-3 pb-2 empty:hidden sm:px-5">
             {comparing && <label className="flex w-fit items-center gap-2 text-sm text-zinc-700">
               <input type="checkbox" checked={selected.includes(i.analysis_id)} onChange={() => toggle(i.analysis_id)}
                 aria-label={`Select ${i.lift_label} upload from ${formatDate(i.created_at)} for comparison`}

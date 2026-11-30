@@ -37,7 +37,7 @@ export function FeedbackForm({ initial, onSubmit, showCueQuestion = true }: Prop
         <legend className="field-label">How helpful was this feedback?</legend>
         <div className="mt-2.5 grid grid-cols-5 gap-2">
           {[1, 2, 3, 4, 5].map((n) => (
-            <label key={n} className="tile justify-center px-2 py-2.5 tabular-nums has-[:checked]:border-ink has-[:checked]:bg-ink has-[:checked]:text-white">
+            <label key={n} className="tile justify-center px-2 py-2.5 tabular-nums">
               <input type="radio" name="rating" value={String(n)} checked={rating === n} onChange={() => setRating(n)} />
               {n}
             </label>
@@ -49,7 +49,7 @@ export function FeedbackForm({ initial, onSubmit, showCueQuestion = true }: Prop
           <legend className="field-label">Did you try the cue?</legend>
           <div className="mt-2.5 flex flex-wrap gap-2">
             {TRIED.map((t) => (
-              <label key={t.value} className="tile px-3 py-2 has-[:checked]:border-ink has-[:checked]:bg-ink has-[:checked]:text-white">
+              <label key={t.value} className="tile px-3 py-2">
                 <input type="radio" name="tried_cue" value={t.value} checked={tried === t.value} onChange={() => setTried(t.value)} />
                 {t.label}
               </label>
@@ -61,7 +61,7 @@ export function FeedbackForm({ initial, onSubmit, showCueQuestion = true }: Prop
         className="btn btn-primary">
         {initial ? "Update feedback" : "Send feedback"}
       </button>
-      {sent && <p className="alert-ok">Thanks for the feedback!</p>}
+      {sent && <p role="status" className="alert-ok">Thanks for the feedback!</p>}
       {error && <p role="alert" className="alert-error">{error}</p>}
     </form>
   );
