@@ -43,6 +43,29 @@ describe("US-19 live processing status", () => {
     expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "42");
   });
 
+  it("us19_after_the_bytes_are_sent_shows_that_the_video_is_being_prepared", async () => {
+    let report: UploadArgs["onProgress"] = () => {};
+    const upload = vi.fn((args: UploadArgs) => {
+      report = args.onProgress;
+      return new Promise<{ analysis_id: string }>(() => {});
+    });
+    render(<UploadForm upload={upload} readDuration={async () => 10} />);
+    await userEvent.click(screen.getByLabelText("Squat"));
+    await userEvent.click(screen.getByRole("button", { name: "Got it" }));
+    await userEvent.upload(screen.getByLabelText("Video of your set"), videoFile());
+    await userEvent.click(screen.getByRole("button", { name: "Upload" }));
+    act(() => report(99));
+    expect(screen.getByRole("status")).toHaveTextContent("Uploading your video…");
+    act(() => report(100));
+    // The server now blurs faces and tracks joints before the results page opens.
+    expect(screen.getByRole("status")).toHaveTextContent("Preparing your video…");
+    expect(screen.getByText("Blurring faces and tracking your joints")).toBeInTheDocument();
+    const list = screen.getByRole("list", { name: "Analysis progress" });
+    expect(within(list).getAllByRole("listitem").map((item) => item.textContent)).toEqual(steps);
+    expect(within(list).getByText("Measuring")).toHaveAttribute("aria-current", "step");
+    expect(within(list).getByLabelText("Uploading complete")).toBeInTheDocument();
+  });
+
   it.each(["measuring", "writing_feedback", "checking"] as const)("us19_highlights_the_actual_%s_step", (processing_stage) => {
     render(<ResultsView result={passedResult({ status: "processing", processing_stage })} onFeedback={noop} />);
     const list = screen.getByRole("list", { name: "Analysis progress" });

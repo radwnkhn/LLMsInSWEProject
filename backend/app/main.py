@@ -11,6 +11,7 @@ import random
 import re
 import tempfile
 import uuid
+from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, time, timedelta, timezone
 from typing import Literal
 
@@ -376,6 +377,7 @@ def create_app(services: Services) -> FastAPI:
         compressed = tmp.name + ".stored.mp4"
         blurred = tmp.name + ".blurred.mp4"
         prepared = None
+        local_copy = None  # handed to the analysis job once the upload is saved; every other file is removed here
         try:
             with tmp, file.file:
                 size = 0
@@ -407,13 +409,23 @@ def create_app(services: Services) -> FastAPI:
                     log.exception("compressing upload failed")
                     raise HTTPException(422, UNREADABLE_MESSAGE)
             if blur_faces:
+                # Pose estimation and face blurring both read the unblurred video and don't depend on each other,
+                # so they run at the same time. A pose failure is still reported first, as when they ran in order.
+                blur_error = None
+                with ThreadPoolExecutor(max_workers=1) as pool:
+                    pose_job = pool.submit(read_poses, services.video, stored, file.filename, trim_start, trim_end)
+                    try:
+                        services.blur_video(stored, blurred)
+                    except Exception as err:
+                        blur_error = err
+                    try:
+                        poses = pose_job.result()
+                    except Exception:
+                        log.exception("preparing poses before face blurring failed")
+                        raise HTTPException(422, "We couldn't prepare this video for analysis. Please try again.")
                 try:
-                    poses = read_poses(services.video, stored, file.filename, trim_start, trim_end)
-                except Exception:
-                    log.exception("preparing poses before face blurring failed")
-                    raise HTTPException(422, "We couldn't prepare this video for analysis. Please try again.")
-                try:
-                    services.blur_video(stored, blurred)
+                    if blur_error is not None:
+                        raise blur_error
                     prepared = PreparedPoses(poses.fps, services.video.match_blurred_frames(blurred, poses.frames))
                 except Exception:
                     log.exception("blurring faces or matching blurred frames failed")
@@ -427,15 +439,17 @@ def create_app(services: Services) -> FastAPI:
             except httpx.HTTPError:
                 log.exception("storing upload failed")
                 raise HTTPException(502, STORAGE_MESSAGE)
+            services.repo.create_upload(upload_id, user.id, lift, path, file.filename, note or None,
+                                        trim_start=trim_start, trim_end=trim_end)
+            services.repo.create_analysis(analysis_id, upload_id, user.id, lift)
+            # The analysis job reads the stored bytes from this local copy instead of downloading them again.
+            local_copy = stored
         finally:
             for leftover in (tmp.name, compressed, blurred):
-                if os.path.exists(leftover):
+                if leftover != local_copy and os.path.exists(leftover):
                     os.unlink(leftover)
 
-        services.repo.create_upload(upload_id, user.id, lift, path, file.filename, note or None,
-                                    trim_start=trim_start, trim_end=trim_end)
-        services.repo.create_analysis(analysis_id, upload_id, user.id, lift)
-        background.add_task(process_analysis, services, analysis_id, prepared)
+        background.add_task(process_analysis, services, analysis_id, prepared, local_copy)
         return {"upload_id": upload_id, "analysis_id": analysis_id, "status": "queued"}
 
     @app.get("/analyses/{analysis_id}")

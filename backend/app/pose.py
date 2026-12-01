@@ -64,9 +64,10 @@ def _foreground_joints(mask_image, marks: dict[str, Landmark]) -> frozenset[str]
 
 
 def _to_mp_image(bgr: np.ndarray):
+    import cv2
     import mediapipe as mp
 
-    rgb = np.ascontiguousarray(bgr[:, :, ::-1])
+    rgb = cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB)  # the same pixels as bgr[:, :, ::-1], converted faster
     return mp.Image(image_format=mp.ImageFormat.SRGB, data=rgb)
 
 
