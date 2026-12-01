@@ -13,10 +13,10 @@ function Upload() {
   const params = useSearchParams();
   const lift = params.get("lift");
   return (
-    <div className="space-y-7">
-      <header className="space-y-2">
-        <h1 className="page-title">Check your form</h1>
-        <p className="muted">Film a set, pick the lift, and get one measured fix with a cue for your next set.</p>
+    <div className="training-page upload-page">
+      <header className="training-masthead">
+        <h1 className="display-title">Check your form</h1>
+        <p>Choose a lift and upload a set to get a correction and a cue for your next set.</p>
       </header>
       <UploadForm
         initialLift={isLift(lift) ? lift : null}

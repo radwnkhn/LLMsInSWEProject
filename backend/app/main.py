@@ -34,11 +34,13 @@ from app.lifts import LIFT_LABELS, LIFTS
 from app.metrics import build_metrics, seven_day_return
 from app.moderation import MAX_REMOVAL_NOTE_LENGTH, REMOVAL_REASONS, daily_usage, removed_detail
 from app.pricing import AttemptUsage, summarize_costs
+from app.privacy import FACE_BLUR_MESSAGE
 from app.repository import AdminAnalysisRow
 from app.safety import MAX_NOTE_LENGTH
 from app.services import Services
-from app.uploads import (DURATION_MESSAGE, MAX_DURATION_SECONDS, SIZE_MESSAGE, STORAGE_MESSAGE, TYPE_MESSAGE,
-                         UNREADABLE_MESSAGE, VIDEO_TYPES, process_analysis, rep_measurements_view, video_extension)
+from app.uploads import (BLURRED_REUPLOAD_MESSAGE, DURATION_MESSAGE, MAX_DURATION_SECONDS, SIZE_MESSAGE,
+                         STORAGE_MESSAGE, TYPE_MESSAGE, UNREADABLE_MESSAGE, VIDEO_TYPES, PreparedPoses,
+                         process_analysis, read_poses, rep_measurements_view, video_extension)
 from app.video import VideoUnreadable
 
 log = logging.getLogger(__name__)
@@ -301,10 +303,13 @@ def create_app(services: Services) -> FastAPI:
     def analysis_view(request: Request, a, user_id: str) -> dict:
         upload = services.repo.get_upload(a.upload_id)
         view = {**EMPTY_RESULT, **copy.deepcopy(a.result or {})}
+        requires_reupload = a.status == "failed" and a.error == BLURRED_REUPLOAD_MESSAGE
         view.update(analysis_id=a.id, created_at=a.created_at.isoformat() if a.created_at else None, status=a.status,
                     final_status=a.final_status, processing_stage=a.processing_stage,
                     lift=a.lift, lift_label=LIFT_LABELS[a.lift],
                     error="Analysis failed" if a.status == "failed" else None)
+        if requires_reupload:
+            view.update(error=BLURRED_REUPLOAD_MESSAGE, requires_reupload=True)
         view["video_url"] = absolute(request, services.storage.signed_url(upload.video_path))
         if view["annotated_frame"] and a.frame_path:
             view["annotated_frame"]["image_url"] = absolute(request, services.storage.signed_url(a.frame_path))
@@ -351,13 +356,14 @@ def create_app(services: Services) -> FastAPI:
     @app.post("/uploads", status_code=201)
     def create_upload(background: BackgroundTasks, user: AuthUser = Depends(current_user),
                       file: UploadFile = File(...), lift: str = Form(...), note: str | None = Form(None),
-                      trim_start: float | None = Form(None), trim_end: float | None = Form(None)):
+                      trim_start: float | None = Form(None), trim_end: float | None = Form(None),
+                      blur_faces: bool = Form(True)):
         with services.repo.user_lock(user.id):
             if services.repo.get_user(user.id) is None:
                 raise HTTPException(401, "Please log in")
-            return store_upload(background, user, file, lift, note, trim_start, trim_end)
+            return store_upload(background, user, file, lift, note, trim_start, trim_end, blur_faces)
 
-    def store_upload(background, user, file, lift, note, trim_start, trim_end):
+    def store_upload(background, user, file, lift, note, trim_start, trim_end, blur_faces):
         if lift not in LIFTS:
             raise HTTPException(422, f"Choose one of: {', '.join(LIFTS)}")
         if note is not None and len(note) > MAX_NOTE_LENGTH:
@@ -366,15 +372,18 @@ def create_app(services: Services) -> FastAPI:
         if ext is None:
             raise HTTPException(415, TYPE_MESSAGE)
 
-        with tempfile.NamedTemporaryFile(suffix=ext, delete=False) as tmp:
-            size = 0
-            while chunk := file.file.read(CHUNK):
-                size += len(chunk)
-                if size > services.max_upload_bytes:
-                    break
-                tmp.write(chunk)
+        tmp = tempfile.NamedTemporaryFile(suffix=ext, delete=False)
         compressed = tmp.name + ".stored.mp4"
+        blurred = tmp.name + ".blurred.mp4"
+        prepared = None
         try:
+            with tmp, file.file:
+                size = 0
+                while chunk := file.file.read(CHUNK):
+                    size += len(chunk)
+                    if size > services.max_upload_bytes:
+                        break
+                    tmp.write(chunk)
             if size > services.max_upload_bytes:
                 raise HTTPException(413, SIZE_MESSAGE)
             try:
@@ -397,6 +406,19 @@ def create_app(services: Services) -> FastAPI:
                 except VideoUnreadable:
                     log.exception("compressing upload failed")
                     raise HTTPException(422, UNREADABLE_MESSAGE)
+            if blur_faces:
+                try:
+                    poses = read_poses(services.video, stored, file.filename, trim_start, trim_end)
+                except Exception:
+                    log.exception("preparing poses before face blurring failed")
+                    raise HTTPException(422, "We couldn't prepare this video for analysis. Please try again.")
+                try:
+                    services.blur_video(stored, blurred)
+                    prepared = PreparedPoses(poses.fps, services.video.match_blurred_frames(blurred, poses.frames))
+                except Exception:
+                    log.exception("blurring faces or matching blurred frames failed")
+                    raise HTTPException(422, FACE_BLUR_MESSAGE)
+                stored, stored_ext, content_type = blurred, STORED_EXTENSION, STORED_CONTENT_TYPE
             upload_id, analysis_id = str(uuid.uuid4()), str(uuid.uuid4())
             path = f"{user.id}/{upload_id}{stored_ext}"
             try:
@@ -406,14 +428,14 @@ def create_app(services: Services) -> FastAPI:
                 log.exception("storing upload failed")
                 raise HTTPException(502, STORAGE_MESSAGE)
         finally:
-            for leftover in (tmp.name, compressed):
+            for leftover in (tmp.name, compressed, blurred):
                 if os.path.exists(leftover):
                     os.unlink(leftover)
 
         services.repo.create_upload(upload_id, user.id, lift, path, file.filename, note or None,
                                     trim_start=trim_start, trim_end=trim_end)
         services.repo.create_analysis(analysis_id, upload_id, user.id, lift)
-        background.add_task(process_analysis, services, analysis_id)
+        background.add_task(process_analysis, services, analysis_id, prepared)
         return {"upload_id": upload_id, "analysis_id": analysis_id, "status": "queued"}
 
     @app.get("/analyses/{analysis_id}")
@@ -428,6 +450,8 @@ def create_app(services: Services) -> FastAPI:
             original = own_analysis(analysis_id, user)
             if original.status != "failed":
                 raise HTTPException(409, "Only failed analyses can be retried")
+            if original.error == BLURRED_REUPLOAD_MESSAGE:
+                raise HTTPException(409, BLURRED_REUPLOAD_MESSAGE)
             # A fresh analysis preserves the failed attempt and avoids duplicate measurements/logs.
             new_id = str(uuid.uuid4())
             services.repo.create_analysis(new_id, original.upload_id, user.id, original.lift)

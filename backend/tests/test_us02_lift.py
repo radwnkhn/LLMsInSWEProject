@@ -8,7 +8,8 @@ from tests.helpers import signup, upload, upload_ok
 def test_us02_backend_knows_the_supported_lifts():
     # US-28 added overhead press and Romanian deadlift after the original three ("exactly three" before US-28).
     assert LIFTS[:3] == ("squat", "deadlift", "bench_press")
-    assert [LIFT_LABELS[l] for l in LIFTS] == ["Squat", "Deadlift", "Bench Press", "Overhead Press", "Romanian Deadlift"]
+    assert [LIFT_LABELS[l] for l in LIFTS[:5]] == ["Squat", "Deadlift", "Bench Press", "Overhead Press", "Romanian Deadlift"]
+    assert LIFTS[5:] == ("bicep_curl", "push_up", "lateral_raise")
 
 
 # ---- [integration] the selected lift is saved with the upload and passed to the analysis ----

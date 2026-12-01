@@ -20,12 +20,13 @@ export async function signUp(page: Page, { admin = false, trainer = false } = {}
   return email;
 }
 
-export async function uploadSet(page: Page, { filename = "set.mp4", lift = "Squat", note = "" } = {}) {
+export async function uploadSet(page: Page, { filename = "set.mp4", lift = "Squat", note = "", blurFaces = true } = {}) {
   await page.goto("/upload");
   await page.getByLabel(lift, { exact: true }).check();
   await page.getByRole("button", { name: "Got it" }).click();
   if (note) await page.getByLabel("Anything we should know? (optional)").fill(note);
   await page.getByLabel("Video of your set").setInputFiles({ name: filename, mimeType: "video/mp4", buffer: CLIP });
+  if (!blurFaces) await page.getByRole("checkbox", { name: "Blur faces" }).uncheck();
   await page.getByRole("button", { name: "Upload" }).click();
   await expect(page).toHaveURL(/\/results\/[\w-]+$/);
   await expect(page.getByRole("status")).toHaveCount(0, { timeout: 30_000 });

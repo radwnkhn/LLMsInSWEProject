@@ -24,6 +24,9 @@ BENCH = "https://www.strongerbyscience.com/how-to-bench/"
 NSCA = "https://www.nsca.com/contentassets/116c55d64e1343d2b264e05aaf158a91/basics_of_strength_and_conditioning_manual.pdf"
 OHP = "https://www.acefitness.org/resources/everyone/exercise-library/71/standing-shoulder-press/"
 RDL = "https://www.acefitness.org/resources/everyone/exercise-library/317/romanian-deadlift/"
+CURL = "https://www.acefitness.org/resources/everyone/exercise-library/70/bicep-curl/"
+PUSH_UP = "https://www.acefitness.org/resources/everyone/exercise-library/41/push-up/"
+RAISE = "https://www.acefitness.org/resources/everyone/exercise-library/26/lateral-raise/"
 NO_FAULT_OBSERVATION = "No supported faults were identified in the checks this view could measure."
 CUSTOM_RULE = CoachingRule("The saved measurement flagged the listed repetitions.",
                            "Review the marked rep before choosing a technique change.",
@@ -106,6 +109,30 @@ RULES: dict[tuple[str, str], CoachingRule] = {
     ("romanian_deadlift", "bar_path_drift"): CoachingRule(
         "The hand position shifted horizontally in the side view.", "As you hinge, guide the load near the thighs and shins.",
         "Guide the weight close to your legs", (RDL,), title="Hand position shifts during the hinge"),
+    ("bicep_curl", "curl_upper_arm_moves"): CoachingRule(
+        "The visible upper arm moved away from the torso during the curl.",
+        "For a strict standing curl, keep your upper arm close to your side as you lift.",
+        "Keep your upper arm close to your side", (CURL,)),
+    ("bicep_curl", "curl_incomplete_lowering"): CoachingRule(
+        "The visible elbow stayed bent at the end of the lowering phase.",
+        "Lower the weight slowly until the elbow is comfortably straight.",
+        "Lower slowly until your arm is comfortably straight", (CURL,)),
+    ("push_up", "push_up_shallow"): CoachingRule(
+        "The visible elbow stayed relatively open at the bottom.",
+        "For a full-range push-up, bend your elbows to lower your chest through a comfortable range.",
+        "Lower your chest smoothly through a comfortable range", (PUSH_UP,)),
+    ("push_up", "push_up_hips_out_of_line"): CoachingRule(
+        "The side view showed a bend at the hips during the push-up.",
+        "Brace lightly and move your shoulders and hips together as you lower and press.",
+        "Move your shoulders and hips together", (PUSH_UP,)),
+    ("lateral_raise", "raise_below_target"): CoachingRule(
+        "An upper arm stayed below the shoulder-height target in the front view.",
+        "For a shoulder-height raise, lift your upper arms toward shoulder height within a comfortable range.",
+        "Raise your upper arms toward shoulder height", (RAISE,)),
+    ("lateral_raise", "raise_elbows_fold"): CoachingRule(
+        "An elbow showed a large bend near the top of the raise.",
+        "Keep a small, comfortable bend in your elbows as you raise and lower the weights.",
+        "Keep a small bend in your elbows", (RAISE,)),
 }
 
 

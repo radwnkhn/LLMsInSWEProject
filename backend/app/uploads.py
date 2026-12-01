@@ -4,7 +4,7 @@ from __future__ import annotations
 import logging
 import os
 import tempfile
-from dataclasses import replace
+from dataclasses import dataclass, replace
 from datetime import datetime, timezone
 
 import httpx
@@ -13,7 +13,9 @@ from app.faults import FaultCatalog
 from app.measure import RepMeasurement
 from app.overlay import build_pose_overlay
 from app.pipeline import analyze_set
+from app.pose import PoseFrame
 from app.results import build_result_view
+from app.video import VideoBackend
 
 log = logging.getLogger(__name__)
 
@@ -25,6 +27,20 @@ DURATION_MESSAGE = "Videos must be 60 seconds or shorter"
 SIZE_MESSAGE = "Videos must be 200 MB or smaller"
 UNREADABLE_MESSAGE = "We couldn't read that video. Please try another file."
 STORAGE_MESSAGE = "We couldn't save your video. Please try again."
+BLURRED_REUPLOAD_MESSAGE = "Upload the original video again to retry this blurred analysis."
+
+
+@dataclass(frozen=True)
+class PreparedPoses:
+    fps: float
+    frames: list[PoseFrame]
+
+
+def read_poses(video: VideoBackend, path: str, filename: str,
+               trim_start: float | None, trim_end: float | None) -> PreparedPoses:
+    info = video.probe(path)
+    selection = {} if trim_start is None else {"start_time": trim_start, "end_time": trim_end}
+    return PreparedPoses(info.fps, video.poses(path, info, filename, **selection))
 
 
 def video_extension(filename: str | None) -> str | None:
@@ -32,7 +48,7 @@ def video_extension(filename: str | None) -> str | None:
     return ext if ext in VIDEO_TYPES else None
 
 
-def process_analysis(services, analysis_id: str) -> None:
+def process_analysis(services, analysis_id: str, prepared: PreparedPoses | None = None) -> None:
     """Runs the full pipeline for one analysis and stores everything it produced."""
     repo, storage = services.repo, services.storage
     analysis = repo.get_analysis(analysis_id)
@@ -45,10 +61,9 @@ def process_analysis(services, analysis_id: str) -> None:
         with tempfile.NamedTemporaryFile(suffix=os.path.splitext(upload.video_path)[1], delete=False) as f:
             f.write(storage.download(upload.video_path))
             path = f.name
-        info = services.video.probe(path)
-        selection = {} if upload.trim_start is None else {"start_time": upload.trim_start, "end_time": upload.trim_end}
-        frames = services.video.poses(path, info, upload.filename, **selection)
-        outcome = analyze_set(frames, analysis.lift, upload.note, services.llm, fps=info.fps,
+        poses = prepared or read_poses(services.video, path, upload.filename, upload.trim_start, upload.trim_end)
+        frames = poses.frames
+        outcome = analyze_set(frames, analysis.lift, upload.note, services.llm, fps=poses.fps,
                               frame_loader=lambda i: services.video.frame(path, i),
                               on_stage=lambda stage: repo.update_analysis(analysis_id, processing_stage=stage),
                               catalog=catalog)
@@ -87,7 +102,8 @@ def process_analysis(services, analysis_id: str) -> None:
         )
     except Exception as err:  # the job must never leave an analysis stuck in "processing"
         log.exception("analysis %s failed", analysis_id)
-        repo.update_analysis(analysis_id, status="failed", processing_stage=None, error=str(err) or err.__class__.__name__,
+        error = BLURRED_REUPLOAD_MESSAGE if prepared is not None else str(err) or err.__class__.__name__
+        repo.update_analysis(analysis_id, status="failed", processing_stage=None, error=error,
                              completed_at=datetime.now(timezone.utc))
     finally:
         if path:

@@ -5,8 +5,9 @@ import { useEffect, useRef, useState, type RefObject } from "react";
 import { drawPose } from "@/lib/pose-overlay";
 import type { PoseOverlay } from "@/lib/types";
 
-export function PoseVideo({ src, overlay, videoRef, startTime }: {
+export function PoseVideo({ src, overlay, videoRef, startTime, onTimeChange }: {
   src: string; overlay?: PoseOverlay | null; videoRef: RefObject<HTMLVideoElement | null>; startTime?: number;
+  onTimeChange?: (seconds: number) => void;
 }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [showOverlay, setShowOverlay] = useState(true);
@@ -69,18 +70,20 @@ export function PoseVideo({ src, overlay, videoRef, startTime }: {
 
   return (
     <section aria-label="Your video" className="space-y-2.5">
-      {available && <label className="tile w-fit py-2">
-        <input type="checkbox" checked={showOverlay} onChange={(event) => setShowOverlay(event.target.checked)}
-          />
-        Show pose overlay
-      </label>}
-      <div className="relative overflow-hidden rounded-2xl bg-black shadow-lg ring-1 ring-black/10">
+      <div className="evidence-player">
         <video ref={videoRef} src={src} controls playsInline preload="metadata" className="block h-auto w-full object-contain"
-          onLoadedMetadata={(event) => { if (startTime !== undefined) event.currentTarget.currentTime = startTime; }} />
+          onLoadedMetadata={(event) => { if (startTime !== undefined) event.currentTarget.currentTime = startTime; }}
+          onTimeUpdate={(event) => onTimeChange?.(event.currentTarget.currentTime)} />
         {available && showOverlay && <canvas ref={canvasRef} role="img" aria-label="Pose skeleton overlay"
           className="pointer-events-none absolute inset-0 h-full w-full" />}
       </div>
-      {available && <p className="text-xs text-zinc-500">Points mark visible joints; lines connect them as the video plays.</p>}
+      {available && <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+        <label className="inline-flex items-center gap-2 py-1 text-sm font-semibold">
+          <input type="checkbox" checked={showOverlay} onChange={(event) => setShowOverlay(event.target.checked)} />
+          Show pose overlay
+        </label>
+        <p className="text-xs text-zinc-600">Points mark visible joints; lines connect them as the video plays.</p>
+      </div>}
     </section>
   );
 }

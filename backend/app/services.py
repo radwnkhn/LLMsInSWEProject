@@ -3,13 +3,14 @@ from __future__ import annotations
 
 import os
 from dataclasses import dataclass, field
-from typing import Mapping
+from typing import Callable, Mapping
 
 from app.auth import AuthProvider, InMemoryAuth, SupabaseAuth
 from app.compress import FfmpegCompressor, VideoCompressor
 from app.config import Settings, load_settings
 from app.llm.client import LLMClient, make_llm_client
 from app.pricing import DEFAULT_PRICES_PATH, ModelPrice, PriceTable, load_price_table
+from app.privacy import blur_faces_in_video
 from app.repository import InMemoryRepository, PostgresRepository, Repository
 from app.storage import InMemoryStorage, Storage, SupabaseStorage
 from app.uploads import MAX_UPLOAD_BYTES
@@ -34,6 +35,7 @@ class Services:
     test_mode: bool = False
     cors_origins: tuple[str, ...] = field(default_factory=tuple)
     prices: PriceTable = field(default_factory=load_price_table)  # US-26: LLM prices per model
+    blur_video: Callable[[str, str], None] = blur_faces_in_video
 
 
 # The mocked LLMs report this model. It is priced only in tests and test mode, never in llm_prices.json.
@@ -42,11 +44,12 @@ MOCK_MODEL_PRICE = {"mock-coach": ModelPrice(input_per_million=1.0, output_per_m
 
 def build_test_services(**overrides) -> Services:
     """In-memory auth, database and storage; synthetic video backend; rule-following fake LLM."""
-    from app.testing.fakes import FakeVideoBackend, RuleFollowingLLM
+    from app.testing.fakes import FakeVideoBackend, RuleFollowingLLM, fake_blur_video
 
     services = Services(auth=InMemoryAuth(), repo=InMemoryRepository(), storage=InMemoryStorage(),
                         video=FakeVideoBackend(), llm=RuleFollowingLLM(), test_mode=True,
-                        prices=load_price_table(DEFAULT_PRICES_PATH).with_prices(MOCK_MODEL_PRICE))
+                        prices=load_price_table(DEFAULT_PRICES_PATH).with_prices(MOCK_MODEL_PRICE),
+                        blur_video=fake_blur_video)
     for name, value in overrides.items():
         setattr(services, name, value)
     return services

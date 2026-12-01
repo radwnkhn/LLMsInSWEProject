@@ -17,7 +17,7 @@ const NEW_LIFTS = [["overhead_press", "Overhead Press", "overhead press"],
 describe("US-28 more lifts", () => {
   it("us28_picker_offers_the_two_new_lifts_after_the_existing_three", () => {
     render(<LiftPicker value={null} onChange={vi.fn()} />);
-    expect(screen.getAllByRole("radio").map((o) => o.closest("label")?.textContent?.trim()))
+    expect(screen.getAllByRole("radio").slice(0, 5).map((o) => o.closest("label")?.textContent?.trim()))
       .toEqual(["Squat", "Deadlift", "Bench Press", "Overhead Press", "Romanian Deadlift"]);
   });
 

@@ -11,6 +11,7 @@ import { NotMeasured } from "@/components/NotMeasured";
 import { PreviousCuePrompt } from "@/components/PreviousCuePrompt";
 import { PoseVideo } from "@/components/PoseVideo";
 import { RepBreakdown } from "@/components/RepBreakdown";
+import { formatDate } from "@/lib/format";
 import type { AnalysisResult, FaultView, FeedbackAnswer, TriedCue } from "@/lib/types";
 
 type Props = {
@@ -20,7 +21,7 @@ type Props = {
   onRetry?: () => Promise<void>;
 };
 
-function FailedAnalysis({ onRetry }: { onRetry?: () => Promise<void> }) {
+function FailedAnalysis({ message, onRetry }: { message?: string | null; onRetry?: () => Promise<void> }) {
   const [retrying, setRetrying] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -38,8 +39,8 @@ function FailedAnalysis({ onRetry }: { onRetry?: () => Promise<void> }) {
   }
 
   return (
-    <div role="alert" className="space-y-3 rounded-2xl border border-red-200 bg-red-50 p-5 text-red-800">
-      <p>Something went wrong analyzing this video.</p>
+    <div role="alert" className="alert-error space-y-3 p-5">
+      <p>{message ?? "Something went wrong analyzing this video."}</p>
       {error && <p>{error}</p>}
       {onRetry ? (
         <button type="button" disabled={retrying} onClick={() => void retry()}
@@ -51,23 +52,21 @@ function FailedAnalysis({ onRetry }: { onRetry?: () => Promise<void> }) {
   );
 }
 
-function SafetyLabel() {
-  return <span className="badge bg-red-500 text-white shadow-sm">Safety issue</span>;
-}
-
-function TopFix({ fix, cue }: { fix: FaultView; cue: string | null }) {
+function TopFix({ fix, cue, watchRep }: {
+  fix: FaultView; cue: string | null; watchRep?: { rep: number; play: () => void };
+}) {
   const titleId = useId();
   return (
-    <section aria-labelledby={titleId} className="hero-card space-y-4">
-      <div className="relative flex items-center gap-2">
-        <h2 id={titleId} aria-label="Top fix" className="eyebrow text-volt-400">Top correction</h2>
-        {fix.safety && <SafetyLabel />}
+    <section aria-labelledby={titleId} className="coaching-panel">
+      <div className="flex flex-wrap items-center gap-2">
+        <h2 id={titleId} aria-label="Top fix" className="training-label mb-0 text-[#ffbfa5]">Top correction</h2>
+        {fix.safety && <span className="badge status-safety">Safety issue</span>}
       </div>
-      <p className="relative text-2xl leading-tight font-semibold tracking-tight">{fix.title}</p>
+      <p className="finding-title">{fix.title}</p>
       {fix.observation && <section aria-label="Set feedback" className="relative space-y-1.5 text-zinc-300">
         <h3 className="eyebrow text-zinc-400">What we observed</h3>
         <p className="text-[0.95rem] leading-relaxed text-zinc-100">{fix.observation}</p>
-        <p className="flex flex-wrap items-center gap-1.5 text-xs text-zinc-400">Affected reps {fix.reps.map((rep) => <span key={rep} className="badge bg-white/10 text-white tabular-nums">{rep}</span>)}</p>
+        <p className="text-xs text-zinc-300">Affected reps <span className="font-semibold tabular-nums text-white">{fix.reps.join(", ")}</span></p>
         <FaultEvidence evidence={fix.evidence} />
       </section>}
       {!!fix.corrections?.length && <div className="relative space-y-1.5">
@@ -75,90 +74,120 @@ function TopFix({ fix, cue }: { fix: FaultView; cue: string | null }) {
         {fix.corrections.map((item) => <p key={item} className="flex gap-2.5 text-sm leading-relaxed text-zinc-200"><span aria-hidden="true" className="mt-2 size-1.5 shrink-0 rounded-full bg-volt-400" />{item}</p>)}
       </div>}
       {cue && (
-        <div className="relative rounded-2xl bg-volt-400 px-4 py-3 text-ink shadow-[0_10px_30px_-12px_rgb(200_245_59/0.8)]">
-          <h3 className="eyebrow text-ink/60">Next-set cue</h3>
-          <p className="mt-0.5 text-base font-semibold" aria-label="Cue for your next set">{cue}</p>
+        <div className="coaching-cue">
+          <h3 className="eyebrow text-volt-200">Next-set cue</h3>
+          <p className="text-lg leading-snug font-semibold" aria-label="Cue for your next set">{cue}</p>
         </div>
       )}
       {!fix.observation && <div className="relative text-zinc-300"><FaultEvidence evidence={fix.evidence} /></div>}
+      {watchRep && <button type="button" className="btn btn-primary" onClick={watchRep.play}>
+        Watch rep {watchRep.rep} <span aria-hidden="true">▶</span>
+      </button>}
     </section>
   );
 }
 
 export function ResultsView({ result, onFeedback, onPreviousCueAnswer, onRetry }: Props) {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const [activeRep, setActiveRep] = useState<number | null>(null);
 
   if (result.status === "queued" || result.status === "processing") {
-    return <AnalysisProgress stage={result.processing_stage} />;
+    return <div className="training-page mx-auto max-w-3xl pt-8"><AnalysisProgress stage={result.processing_stage} /></div>;
   }
   if (result.status === "failed") {
-    return <FailedAnalysis onRetry={onRetry} />;
+    return result.requires_reupload ? <FailedAnalysis message={result.error} /> : <FailedAnalysis onRetry={onRetry} />;
+  }
+
+  function updateActiveRep(seconds: number) {
+    const row = result.rep_breakdown?.rows.find((rep) => seconds >= rep.start_time && seconds < rep.end_time);
+    setActiveRep(row?.rep ?? null);
   }
 
   function seek(seconds: number, play: boolean) {
+    updateActiveRep(seconds);
     const video = videoRef.current;
     if (!video) return;
     video.currentTime = seconds;
-    video.scrollIntoView?.({ behavior: "smooth", block: "center" });
+    const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    video.scrollIntoView?.({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
     if (play) video.play()?.catch(() => {});
   }
 
   const unanalyzable = result.final_status === "unanalyzable";
+  const showVideo = Boolean(result.video_url && !unanalyzable);
+  const hasCoaching = Boolean(result.top_fix || result.no_major_issues || result.previous_cue_prompt);
+  const hasEvidence = Boolean(showVideo || result.annotated_frame || result.rep_breakdown);
+  const citedRep = result.annotated_frame?.rep ?? result.top_fix?.evidence?.rep ?? result.top_fix?.reps[0];
+  const citedStart = result.annotated_frame?.rep_start_time
+    ?? result.rep_breakdown?.rows.find((row) => row.rep === citedRep)?.start_time;
   return (
-    <div className="space-y-6">
-      <header className="space-y-1.5">
-        <h1 className="page-title">{result.lift_label}</h1>
-        {!unanalyzable && result.rep_count !== null && <p className="badge bg-ink text-white tabular-nums">{result.rep_count} reps</p>}
-        {!unanalyzable && result.measurement_quality && <p className="text-xs text-zinc-500">Rep count and form measurements are estimates from video pose tracking.</p>}
-        {!unanalyzable && result.measurement_quality?.notes.map((note) => <p key={note} className="alert-warn">{note}</p>)}
+    <div className="training-page">
+      <header className="results-header">
+        <div className="min-w-0 space-y-2.5">
+          <p className="text-sm font-medium text-zinc-600">{formatDate(result.created_at)}{result.camera_angle && ` · ${result.camera_angle} view`}</p>
+          <h1 className="display-title">{result.lift_label}</h1>
+        </div>
+        {!unanalyzable && result.rep_count !== null && <p className="rep-stat"><strong>{result.rep_count}</strong>{" "}<span>reps</span></p>}
+        {!unanalyzable && result.measurement_quality && <p className="col-span-full text-sm text-zinc-600">Rep count and form measurements are estimates from video pose tracking.</p>}
       </header>
 
+      {!unanalyzable && result.measurement_quality?.notes.map((note) => <p key={note} className="alert-limited">{note}</p>)}
       {result.professional_message && (
-        <aside role="note" aria-label="See a professional" className="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
+        <aside role="note" aria-label="See a professional" className="alert-warn p-4">
           {result.professional_message}
         </aside>
       )}
 
       {unanalyzable && (
-        <section className="card space-y-3 p-5">
-          <h2 className="section-title">{result.unanalyzable_reason}</h2>
-          <p className="muted">Check the filming tips and record the set again.</p>
+        <section className="card status-limited space-y-3 p-5">
+          <h2 className="section-title text-inherit">{result.unanalyzable_reason}</h2>
+          <p className="text-sm">Check the filming tips and record the set again.</p>
           <Link href={`/upload?lift=${result.lift}&guide=1`}
             className="btn btn-primary">Refilm</Link>
         </section>
       )}
 
-      {result.fallback_note && <p className="panel p-4 text-sm">{result.fallback_note}</p>}
+      {result.fallback_note && <p className="alert-limited p-4">{result.fallback_note}</p>}
 
-      {result.previous_cue_prompt && (
-        <PreviousCuePrompt prompt={result.previous_cue_prompt} onAnswer={onPreviousCueAnswer ?? (async () => {})} />
-      )}
-
-      {result.top_fix && <TopFix fix={result.top_fix} cue={result.cue} />}
-      {result.no_major_issues && (
-        <div className="rounded-2xl border border-volt-400/60 bg-volt-200/50 p-5 text-ink">
-          <p className="text-lg font-semibold tracking-tight">No major issues found</p>
-          <p className="text-sm text-zinc-700">The checks this video supported found no faults.</p>
-          {result.not_measured.length > 0 && (
-            <p className="mt-1 text-sm text-zinc-700">
-              {result.not_measured.length === 1
-                ? "1 check couldn't be run from this video, so it isn't covered."
-                : `${result.not_measured.length} checks couldn't be run from this video, so they aren't covered.`}
-              {" "}See &quot;Not measured&quot; below.
-            </p>
-          )}
+      {(hasCoaching || hasEvidence) && (
+        <div className="results-layout" data-single={!(hasCoaching && hasEvidence)}>
+          {hasCoaching && <div className="coaching-stack min-w-0 space-y-4">
+            {result.previous_cue_prompt && (
+              <PreviousCuePrompt prompt={result.previous_cue_prompt} onAnswer={onPreviousCueAnswer ?? (async () => {})} />
+            )}
+            {result.top_fix && <TopFix fix={result.top_fix} cue={result.cue}
+              watchRep={showVideo && citedRep !== undefined && citedStart !== undefined
+                ? { rep: citedRep, play: () => seek(citedStart, true) } : undefined} />}
+            {result.no_major_issues && (
+              <div className="status-success space-y-2 rounded-xl border p-5">
+                <p className="text-xl font-bold tracking-tight">No major issues found</p>
+                <p className="text-sm">The checks this video supported found no faults.</p>
+                {result.not_measured.length > 0 && (
+                  <p className="text-sm">
+                    {result.not_measured.length === 1
+                      ? "1 check couldn't be run from this video, so it isn't covered."
+                      : `${result.not_measured.length} checks couldn't be run from this video, so they aren't covered.`}
+                    {" "}See &quot;Not measured&quot; below.
+                  </p>
+                )}
+              </div>
+            )}
+          </div>}
+          {hasEvidence && <section className="evidence-stage" aria-label="Video and rep evidence">
+            {showVideo && result.video_url && <>
+              <PoseVideo videoRef={videoRef} src={result.video_url} overlay={result.pose_overlay}
+                startTime={result.analysis_range?.start_time} onTimeChange={updateActiveRep} />
+              {result.analysis_range && <p className="muted">Analyzed {result.analysis_range.start_time.toFixed(1)}–{result.analysis_range.end_time.toFixed(1)}s. Feedback times refer to your full video.</p>}
+            </>}
+            {result.rep_breakdown && <RepBreakdown breakdown={result.rep_breakdown} activeRep={activeRep} onSeek={(time) => seek(time, false)} />}
+            {result.annotated_frame && <AnnotatedFrame frame={result.annotated_frame} onPlayFrom={(time) => seek(time, true)} />}
+          </section>}
         </div>
       )}
-      {result.video_url && !unanalyzable && (
-        <div className="space-y-2">
-          {result.analysis_range && <p className="muted">Analyzed {result.analysis_range.start_time.toFixed(1)}–{result.analysis_range.end_time.toFixed(1)}s. Feedback times refer to your full video.</p>}
-          <PoseVideo videoRef={videoRef} src={result.video_url} overlay={result.pose_overlay}
-            startTime={result.analysis_range?.start_time} />
-        </div>
-      )}
-      <FeedbackDetails result={result} />
-      {result.annotated_frame && <AnnotatedFrame frame={result.annotated_frame} onPlayFrom={(t) => seek(t, true)} />}
-      {result.rep_breakdown && <RepBreakdown breakdown={result.rep_breakdown} onSeek={(t) => seek(t, false)} />}
+      <FeedbackDetails result={result} activeRep={activeRep} onWatchRep={showVideo ? (rep) => {
+        const row = result.rep_breakdown?.rows.find((entry) => entry.rep === rep);
+        if (row) seek(row.start_time, true);
+      } : undefined} />
       <NotMeasured items={result.not_measured} />
       {!unanalyzable && <Link href="/history" className="btn btn-secondary btn-sm">Compare with a past upload (optional)</Link>}
 

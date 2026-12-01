@@ -137,6 +137,28 @@ class MetricSpec:
     label_format: str
 
 
+UPPER_BODY_FAULTS = (
+    _f("bicep_curl", "curl_upper_arm_moves", "Upper arm moves away from the torso", "upper-arm travel", "technique",
+       "curl_upper_arm_travel_deg", "upper-arm angle change", 22.0, "above", "°", SIDE,
+       ("hips", "shoulders", "elbows"), "Upper-arm change {value:.0f}°"),
+    _f("bicep_curl", "curl_incomplete_lowering", "Elbow stays bent after lowering", "elbow stays bent", "technique",
+       "curl_finish_elbow_deg", "elbow angle at the finish", 150.0, "below", "°", SIDE,
+       ("shoulders", "elbows", "wrists"), "Finish elbow {value:.0f}°"),
+    _f("push_up", "push_up_shallow", "Elbow bends only a little on the descent", "shallow descent", "technique",
+       "push_up_bottom_elbow_deg", "elbow angle at the bottom", 110.0, "above", "°", SIDE,
+       ("shoulders", "elbows", "wrists"), "Bottom elbow {value:.0f}°"),
+    _f("push_up", "push_up_hips_out_of_line", "Hips move out of line with shoulders and ankles", "hip alignment", "technique",
+       "push_up_hip_bend_deg", "bend at the hips", 22.0, "above", "°", SIDE,
+       ("shoulders", "hips", "ankles"), "Hip bend {value:.0f}°"),
+    _f("lateral_raise", "raise_below_target", "Upper arm stays below shoulder height", "low arm height", "technique",
+       "raise_peak_elevation_deg", "upper-arm elevation", 70.0, "below", "°", FRONT,
+       ("shoulders", "elbows"), "Upper-arm elevation {value:.0f}°"),
+    _f("lateral_raise", "raise_elbows_fold", "Elbow bends substantially near the top", "elbow bend", "technique",
+       "raise_peak_elbow_deg", "elbow angle at the top", 135.0, "below", "°", FRONT,
+       ("shoulders", "elbows", "wrists"), "Top elbow {value:.0f}°"),
+)
+
+
 def _m(metric, label, unit, views, joints, fmt):
     return MetricSpec(metric, label, unit, views, joints, fmt)
 
@@ -191,6 +213,12 @@ METRICS: dict[str, dict[str, MetricSpec]] = {
         ),
     }.items()
 }
+
+for fault in UPPER_BODY_FAULTS:
+    FAULTS[fault.lift] = (*FAULTS.get(fault.lift, ()), fault)
+    METRICS.setdefault(fault.lift, {})[fault.metric] = MetricSpec(
+        fault.metric, fault.metric_label, fault.unit, fault.views, fault.joints, fault.label_format
+    )
 
 # ---------------------------------------------------------------- admin changes (US-25)
 

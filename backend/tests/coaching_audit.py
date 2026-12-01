@@ -11,7 +11,7 @@ from types import SimpleNamespace
 
 from app.compress import FfmpegCompressor
 from app.config import load_dotenv
-from app.lifts import LIFTS
+from app.lifts import ORIGINAL_LIFTS
 from app.llm.client import make_llm_client
 from app.llm.providers import PROVIDERS
 from app.pipeline import analyze_set
@@ -45,7 +45,7 @@ def load_held_out_cases(path, original_hashes):
     if not isinstance(rows, list) or not all(isinstance(row, dict) and row.get("reviewed") is True for row in rows):
         raise ValueError("held-out recordings must all have independently reviewed labels")
     cases = load_count_rows(rows, required_files=frozenset())
-    if len(cases) != len(rows) or Counter(case.actual_exercise for case in cases) != {lift: 2 for lift in LIFTS}:
+    if len(cases) != len(rows) or Counter(case.actual_exercise for case in cases) != {lift: 2 for lift in ORIGINAL_LIFTS}:
         raise ValueError("provide reviewed counts for two recordings of each supported exercise")
     hashes = {case.sha256 for case in cases}
     if len(hashes) != len(cases) or hashes & original_hashes:

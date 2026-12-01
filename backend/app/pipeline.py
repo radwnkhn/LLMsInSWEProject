@@ -49,7 +49,7 @@ def analyze_set(frames: Sequence[PoseFrame], lift: str, note: str | None, llm: L
     catalog = catalog or DEFAULT_CATALOG
     frames = list(frames)
     m = measure_set(frames, lift, fps)
-    reason = check_analyzable(frames, m.rep_count)
+    reason = check_analyzable(frames, m.rep_count, lift=lift)
     if reason == BODY_NOT_VISIBLE and m.rep_count_only:
         reason = None
     if reason in (None, NO_REPS) and m.analysis_lift != lift:

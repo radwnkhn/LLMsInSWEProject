@@ -10,7 +10,7 @@ test("us19_us20_us21_retry_compare_delete_upload_and_account", async ({ page }) 
   });
 
   // US-19: a failed worker retries the saved video without uploading it again.
-  await uploadSet(page, { filename: `fail_once-cross-story-${Date.now()}.mp4` });
+  await uploadSet(page, { filename: `fail_once-cross-story-${Date.now()}.mp4`, blurFaces: false });
   const failedUrl = page.url();
   await expect(page.getByRole("main").getByRole("alert")).toContainText("Something went wrong analyzing this video");
   await page.getByRole("button", { name: "Retry", exact: true }).click();

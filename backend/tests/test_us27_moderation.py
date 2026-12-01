@@ -131,7 +131,7 @@ def test_us27_upload_list_shows_date_lift_owner_status_and_its_analysis(client, 
 def test_us27_upload_list_links_to_the_latest_analysis_after_a_retry(client, services, admin):
     services.video.fail_on_poses = True
     lifter, _ = signup(client, "a@virginia.edu")
-    failed = upload_ok(client, lifter)
+    failed = upload_ok(client, lifter, blur_faces=False)
     services.video.fail_on_poses = False
     retried = client.post(f"/analyses/{failed}/retry", headers=lifter).json()["analysis_id"]
     items = client.get("/admin/uploads", headers=admin).json()["items"]
@@ -182,7 +182,7 @@ def test_us27_removal_deletes_media_hides_history_and_logs_who_when_why(client, 
 def test_us27_removal_deletes_every_retry_and_its_frames(client, services, admin):
     services.video.fail_on_poses = True
     lifter, lifter_id = signup(client, "a@virginia.edu")
-    failed = upload_ok(client, lifter)
+    failed = upload_ok(client, lifter, blur_faces=False)
     services.video.fail_on_poses = False
     retried = client.post(f"/analyses/{failed}/retry", headers=lifter).json()["analysis_id"]
     upload_id = _upload_id(services, failed)

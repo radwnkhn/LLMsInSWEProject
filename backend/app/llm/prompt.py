@@ -9,7 +9,7 @@ import numpy as np
 
 from app.coaching import NO_FAULT_OBSERVATION, fault_title, rule_for
 from app.faults import FaultCatalog, faults_for
-from app.lifts import LIFT_NOUNS
+from app.lifts import LIFT_NOUNS, UPPER_BODY_LIFTS
 from app.llm.client import KeyFrame, LLMMessage, LLMRequest
 from app.llm.schema import coach_output_json_schema
 from app.measure import SetMeasurements
@@ -17,9 +17,7 @@ from app.rules import NotMeasured
 
 MIN_KEY_FRAMES, MAX_KEY_FRAMES = 3, 5
 
-SYSTEM_PROMPT = """You are an experienced strength coach reviewing one set of a squat, deadlift, bench press, overhead press or
-Romanian deadlift.
-You get measurements computed from the video, the faults those measurements confirm, the checks that
+COACHING_INSTRUCTIONS = """You get measurements computed from the video, the faults those measurements confirm, the checks that
 couldn't be measured, a few key frames and the lifter's optional note.
 These are pose-based estimates. Agreement with these numbers is a consistency
 check, not independent verification of the movement or a guarantee of accuracy.
@@ -41,6 +39,9 @@ Rules:
 - If no fault is confirmed, set top_fault_id to null, fault_reps to [], supporting_measurement to null,
   other_faults to [], cue to "", and explanation to no_fault_observation verbatim.
 """
+SYSTEM_PROMPT = ("You are an experienced strength coach reviewing one set of a squat, deadlift, bench press, overhead press or\n"
+                 "Romanian deadlift.\n" + COACHING_INSTRUCTIONS)
+UPPER_BODY_PROMPT = "You are an experienced strength coach reviewing one set of the selected exercise.\n" + COACHING_INSTRUCTIONS
 
 
 def select_key_frames(m: SetMeasurements, confirmed: dict[str, list[int]], frame_indices: list[int],
@@ -117,7 +118,8 @@ def build_llm_request(m: SetMeasurements, not_measured: list[NotMeasured], confi
         f"MEASUREMENTS AND CHECKS (JSON):\n{json.dumps(payload)}\n\n"
         f"Reply with JSON matching this schema:\n{json.dumps(coach_output_json_schema(m.analysis_lift, catalog))}"
     )
-    return LLMRequest(system=SYSTEM_PROMPT, messages=[LLMMessage("user", text)], images=key_frames, payload=payload)
+    system = UPPER_BODY_PROMPT if m.lift in UPPER_BODY_LIFTS else SYSTEM_PROMPT
+    return LLMRequest(system=system, messages=[LLMMessage("user", text)], images=key_frames, payload=payload)
 
 
 def build_retry_request(request: LLMRequest, previous_reply: str, errors: list[str]) -> LLMRequest:

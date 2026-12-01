@@ -1,6 +1,7 @@
 """Reading uploaded videos with OpenCV and running pose estimation on them."""
 from __future__ import annotations
 
+from contextlib import closing
 from dataclasses import dataclass, replace
 import math
 from typing import Iterator, Protocol
@@ -31,6 +32,7 @@ class VideoBackend(Protocol):
     def probe(self, path: str) -> VideoInfo: ...
     def poses(self, path: str, info: VideoInfo, filename: str, *, start_time: float = 0,
               end_time: float | None = None) -> list[PoseFrame]: ...
+    def match_blurred_frames(self, path: str, poses: list[PoseFrame]) -> list[PoseFrame]: ...
     def frame(self, path: str, index: int) -> np.ndarray: ...
 
 
@@ -117,6 +119,26 @@ class OpenCVMediaPipeBackend:
         # Report original frame numbers and times so frames can be looked up again later.
         return [replace(pose, index=index, timestamp=time, source=source)
                 for index, time, source, pose in zip(indices, timestamps, sources, poses)]
+
+    def match_blurred_frames(self, path: str, poses: list[PoseFrame]) -> list[PoseFrame]:
+        """Keep the measured poses and link each to the corresponding blurred image."""
+        if not poses:
+            return []
+        aligned = []
+        with closing(self._frames(path, 1)) as frames:
+            for index, image, timestamp in frames:
+                pose = poses[len(aligned)]
+                if index < pose.index:
+                    continue
+                if (index != pose.index
+                        or not math.isclose(timestamp, pose.timestamp, rel_tol=0, abs_tol=1e-6)
+                        or pose.source is None
+                        or image.shape[:2] != (pose.source.height, pose.source.width)):
+                    raise VideoUnreadable("The blurred video does not match the measured frames")
+                aligned.append(replace(pose, source=FrameReference.from_image(image)))
+                if len(aligned) == len(poses):
+                    return aligned
+        raise VideoUnreadable("The blurred video is missing measured frames")
 
     def frame(self, path: str, index: int) -> np.ndarray:
         cap = _capture(path)

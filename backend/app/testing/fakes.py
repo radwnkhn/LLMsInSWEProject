@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import re
+from shutil import copyfile
 from typing import Callable, Sequence
 
 import numpy as np
@@ -32,6 +33,10 @@ REFERRAL = "Please see a doctor or physical therapist about the pain before trai
 
 
 MOCK_PROVIDER, MOCK_MODEL = "mock", "mock-coach"  # US-26: priced only in tests and test mode
+
+
+def fake_blur_video(src: str, dst: str) -> None:
+    copyfile(src, dst)
 
 
 def _reply(text: str, input_tokens: int, output_tokens: int) -> LLMReply:
@@ -179,6 +184,9 @@ class FakeVideoBackend:
             raise RuntimeError("pose estimation crashed")
         frames = self._frames(filename) if callable(self._frames) else list(self._frames)
         return [f for f in frames if f.timestamp >= start_time and (end_time is None or f.timestamp < end_time)]
+
+    def match_blurred_frames(self, path: str, poses: list[PoseFrame]) -> list[PoseFrame]:
+        return poses  # Synthetic scenarios do not have decoded source frames to match.
 
     def frame(self, path: str, index: int) -> np.ndarray:
         return synthetic_image(index)
