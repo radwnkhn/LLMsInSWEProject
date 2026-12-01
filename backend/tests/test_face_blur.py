@@ -86,7 +86,8 @@ def test_pose_reads_unblurred_video_before_blur_and_coaching_reads_blurred_video
         response = _upload(client, headers)
         assert response.status_code == 201, response.text
         result = client.get(f"/analyses/{response.json()['analysis_id']}", headers=headers).json()
-    assert events[:2] == [("poses", b"original video"), ("blur", b"original video")]
+    # Pose estimation and blurring run at the same time, so their order isn't fixed; both read the original.
+    assert sorted(events[:2]) == [("blur", b"original video"), ("poses", b"original video")]
     assert events[2:] and set(events[2:]) == {("evidence", b"blurred video")}
     assert result["rep_count"] == 5
     assert result["annotated_frame"] is not None

@@ -48,19 +48,25 @@ def video_extension(filename: str | None) -> str | None:
     return ext if ext in VIDEO_TYPES else None
 
 
-def process_analysis(services, analysis_id: str, prepared: PreparedPoses | None = None) -> None:
-    """Runs the full pipeline for one analysis and stores everything it produced."""
+def process_analysis(services, analysis_id: str, prepared: PreparedPoses | None = None,
+                     local_path: str | None = None) -> None:
+    """Runs the full pipeline for one analysis and stores everything it produced.
+
+    `local_path` is the stored video's bytes already on this server (from the upload), so the job doesn't download
+    it back from storage. The job owns that file and removes it. A retry passes none and downloads the video.
+    """
     repo, storage = services.repo, services.storage
     analysis = repo.get_analysis(analysis_id)
     upload = repo.get_upload(analysis.upload_id)
-    path = None
+    path = local_path
     try:
         repo.update_analysis(analysis_id, status="processing", processing_stage="measuring")
         # US-25: the saved fault list as it is now; admin changes made while this runs apply to later analyses.
         catalog = FaultCatalog(repo.list_faults())
-        with tempfile.NamedTemporaryFile(suffix=os.path.splitext(upload.video_path)[1], delete=False) as f:
-            f.write(storage.download(upload.video_path))
-            path = f.name
+        if path is None:
+            with tempfile.NamedTemporaryFile(suffix=os.path.splitext(upload.video_path)[1], delete=False) as f:
+                path = f.name
+                f.write(storage.download(upload.video_path))
         poses = prepared or read_poses(services.video, path, upload.filename, upload.trim_start, upload.trim_end)
         frames = poses.frames
         outcome = analyze_set(frames, analysis.lift, upload.note, services.llm, fps=poses.fps,
@@ -106,7 +112,7 @@ def process_analysis(services, analysis_id: str, prepared: PreparedPoses | None 
         repo.update_analysis(analysis_id, status="failed", processing_stage=None, error=error,
                              completed_at=datetime.now(timezone.utc))
     finally:
-        if path:
+        if path and os.path.exists(path):
             os.unlink(path)
 
 

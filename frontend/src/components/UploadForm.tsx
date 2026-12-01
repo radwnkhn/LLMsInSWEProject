@@ -208,7 +208,7 @@ export function UploadForm({ upload, readDuration = getVideoDuration, onUploaded
 
         {uploading && (
           <div className="space-y-2">
-            <AnalysisProgress stage="uploading" />
+            <AnalysisProgress stage={progress >= 100 ? "preparing" : "uploading"} />
             <div role="progressbar" aria-label="Upload progress" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress}
               className="h-2.5 overflow-hidden rounded-full bg-black/[0.06]">
               <div className="h-full rounded-full bg-volt-500 transition-[width] duration-300" style={{ width: `${progress}%` }} />
