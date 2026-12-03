@@ -49,10 +49,23 @@ export function HistoryList({ items, onDelete }: { items: HistoryItem[]; onDelet
         </select>
       </label>
       {(comparing || comparisonAvailable) && (
-        <button type="button" onClick={() => { setComparing(!comparing); setSelected([]); }}
-          className="btn btn-secondary">
-          {comparing ? "Cancel comparison" : "Compare uploads"}
-        </button>
+        <div className="flex flex-wrap items-center gap-2">
+          <button type="button" onClick={() => { setComparing(!comparing); setSelected([]); }}
+            className="btn btn-secondary">
+            {comparing ? "Cancel comparison" : "Compare uploads"}
+          </button>
+          {/* Next to the toggle, so the lifter can pick two uploads and compare without scrolling to the bottom. */}
+          {comparing && (selected.length === 2 ? (
+            <Link href={`/compare?first=${encodeURIComponent(selected[0])}&second=${encodeURIComponent(selected[1])}`}
+              className="btn btn-primary">
+              Compare selected uploads
+            </Link>
+          ) : (
+            <button type="button" disabled className="btn btn-primary opacity-40">
+              Compare selected uploads
+            </button>
+          ))}
+        </div>
       )}
       </div>
       {comparing && <p className="muted">Select two completed uploads of the same lift to compare.</p>}
@@ -93,16 +106,6 @@ export function HistoryList({ items, onDelete }: { items: HistoryItem[]; onDelet
           </li>
         ))}
       </ul>
-      {comparing && (selected.length === 2 ? (
-        <Link href={`/compare?first=${encodeURIComponent(selected[0])}&second=${encodeURIComponent(selected[1])}`}
-          className="btn btn-primary btn-lg w-full">
-          Compare selected uploads
-        </Link>
-      ) : (
-        <button type="button" disabled className="btn btn-primary btn-lg w-full opacity-40">
-          Compare selected uploads
-        </button>
-      ))}
     </div>
   );
 }

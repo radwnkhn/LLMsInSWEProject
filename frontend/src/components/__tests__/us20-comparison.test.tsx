@@ -40,6 +40,22 @@ describe("US-20 compare uploads", () => {
     expect(screen.getByRole("link", { name: "Compare selected uploads" })).toHaveAttribute("href", "/compare?first=new&second=old");
   });
 
+  it("us20_compare_selected_uploads_appears_at_the_top_right_after_compare_uploads", async () => {
+    render(<HistoryList items={items} />);
+    const start = screen.getByRole("button", { name: "Compare uploads" });
+    await userEvent.click(start);
+    const submit = screen.getByRole("button", { name: "Compare selected uploads" });
+    const firstChoice = screen.getAllByRole("checkbox")[0];
+    // Above the list, so a lifter doesn't have to scroll past every upload to reach it.
+    expect(submit.compareDocumentPosition(firstChoice) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Cancel comparison" }).compareDocumentPosition(submit)
+      & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    await userEvent.click(firstChoice);
+    await userEvent.click(screen.getAllByRole("checkbox")[1]);
+    const link = screen.getByRole("link", { name: "Compare selected uploads" });
+    expect(link.compareDocumentPosition(firstChoice) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
   it("us20_a_different_lift_is_disabled_after_the_first_selection", async () => {
     render(<HistoryList items={items} />);
     await userEvent.click(screen.getByRole("button", { name: "Compare uploads" }));
