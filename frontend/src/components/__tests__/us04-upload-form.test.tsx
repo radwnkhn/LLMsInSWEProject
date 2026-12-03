@@ -84,10 +84,11 @@ describe("US-04 upload a set video from my phone", () => {
     await chooseLiftAndFile();
     await userEvent.click(screen.getByRole("button", { name: "Upload" }));
     act(() => report(42));
-    expect(screen.getByText("42%")).toBeInTheDocument();
-    expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "42");
+    expect(screen.getByText("42% uploaded")).toBeInTheDocument();
+    // The bar covers the whole job, so sending the bytes fills only its first 30%.
+    expect(screen.getByRole("progressbar", { name: "Overall progress" })).toHaveAttribute("aria-valuenow", "13");
     act(() => report(100));
-    expect(screen.getByText("100%")).toBeInTheDocument();
+    expect(screen.getByText("100% uploaded")).toBeInTheDocument();
   });
 
   it("us04_success_hands_back_the_analysis_id", async () => {

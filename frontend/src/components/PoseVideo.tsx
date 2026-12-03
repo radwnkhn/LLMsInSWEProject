@@ -5,11 +5,20 @@ import { useEffect, useRef, useState, type RefObject } from "react";
 import { drawPose } from "@/lib/pose-overlay";
 import type { PoseOverlay } from "@/lib/types";
 
-export function PoseVideo({ src, overlay, videoRef, startTime, onTimeChange }: {
+export function PoseVideo({ src, overlay, videoRef, startTime, endTime, onTimeChange }: {
   src: string; overlay?: PoseOverlay | null; videoRef: RefObject<HTMLVideoElement | null>; startTime?: number;
-  onTimeChange?: (seconds: number) => void;
+  endTime?: number; onTimeChange?: (seconds: number) => void;
 }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  // A trimmed upload plays only the analyzed segment: it stops at the end, replays from the start,
+  // and seeking outside the segment snaps back inside it.
+  const start = startTime ?? 0;
+  const segmented = endTime !== undefined && endTime > start;
+  function clamp(video: HTMLVideoElement) {
+    if (!segmented) return;
+    if (video.currentTime < start) video.currentTime = start;
+    else if (video.currentTime > endTime) video.currentTime = endTime;
+  }
   const [showOverlay, setShowOverlay] = useState(true);
   const available = Boolean(overlay?.frames.length);
 
@@ -73,7 +82,19 @@ export function PoseVideo({ src, overlay, videoRef, startTime, onTimeChange }: {
       <div className="evidence-player">
         <video ref={videoRef} src={src} controls playsInline preload="metadata" className="block h-auto w-full object-contain"
           onLoadedMetadata={(event) => { if (startTime !== undefined) event.currentTarget.currentTime = startTime; }}
-          onTimeUpdate={(event) => onTimeChange?.(event.currentTarget.currentTime)} />
+          onPlay={(event) => {
+            const video = event.currentTarget;
+            if (segmented && (video.currentTime >= endTime - 0.05 || video.currentTime < start)) video.currentTime = start;
+          }}
+          onSeeked={(event) => clamp(event.currentTarget)}
+          onTimeUpdate={(event) => {
+            const video = event.currentTarget;
+            if (segmented && video.currentTime >= endTime) {
+              video.pause();
+              video.currentTime = endTime;
+            }
+            onTimeChange?.(video.currentTime);
+          }} />
         {available && showOverlay && <canvas ref={canvasRef} role="img" aria-label="Pose skeleton overlay"
           className="pointer-events-none absolute inset-0 h-full w-full" />}
       </div>

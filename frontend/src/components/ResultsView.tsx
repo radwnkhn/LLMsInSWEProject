@@ -129,6 +129,7 @@ export function ResultsView({ result, onFeedback, onPreviousCueAnswer, onRetry }
         </div>
         {!unanalyzable && result.rep_count !== null && <p className="rep-stat"><strong>{result.rep_count}</strong>{" "}<span>reps</span></p>}
         {!unanalyzable && result.measurement_quality && <p className="col-span-full text-sm text-zinc-600">Rep count and form measurements are estimates from video pose tracking.</p>}
+        {!unanalyzable && <Link href="/history" className="btn btn-secondary btn-sm col-span-full justify-self-start">Compare with a past upload (optional)</Link>}
       </header>
 
       {!unanalyzable && result.measurement_quality?.notes.map((note) => <p key={note} className="alert-limited">{note}</p>)}
@@ -176,7 +177,7 @@ export function ResultsView({ result, onFeedback, onPreviousCueAnswer, onRetry }
           {hasEvidence && <section className="evidence-stage" aria-label="Video and rep evidence">
             {showVideo && result.video_url && <>
               <PoseVideo videoRef={videoRef} src={result.video_url} overlay={result.pose_overlay}
-                startTime={result.analysis_range?.start_time} onTimeChange={updateActiveRep} />
+                startTime={result.analysis_range?.start_time} endTime={result.analysis_range?.end_time} onTimeChange={updateActiveRep} />
               {result.analysis_range && <p className="muted">Analyzed {result.analysis_range.start_time.toFixed(1)}–{result.analysis_range.end_time.toFixed(1)}s. Feedback times refer to your full video.</p>}
             </>}
             {result.rep_breakdown && <RepBreakdown breakdown={result.rep_breakdown} activeRep={activeRep} onSeek={(time) => seek(time, false)} />}
@@ -189,7 +190,6 @@ export function ResultsView({ result, onFeedback, onPreviousCueAnswer, onRetry }
         if (row) seek(row.start_time, true);
       } : undefined} />
       <NotMeasured items={result.not_measured} />
-      {!unanalyzable && <Link href="/history" className="btn btn-secondary btn-sm">Compare with a past upload (optional)</Link>}
 
       <FeedbackForm initial={result.feedback} onSubmit={onFeedback} showCueQuestion={Boolean(result.cue)} />
     </div>

@@ -31,7 +31,7 @@ it("us04_start_and_end_controls_preview_and_upload_only_the_chosen_range", async
   await userEvent.click(screen.getByRole("button", { name: "Choose a segment" }));
   fireEvent.change(screen.getByRole("slider", { name: "Segment start" }), { target: { value: "2" } });
   fireEvent.change(screen.getByRole("slider", { name: "Segment end" }), { target: { value: "8" } });
-  expect(screen.getByText("Selected: 6.0 seconds (2.0–8.0s)")).toBeInTheDocument();
+  expect(screen.getByText("Selected: 6 seconds (2–8s)")).toBeInTheDocument();
   await userEvent.click(screen.getByRole("button", { name: "Preview selection" }));
   const video = screen.getByLabelText("Video preview") as HTMLVideoElement;
   expect(video.currentTime).toBe(2);
