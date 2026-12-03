@@ -40,7 +40,7 @@ describe("US-19 live processing status", () => {
     expect(within(list).getAllByRole("listitem").map((item) => item.textContent)).toEqual(steps);
     expect(within(list).getByText("Uploading")).toHaveAttribute("aria-current", "step");
     act(() => report(42));
-    expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "42");
+    expect(screen.getByRole("progressbar", { name: "Overall progress" })).toHaveAttribute("aria-valuenow", "13");
   });
 
   it("us19_after_the_bytes_are_sent_shows_that_the_video_is_being_prepared", async () => {
@@ -74,6 +74,58 @@ describe("US-19 live processing status", () => {
     expect(within(list).getByText(label)).toHaveAttribute("aria-current", "step");
     expect(screen.getByRole("status")).toHaveTextContent(label);
     expect(screen.queryByRole("heading", { name: "Top fix" })).not.toBeInTheDocument();
+  });
+
+  it("us19_progress_bar_keeps_moving_while_the_server_prepares_the_video_without_reaching_the_end", async () => {
+    let report: UploadArgs["onProgress"] = () => {};
+    const upload = vi.fn((args: UploadArgs) => {
+      report = args.onProgress;
+      return new Promise<{ analysis_id: string }>(() => {});
+    });
+    render(<UploadForm upload={upload} readDuration={async () => 10} />);
+    await userEvent.click(screen.getByLabelText("Squat"));
+    await userEvent.click(screen.getByRole("button", { name: "Got it" }));
+    await userEvent.upload(screen.getByLabelText("Video of your set"), videoFile());
+    vi.useFakeTimers();
+    act(() => { screen.getByRole("button", { name: "Upload" }).click(); });
+    act(() => report(100));
+    const bar = () => Number(screen.getByRole("progressbar", { name: "Overall progress" }).getAttribute("aria-valuenow"));
+    const first = bar();
+    expect(first).toBeGreaterThanOrEqual(30);
+    act(() => { vi.advanceTimersByTime(20_000); });
+    const later = bar();
+    expect(later).toBeGreaterThan(first);
+    act(() => { vi.advanceTimersByTime(600_000); });
+    expect(bar()).toBeGreaterThanOrEqual(later);
+    expect(bar()).toBeLessThan(60);
+  });
+
+  it("us19_progress_bar_advances_through_each_server_step_and_never_shows_complete_early", () => {
+    const values: number[] = [];
+    const { rerender } = render(<ResultsView result={passedResult({ status: "queued", processing_stage: null })} onFeedback={noop} />);
+    const bar = () => Number(screen.getByRole("progressbar", { name: "Overall progress" }).getAttribute("aria-valuenow"));
+    values.push(bar());
+    for (const processing_stage of ["measuring", "writing_feedback", "checking"] as const) {
+      rerender(<ResultsView result={passedResult({ status: "processing", processing_stage })} onFeedback={noop} />);
+      values.push(bar());
+    }
+    expect(values[0]).toBeGreaterThanOrEqual(55);
+    for (let i = 1; i < values.length; i++) expect(values[i]).toBeGreaterThan(values[i - 1]);
+    expect(values.at(-1)).toBeLessThan(100);
+  });
+
+  it("us19_progress_bar_does_not_go_backwards_when_feedback_is_rewritten_after_a_failed_check", () => {
+    const { rerender } = render(<ResultsView result={passedResult({ status: "processing", processing_stage: "checking" })} onFeedback={noop} />);
+    const bar = () => Number(screen.getByRole("progressbar", { name: "Overall progress" }).getAttribute("aria-valuenow"));
+    const checking = bar();
+    rerender(<ResultsView result={passedResult({ status: "processing", processing_stage: "writing_feedback" })} onFeedback={noop} />);
+    expect(bar()).toBeGreaterThanOrEqual(checking);
+  });
+
+  it("us19_queued_analysis_shows_the_upload_as_complete", () => {
+    render(<ResultsView result={passedResult({ status: "queued", processing_stage: null })} onFeedback={noop} />);
+    const list = screen.getByRole("list", { name: "Analysis progress" });
+    expect(within(list).getByLabelText("Uploading complete")).toBeInTheDocument();
   });
 
   it("us19_polls_without_refresh_then_opens_results_and_stops_polling", async () => {
